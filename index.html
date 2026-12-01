@@ -1654,6 +1654,7 @@
       document.getElementById('setWaNumber').value = s.waNumber;
       document.getElementById('setAdminPin').value = s.adminPin;
       renderCustomLinksAdminList();
+     updateVisitorStatsDisplay();
     }
 
     async function saveStoreSettings() {
@@ -1673,7 +1674,53 @@
 
     renderAll();
     checkHashAccess();
-    initStoreFromCloud();
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function updateVisitorStatsDisplay() {
+      const stats = appState.stats || { dayKey: getTodayKey(), daily: 0, monthKey: getMonthKey(), monthly: 0 };
+      const dailyCount = stats.dayKey === getTodayKey() ? (stats.daily || 0) : 0;
+      const monthlyCount = stats.monthKey === getMonthKey() ? (stats.monthly || 0) : 0;
+
+      const elDaily = document.getElementById('statDailyVisitors');
+      const elMonthly = document.getElementById('statMonthlyVisitors');
+      if (elDaily) elDaily.textContent = dailyCount.toLocaleString('id-ID');
+      if (elMonthly) elMonthly.textContent = monthlyCount.toLocaleString('id-ID');
+    }
+
+    async function trackVisitorOncePerSession() {
+      if (isAdminUnlocked || sessionStorage.getItem('rylic_visited_counted')) {
+        updateVisitorStatsDisplay();
+        return;
+      }
+      sessionStorage.setItem('rylic_visited_counted', '1');
+
+      const today = getTodayKey();
+      const month = getMonthKey();
+      const prev = appState.stats || {};
+
+      appState.stats = {
+        dayKey: today,
+        daily: prev.dayKey === today ? (Number(prev.daily) || 0) + 1 : 1,
+        monthKey: month,
+        monthly: prev.monthKey === month ? (Number(prev.monthly) || 0) + 1 : 1
+      };
+
+      updateVisitorStatsDisplay();
+      await persistState(false);
+    }
+
+    (async function bootStore() {
+      await initStoreFromCloud();
+      await trackVisitorOncePerSession();
+    })();
   </script>
 </body>
         </html>
