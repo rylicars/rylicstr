@@ -1696,10 +1696,9 @@
       const elMonthly = document.getElementById('statMonthlyVisitors');
       if (elDaily) elDaily.textContent = dailyCount.toLocaleString('id-ID');
       if (elMonthly) elMonthly.textContent = monthlyCount.toLocaleString('id-ID');
-     const pubDaily = document.getElementById('publicDailyVisitors');
-    const pubMonthly = document.getElementById('publicMonthlyVisitors');
-    if (pubDaily) pubDaily.textContent = dailyCount.toLocaleString('id-ID');
-    if (pubMonthly) pubMonthly.textContent = monthlyCount.toLocaleString('id-ID');
+     const pubTotal = document.getElementById('publicTotalVisitors');
+      if (pubTotal) pubTotal.textContent = monthlyCount.toLocaleString('id-ID');
+   
     }
 
     async function trackVisitorOncePerSession() {
