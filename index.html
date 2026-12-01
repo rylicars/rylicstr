@@ -871,16 +871,79 @@
     }
 
     function detectLinkMeta(url, customLabel) {
-      const lower = url.toLowerCase();
-      if (lower.includes('tiktok.com')) return { label: customLabel || 'TikTok', icon: '🎵', color: 'from-sky-500/25 to-cyan-500/20 border-sky-400/35 text-sky-200' };
-      if (lower.includes('youtube.com') || lower.includes('youtu.be')) return { label: customLabel || 'YouTube', icon: '▶️', color: 'from-rose-500/25 to-orange-500/20 border-rose-400/35 text-rose-200' };
-      if (lower.includes('whatsapp.com') || lower.includes('wa.me')) return { label: customLabel || 'Saluran WA', icon: '💬', color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200' };
-      if (lower.includes('instagram.com')) return { label: customLabel || 'Instagram', icon: '📸', color: 'from-fuchsia-500/25 to-pink-500/20 border-fuchsia-400/35 text-fuchsia-200' };
-      if (lower.includes('discord.gg') || lower.includes('discord.com')) return { label: customLabel || 'Discord', icon: '🎮', color: 'from-indigo-500/25 to-violet-500/20 border-indigo-400/35 text-indigo-200' };
-      if (lower.includes('t.me') || lower.includes('telegram.')) return { label: customLabel || 'Telegram', icon: '✈️', color: 'from-sky-500/25 to-blue-500/20 border-sky-400/35 text-sky-200' };
+      const lower = (url || '').toLowerCase();
+      const lblLower = (customLabel || '').toLowerCase();
+
+      // Saluran WA (WhatsApp Channel)
+      if (lower.includes('whatsapp.com/channel') || lblLower.includes('saluran') || lblLower.includes('channel')) {
+        return {
+          label: customLabel || 'Saluran WA',
+          icon: `<svg class="w-4 h-4 text-emerald-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.66 15l-1.2 4.38a.75.75 0 0 0 .92.92l4.38-1.2A10 10 0 1 0 12 2zm0 4.5a5.5 5.5 0 0 1 5.5 5.5h-1.8a3.7 3.7 0 0 0-3.7-3.7V6.5zm0 3a2.5 2.5 0 0 1 2.5 2.5h-1.7a.8.8 0 0 0-.8-.8V9.5zm-1.2 4.3a1.4 1.4 0 1 1 2.4 1l-.9 1.7h-.6l-.9-1.7a1.4 1.4 0 0 1 0-1z"/></svg>`,
+          color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200'
+        };
+      }
+
+      // WhatsApp Chat / Nomor
+      if (lower.includes('wa.me') || lower.includes('whatsapp.com') || lblLower.includes('wa') || lblLower.includes('whatsapp')) {
+        return {
+          label: customLabel || 'WhatsApp',
+          icon: `<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>`,
+          color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200'
+        };
+      }
+
+      // TikTok
+      if (lower.includes('tiktok.com') || lblLower.includes('tiktok')) {
+        return {
+          label: customLabel || 'TikTok',
+          icon: `<svg class="w-4 h-4 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+          color: 'from-sky-500/25 to-cyan-500/20 border-sky-400/35 text-sky-200'
+        };
+      }
+
+      // YouTube
+      if (lower.includes('youtube.com') || lower.includes('youtu.be') || lblLower.includes('youtube') || lblLower.includes('yt')) {
+        return {
+          label: customLabel || 'YouTube',
+          icon: `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`,
+          color: 'from-rose-500/25 to-orange-500/20 border-rose-400/35 text-rose-200'
+        };
+      }
+
+      // Instagram
+      if (lower.includes('instagram.com') || lblLower.includes('instagram') || lblLower.includes('ig')) {
+        return {
+          label: customLabel || 'Instagram',
+          icon: `<svg class="w-4 h-4 text-pink-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+          color: 'from-fuchsia-500/25 to-pink-500/20 border-fuchsia-400/35 text-fuchsia-200'
+        };
+      }
+
+      // Discord
+      if (lower.includes('discord.gg') || lower.includes('discord.com') || lblLower.includes('discord')) {
+        return {
+          label: customLabel || 'Discord',
+          icon: `<svg class="w-4 h-4 text-indigo-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.07.07 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.89.07.07 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.04 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.07.07 0 0 1-.01.12c-.6.35-1.22.65-1.87.89a.07.07 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.67-3.54-13.66a.06.06 0 0 0-.03-.03z"/></svg>`,
+          color: 'from-indigo-500/25 to-violet-500/20 border-indigo-400/35 text-indigo-200'
+        };
+      }
+
+      // Telegram
+      if (lower.includes('t.me') || lower.includes('telegram.') || lblLower.includes('telegram')) {
+        return {
+          label: customLabel || 'Telegram',
+          icon: `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>`,
+          color: 'from-sky-500/25 to-blue-500/20 border-sky-400/35 text-sky-200'
+        };
+      }
+
       let fallbackHost = 'Kunjungi Link';
       try { fallbackHost = new URL(url).hostname.replace('www.', ''); } catch (e) {}
-      return { label: customLabel || fallbackHost, icon: '🔗', color: 'from-white/15 to-white/5 border-white/25 text-white' };
+      return {
+        label: customLabel || fallbackHost,
+        icon: `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
+        color: 'from-white/15 to-white/5 border-white/25 text-white'
+      };
     }
 
     function applyMaintenanceView() {
