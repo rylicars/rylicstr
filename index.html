@@ -1258,13 +1258,11 @@
     }
 
     function openOrderModal(payload) {
-      selectedOrderPayload = payload;
-      document.getElementById('orderModalImg').src = payload.cover;
-      document.getElementById('orderModalCat').textContent = payload.serviceTitle;
-      document.getElementById('orderModalTitle').textContent = payload.packageTitle;
-      document.getElementById('orderModalSub').textContent = payload.price;
-      document.getElementById('orderModal').classList.remove('hidden');
-    }
+      const wa = (appState.settings.waNumber || '').replace(/[^0-9]/g, '');
+      const text = `Halo *${appState.settings.storeName}*! Saya mau beli:\n\n• *Layanan:* ${payload.serviceTitle}\n• *Paket:* ${payload.packageTitle}\n• *Harga:* ${payload.price}\n\nMohon diproses ya kak!`;
+      const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+   }
 
     function closeOrderModal() {
       document.getElementById('orderModal').classList.add('hidden');
