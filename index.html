@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RYLIC STORE — rylicstr.id</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #07090e;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Liquid Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, #38bdf8, #3b82f6);
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #818cf8, #6366f1);
+      bottom: 8%;
+      right: -100px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, #2dd4bf, #0ea5e9);
+      top: 45%;
+      left: 20%;
+      opacity: 0.22;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.12); }
+    }
+
+    /* Liquid Glass Surfaces */
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 12px 36px -8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .liquid-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 10px 30px -10px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .liquid-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.45);
+      box-shadow:
+        0 18px 38px -12px rgba(14, 165, 233, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    }
+
+    .liquid-pill {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      transition: all 0.2s ease;
+    }
+
+    .liquid-pill.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.28));
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+
+    .liquid-input {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .liquid-input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/30 selection:text-white">
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-2xl mx-auto px-4 pt-5 pb-16">
+
+    <!-- Top Liquid Header -->
+    <header class="liquid-glass rounded-3xl px-4 py-3.5 mb-6 flex items-center justify-between gap-3">
+      <div id="secretLogoTrigger" class="flex items-center gap-3 cursor-pointer select-none" title="RYLIC STORE">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400/30 to-indigo-500/30 border border-white/25 flex items-center justify-center shadow-inner">
+          <span class="font-extrabold text-base tracking-tight bg-gradient-to-br from-white to-sky-200 bg-clip-text text-transparent">R</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 id="storeTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight text-white">RYLIC STORE</h1>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          </div>
+          <p id="storeDomainDisplay" class="text-[11px] text-sky-200/75 font-medium">rylicstr.vercel.app</p>
+        </div>
+      </div>
+
+      <!-- Admin Badge (Only visible when unlocked) -->
+      <div id="adminHeaderControls" class="hidden flex items-center gap-2">
+        <button onclick="openAdminModal()" class="px-3.5 py-2 rounded-2xl bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 text-sky-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          Edit Web
+        </button>
+        <button onclick="lockAdminMode()" title="Kunci Admin" class="p-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Banner (Liquid Glass) -->
+    <section class="liquid-glass rounded-3xl p-5 sm:p-6 mb-6 relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 border border-white/15 text-sky-200 mb-3">
+        ✦ Fast Process • Trusted Service
+      </span>
+      <h2 id="heroHeadlineDisplay" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug mb-1.5">
+        Jasa Edit HD & Joki Game Terpercaya
+      </h2>
+      <p id="heroSubDisplay" class="text-xs sm:text-sm text-slate-300/85 leading-relaxed mb-4">
+        Pilih layanan di bawah untuk langsung order via WhatsApp atau akses link tools & sosmed resmi kami.
+      </p>
+
+      <!-- Social Links Bar (WA Channel, TikTok, YouTube) -->
+      <div id="socialLinksBar" class="flex flex-wrap items-center gap-2"></div>
+    </section>
+
+    <!-- Search & Category Filter -->
+    <div class="mb-5 space-y-3">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="searchInput" type="text" placeholder="Cari layanan (contoh: HD Foto, Joki, SW)..." oninput="renderCatalog()" class="w-full liquid-glass rounded-2xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400/50" />
+      </div>
+
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+
+    <!-- Catalog Grid -->
+    <main id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden liquid-glass rounded-3xl p-8 text-center mt-4">
+      <p class="text-sm text-slate-300 font-medium">Layanan tidak ditemukan.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-[11px] text-slate-400/80">
+      <p>© <span id="yearNow"></span> <span id="footerStoreName">RYLIC STORE</span> • All Rights Reserved</p>
+    </footer>
+  </div>
+
+  <!-- MODAL 1: ORDER WHATSAPP -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-md rounded-3xl p-5 sm:p-6 border border-white/20 animate-[fadeIn_0.2s_ease]">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <img id="orderModalImg" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/20" />
+          <div>
+            <span id="orderModalCat" class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Layanan</span>
+            <h3 id="orderModalTitle" class="text-base font-extrabold text-white leading-tight">Judul Layanan</h3>
+            <p id="orderModalSub" class="text-xs text-slate-300/80 mt-0.5">Keterangan</p>
+          </div>
+        </div>
+        <button onclick="closeOrderModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">✕</button>
+      </div>
+
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nama / Nickname Kamu</label>
+          <input id="buyerName" type="text" placeholder="Contoh: Gilang" class="w-full liquid-input rounded-xl px-3.5 py-2.5 text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Catatan / Detail Order</label>
+          <textarea id="buyerNote" rows="2" placeholder="Contoh: Mau order 3 foto HD / Joki rank..." class="w-full liquid-input rounded-xl px-3.5 py-2 text-xs sm:text-sm"></textarea>
+        </div>
+      </div>
+
+      <button onclick="sendWhatsAppOrder()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition">
+        <span>Lanjut Pesan via WhatsApp</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PIN LOGIN ADMIN -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-xs rounded-3xl p-6 text-center border border-white/20">
+      <div class="w-12 h-12 rounded-2xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center mx-auto mb-3 text-sky-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3 class="text-base font-extrabold text-white mb-1">Akses Admin Editor</h3>
+      <p class="text-xs text-slate-300/80 mb-4">Masukkan PIN pemilik untuk mengedit web</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full liquid-input rounded-2xl px-4 py-3 text-center text-lg font-bold tracking-widest mb-3" />
+      <p id="pinError" class="hidden text-xs text-rose-400 mb-3">PIN salah! Coba lagi.</p>
+      <div class="flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-300">Batal</button>
+        <button onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-bold text-white">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADMIN EDITOR PANEL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col border border-white/20 overflow-hidden">
+      <!-- Admin Top Bar -->
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Admin Customizer</h3>
+          <p class="text-[11px] text-sky-300">Atur tampilan, kartu layanan, WA & link sosmed</p>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs">Tutup ✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-3 flex gap-2 border-b border-white/10 pb-3">
+        <button id="tabBtnItems" onclick="switchAdminTab('items')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-white">1. Layanan & Sampul</button>
+        <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-slate-300">2. WA, Sosmed & PIN</button>
+      </div>
+
+      <!-- Tab Content Scrollable -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+
+        <!-- TAB 1: ITEMS & COVER GENERATOR -->
+        <div id="adminTabItems" class="space-y-5">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="formItemHeading" class="text-xs font-extrabold uppercase tracking-wider text-sky-300">+ Tambah Kartu Baru</h4>
+              <button id="cancelEditItemBtn" onclick="resetItemForm()" class="hidden text-[11px] text-rose-300 underline">Batal Edit</button>
+            </div>
+
+            <input type="hidden" id="editItemId" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Judul Kartu</label>
+                <input id="itemTitleInput" type="text" placeholder="Contoh: Jasa HD Foto" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Subjudul / Harga Singkat</label>
+                <input id="itemSubInput" type="text" placeholder="Contoh: Mulai Rp2.000 • Ultra Jernih" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Kategori</label>
+                <input id="itemCatInput" type="text" placeholder="Contoh: Editing / Game / Tools" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Jika Kartu Diklik</label>
+                <select id="itemActionInput" onchange="toggleExternalUrlField()" class="w-full liquid-input rounded-xl px-3 py-2 text-xs">
+                  <option value="whatsapp">Pesan ke WhatsApp</option>
+                  <option value="link">Buka Link Web / YT Lain</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="externalUrlWrapper" class="hidden">
+              <label class="block text-[11px] font-semibold text-sky-300 mb-1">Alamat URL Tujuan (Link Web / YouTube / TikTok)</label>
+              <input id="itemUrlInput" type="url" placeholder="https://youtube.com/..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+
+            <!-- Cover Image Generator or Upload -->
+            <div class="pt-1">
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1.5">Foto Sampul Kartu</label>
+              <div class="flex flex-col sm:flex-row items-center gap-3">
+                <img id="coverPreviewImg" src="" alt="Preview" class="w-24 h-24 rounded-2xl object-cover border border-white/20 bg-slate-900 shrink-0" />
+                <div class="flex-1 w-full space-y-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="generateLiquidCover('sky')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 border border-sky-400/40 text-[11px] font-semibold text-sky-200">Auto Sampul Biru</button>
+                    <button type="button" onclick="generateLiquidCover('indigo')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/25 border border-indigo-400/40 text-[11px] font-semibold text-indigo-200">Auto Ungu</button>
+                    <button type="button" onclick="generateLiquidCover('emerald')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-semibold text-emerald-200">Auto Hijau</button>
+                    <button type="button" onclick="generateLiquidCover('amber')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/25 border border-amber-400/40 text-[11px] font-semibold text-amber-200">Auto Emas</button>
+                  </div>
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-white cursor-pointer">
+                    <span>📁 Upload Foto dari Galeri HP</span>
+                    <input type="file" accept="image/*" onchange="handleCoverUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="saveCatalogItem()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-xs font-bold text-white shadow-md">
+              Simpan Kartu ke Katalog
+            </button>
+          </div>
+
+          <!-- Existing Items List -->
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2.5">Daftar Kartu Aktif</h4>
+            <div id="adminItemsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: STORE SETTINGS, WA, SOCIALS & PIN -->
+        <div id="adminTabSettings" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Identitas Toko</h4>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nama Toko</label>
+              <input id="setStoreName" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Teks Domain / Tagline Kecil</label>
+              <input id="setStoreDomain" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Judul Utama Banner</label>
+              <input id="setHeroHeadline" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Deskripsi Banner</label>
+              <textarea id="setHeroSub" rows="2" class="w-full liquid-input rounded-xl px-3 py-2 text-xs"></textarea>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">WhatsApp & Link Sosmed</h4>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nomor WhatsApp Admin (Awali 628...)</label>
+              <input id="setWaNumber" type="text" placeholder="6281234567890" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Link Saluran WhatsApp</label>
+              <input id="setWaChannel" type="url" placeholder="https://whatsapp.com/channel/..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Link TikTok</label>
+              <input id="setTiktokUrl" type="url" placeholder="https://www.tiktok.com/@..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Link YouTube</label>
+              <input id="setYoutubeUrl" type="url" placeholder="https://www.youtube.com/@..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Keamanan Admin</h4>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">PIN Admin Editor (Default: 2026)</label>
+              <input id="setAdminPin" type="text" maxlength="8" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
+
+          <button type="button" onclick="saveStoreSettings()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-xs font-bold text-white shadow-lg">
+            Simpan Pengaturan Toko
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function createSvgCover(title, badge, theme = 'sky') {
+      const palettes = {
+        sky: ['#0c4a6e', '#0284c7', '#38bdf8'],
+        indigo: ['#1e1b4b', '#4f46e5', '#818cf8'],
+        emerald: ['#064e3b', '#059669', '#34d399'],
+        amber: ['#451a03', '#d97706', '#fbbf24']
+      };
+      const [c1, c2, c3] = palettes[theme] || palettes.sky;
+      const safeTitle = (title || 'RYLIC STORE').slice(0, 22);
+      const safeBadge = (badge || 'RYLICSTR.ID').slice(0, 18);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="55%" stop-color="#090d16"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="30%" cy="25%" r="65%">
+            <stop offset="0%" stop-color="${c3}" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="${c3}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="500" height="500" fill="url(#bg)"/>
+        <rect width="500" height="500" fill="url(#glow)"/>
+        <circle cx="410" cy="95" r="110" fill="${c3}" fill-opacity="0.14"/>
+        <circle cx="90" cy="420" r="130" fill="${c2}" fill-opacity="0.18"/>
+        <rect x="28" y="28" width="444" height="444" rx="36" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+        <rect x="48" y="48" width="180" height="34" rx="17" fill="rgba(255,255,255,0.12)"/>
+        <text x="138" y="70" font-family="sans-serif" font-size="14" font-weight="700" fill="#e0f2fe" text-anchor="middle">${safeBadge}</text>
+        <text x="250" y="268" font-family="sans-serif" font-size="36" font-weight="800" fill="#ffffff" text-anchor="middle">${safeTitle}</text>
+        <text x="250" y="308" font-family="sans-serif" font-size="16" font-weight="600" fill="${c3}" text-anchor="middle">RYLIC STORE OFFICIAL</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const STORAGE_KEY = 'rylic_store_v3_data';
+
+    const defaultState = {
+      settings: {
+        storeName: 'RYLIC STORE',
+        storeDomain: 'rylicstr.vercel.app',
+        heroHeadline: 'Jasa Edit HD & Joki Game Terpercaya',
+        heroSub: 'Pilih layanan di bawah untuk langsung order via WhatsApp atau akses link tools & sosmed resmi kami.',
+        waNumber: '6281234567890',
+        waChannel: 'https://whatsapp.com/channel/0029VaExample',
+        tiktokUrl: 'https://www.tiktok.com/@rylicstore',
+        youtubeUrl: 'https://www.youtube.com/@rylicstore',
+        adminPin: '2026'
+      },
+      items: [
+        {
+          id: 'item-1',
+          title: 'Jasa HD Foto',
+          subtitle: 'Jernih & Tajam • Fast',
+          category: 'Editing',
+          action: 'whatsapp',
+          url: '',
+          cover: createSvgCover('Jasa HD Foto', 'EDITING PRO', 'sky')
+        },
+        {
+          id: 'item-2',
+          title: 'Jasa HD Video',
+          subtitle: '60FPS Smooth • Anti Pecah',
+          category: 'Editing',
+          action: 'whatsapp',
+          url: '',
+          cover: createSvgCover('Jasa HD Video', 'ULTRA HD', 'indigo')
+        },
+        {
+          id: 'item-3',
+          title: 'Jasa SW HD',
+          subtitle: 'Story WA Bening • Anti Kompres',
+          category: 'Editing',
+          action: 'whatsapp',
+          url: '',
+          cover: createSvgCover('Jasa SW HD', 'WHATSAPP HD', 'emerald')
+        },
+        {
+          id: 'item-4',
+          title: 'Jasa Joki Akun FF',
+          subtitle: 'Push Rank Aman & Cepat',
+          category: 'Gaming',
+          action: 'whatsapp',
+          url: '',
+          cover: createSvgCover('Joki Akun FF', 'FREE FIRE', 'amber')
+        },
+        {
+          id: 'item-5',
+          title: 'Joki GLW & Jasgen',
+          subtitle: 'Guild Wars • Proses Kilat',
+          category: 'Gaming',
+          action: 'whatsapp',
+          url: '',
+          cover: createSvgCover('Joki GLW & Jasgen', 'FAST PROCESS', 'sky')
+        },
+        {
+          id: 'item-6',
+          title: 'Tutorial & Preset',
+          subtitle: 'Cek Channel YouTube Kami',
+          category: 'Sosmed',
+          action: 'link',
+          url: 'https://www.youtube.com',
+          cover: createSvgCover('Preset & Tutorial', 'YOUTUBE', 'indigo')
+        }
+      ]
+    };
+
+    let appState = loadState();
+    let activeCategory = 'Semua';
+    let selectedOrderItem = null;
+    let isAdminUnlocked = false;
+    let currentDraftCover = createSvgCover('Layanan Baru', 'RYLIC STORE', 'sky');
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+          items: Array.isArray(parsed.items) ? parsed.items : defaultState.items
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      renderAll();
+    }
+
+    function renderAll() {
+      const s = appState.settings;
+      document.getElementById('storeTitleDisplay').textContent = s.storeName;
+      document.getElementById('storeDomainDisplay').textContent = s.storeDomain;
+      document.getElementById('heroHeadlineDisplay').textContent = s.heroHeadline;
+      document.getElementById('heroSubDisplay').textContent = s.heroSub;
+      document.getElementById('footerStoreName').textContent = s.storeName;
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      const socialBar = document.getElementById('socialLinksBar');
+      const socials = [
+        { label: 'Saluran WA', url: s.waChannel, color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200', icon: '💬' },
+        { label: 'TikTok', url: s.tiktokUrl, color: 'from-sky-500/25 to-cyan-500/20 border-sky-400/35 text-sky-200', icon: '🎵' },
+        { label: 'YouTube', url: s.youtubeUrl, color: 'from-rose-500/25 to-orange-500/20 border-rose-400/35 text-rose-200', icon: '▶️' }
+      ].filter(item => item.url && item.url.trim() !== '');
+
+      socialBar.innerHTML = socials.map(soc => `
+        <a href="${soc.url}" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-2xl bg-gradient-to-r ${soc.color} border text-xs font-bold flex items-center gap-1.5 hover:scale-[1.03] transition">
+          <span>${soc.icon}</span>
+          <span>${soc.label}</span>
+        </a>
+      `).join('');
+
+      const categories = ['Semua', ...new Set(appState.items.map(i => i.category).filter(Boolean))];
+      if (!categories.includes(activeCategory)) activeCategory = 'Semua';
+
+      document.getElementById('categoryPills').innerHTML = categories.map(cat => `
+        <button onclick="setCategory('${cat.replace(/'/g, "\'")}')"
+                class="liquid-pill ${activeCategory === cat ? 'active' : 'text-slate-300'} px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
+          ${cat}
+        </button>
+      `).join('');
+
+      renderCatalog();
+      renderAdminItemsList();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderAll();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = appState.items.filter(item => {
+        const matchCat = activeCategory === 'Semua' || item.category === activeCategory;
+        const matchText = !q || item.title.toLowerCase().includes(q) || (item.subtitle || '').toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="handleCardClick('${item.id}')" class="liquid-card rounded-3xl p-2.5 cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-square rounded-2xl overflow-hidden mb-2.5 bg-slate-900/70 border border-white/10">
+              <img src="${item.cover}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-md border border-white/15 text-sky-200">
+                ${item.category || 'Layanan'}
+              </span>
+            </div>
+            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug px-1 line-clamp-1">${item.title}</h3>
+            <p class="text-[11px] text-slate-300/75 px-1 mt-0.5 line-clamp-1">${item.subtitle || ''}</p>
+          </div>
+          <div class="mt-2.5 pt-2 border-t border-white/10 px-1 flex items-center justify-between text-[11px] font-semibold">
+            <span class="${item.action === 'link' ? 'text-indigo-300' : 'text-emerald-300'}">
+              ${item.action === 'link' ? 'Buka Link ↗' : 'Order WA →'}
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleCardClick(id) {
+      const item = appState.items.find(i => i.id === id);
+      if (!item) return;
+
+      if (item.action === 'link' && item.url) {
+        window.open(item.url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      selectedOrderItem = item;
+      document.getElementById('orderModalImg').src = item.cover;
+      document.getElementById('orderModalCat').textContent = item.category || 'Layanan';
+      document.getElementById('orderModalTitle').textContent = item.title;
+      document.getElementById('orderModalSub').textContent = item.subtitle || '';
+      document.getElementById('orderModal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.add('hidden');
+    }
+
+    function sendWhatsAppOrder() {
+      if (!selectedOrderItem) return;
+      const name = document.getElementById('buyerName').value.trim() || 'Kak';
+      const note = document.getElementById('buyerNote').value.trim() || '-';
+      const wa = (appState.settings.waNumber || '').replace(/[^0-9]/g, '');
+
+      const text = `Halo *${appState.settings.storeName}*! Saya mau order:
+
+• *Layanan:* ${selectedOrderItem.title}
+• *Nama:* ${name}
+• *Catatan:* ${note}
+
+Mohon infonya ya kak!`;
+      const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      closeOrderModal();
+    }
+
+    function checkHashAccess() {
+      if (window.location.hash === '#admin-rylic') {
+        if (!isAdminUnlocked) {
+          openPinModal();
+        } else {
+          openAdminModal();
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', checkHashAccess);
+
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    document.getElementById('secretLogoTrigger').addEventListener('click', () => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        if (!isAdminUnlocked) openPinModal();
+        else openAdminModal();
+      }
+    });
+
+    function openPinModal() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+      if (window.location.hash === '#admin-rylic') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById('pinInput').value.trim();
+      const actual = (appState.settings.adminPin || '2026').trim();
+      if (entered === actual) {
+        isAdminUnlocked = true;
+        document.getElementById('pinModal').classList.add('hidden');
+        document.getElementById('adminHeaderControls').classList.remove('hidden');
+        openAdminModal();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function lockAdminMode() {
+      isAdminUnlocked = false;
+      document.getElementById('adminHeaderControls').classList.add('hidden');
+      closeAdminModal();
+      if (window.location.hash === '#admin-rylic') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function openAdminModal() {
+      if (!isAdminUnlocked) {
+        openPinModal();
+        return;
+      }
+      populateSettingsForm();
+      resetItemForm();
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      const isItems = tab === 'items';
+      document.getElementById('adminTabItems').classList.toggle('hidden', !isItems);
+      document.getElementById('adminTabSettings').classList.toggle('hidden', isItems);
+
+      document.getElementById('tabBtnItems').className = isItems
+        ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-white'
+        : 'flex-1 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-slate-300';
+
+      document.getElementById('tabBtnSettings').className = !isItems
+        ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-white'
+        : 'flex-1 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-slate-300';
+    }
+
+    function toggleExternalUrlField() {
+      const act = document.getElementById('itemActionInput').value;
+      document.getElementById('externalUrlWrapper').classList.toggle('hidden', act !== 'link');
+    }
+
+    function generateLiquidCover(theme) {
+      const title = document.getElementById('itemTitleInput').value.trim() || 'RYLIC STORE';
+      const cat = document.getElementById('itemCatInput').value.trim() || 'OFFICIAL';
+      currentDraftCover = createSvgCover(title, cat.toUpperCase(), theme);
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+    }
+
+    function handleCoverUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSize = 480;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          currentDraftCover = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('coverPreviewImg').src = currentDraftCover;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetItemForm() {
+      document.getElementById('editItemId').value = '';
+      document.getElementById('formItemHeading').textContent = '+ Tambah Kartu Baru';
+      document.getElementById('cancelEditItemBtn').classList.add('hidden');
+      document.getElementById('itemTitleInput').value = '';
+      document.getElementById('itemSubInput').value = '';
+      document.getElementById('itemCatInput').value = '';
+      document.getElementById('itemActionInput').value = 'whatsapp';
+      document.getElementById('itemUrlInput').value = '';
+      toggleExternalUrlField();
+      currentDraftCover = createSvgCover('Layanan Baru', 'RYLIC STORE', 'sky');
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+    }
+
+    function saveCatalogItem() {
+      const id = document.getElementById('editItemId').value;
+      const title = document.getElementById('itemTitleInput').value.trim();
+      if (!title) {
+        alert('Judul kartu wajib diisi!');
+        return;
+      }
+      const subtitle = document.getElementById('itemSubInput').value.trim();
+      const category = document.getElementById('itemCatInput').value.trim() || 'Layanan';
+      const action = document.getElementById('itemActionInput').value;
+      const url = document.getElementById('itemUrlInput').value.trim();
+
+      if (id) {
+        const idx = appState.items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          appState.items[idx] = { ...appState.items[idx], title, subtitle, category, action, url, cover: currentDraftCover };
+        }
+      } else {
+        appState.items.unshift({
+          id: 'item-' + Date.now(),
+          title,
+          subtitle,
+          category,
+          action,
+          url,
+          cover: currentDraftCover
+        });
+      }
+
+      persistState();
+      resetItemForm();
+    }
+
+    function editCatalogItem(id) {
+      const item = appState.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('formItemHeading').textContent = '✏️ Edit Kartu: ' + item.title;
+      document.getElementById('cancelEditItemBtn').classList.remove('hidden');
+      document.getElementById('itemTitleInput').value = item.title;
+      document.getElementById('itemSubInput').value = item.subtitle || '';
+      document.getElementById('itemCatInput').value = item.category || '';
+      document.getElementById('itemActionInput').value = item.action || 'whatsapp';
+      document.getElementById('itemUrlInput').value = item.url || '';
+      toggleExternalUrlField();
+      currentDraftCover = item.cover;
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+    }
+
+    function deleteCatalogItem(id) {
+      if (!confirm('Hapus kartu ini dari katalog?')) return;
+      appState.items = appState.items.filter(i => i.id !== id);
+      persistState();
+    }
+
+    function renderAdminItemsList() {
+      const container = document.getElementById('adminItemsList');
+      if (!container) return;
+      container.innerHTML = appState.items.map(item => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${item.cover}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${item.title}</p>
+              <p class="text-[10px] text-slate-400 truncate">${item.category} • ${item.action === 'link' ? 'Link Web' : 'Order WA'}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editCatalogItem('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-200 text-[11px] font-semibold">Edit</button>
+            <button onclick="deleteCatalogItem('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-[11px] font-semibold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateSettingsForm() {
+      const s = appState.settings;
+      document.getElementById('setStoreName').value = s.storeName;
+      document.getElementById('setStoreDomain').value = s.storeDomain;
+      document.getElementById('setHeroHeadline').value = s.heroHeadline;
+      document.getElementById('setHeroSub').value = s.heroSub;
+      document.getElementById('setWaNumber').value = s.waNumber;
+      document.getElementById('setWaChannel').value = s.waChannel;
+      document.getElementById('setTiktokUrl').value = s.tiktokUrl;
+      document.getElementById('setYoutubeUrl').value = s.youtubeUrl;
+      document.getElementById('setAdminPin').value = s.adminPin;
+    }
+
+    function saveStoreSettings() {
+      appState.settings = {
+        storeName: document.getElementById('setStoreName').value.trim() || 'RYLIC STORE',
+        storeDomain: document.getElementById('setStoreDomain').value.trim() || 'rylicstr.vercel.app',
+        heroHeadline: document.getElementById('setHeroHeadline').value.trim(),
+        heroSub: document.getElementById('setHeroSub').value.trim(),
+        waNumber: document.getElementById('setWaNumber').value.trim(),
+        waChannel: document.getElementById('setWaChannel').value.trim(),
+        tiktokUrl: document.getElementById('setTiktokUrl').value.trim(),
+        youtubeUrl: document.getElementById('setYoutubeUrl').value.trim(),
+        adminPin: document.getElementById('setAdminPin').value.trim() || '2026'
+      };
+      persistState();
+      alert('Pengaturan toko berhasil disimpan!');
+    }
+
+    renderAll();
+    checkHashAccess();
+  </script>
+</body>
+</html>
