@@ -165,6 +165,8 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* Hero Slider / Carousel (4 Slides) */
     .hero-carousel {
@@ -181,55 +183,62 @@
       box-sizing: border-box;
     }
 
-    /* Logo Animasi Setiap Huruf (R Y L I C   S T R) + Full Kolom Tanpa Kotak Hitam Kasar */
-    @keyframes letterWave {
+    /* Animasi Logo Full Kolom Tanpa Latar Belakang (Huruf & Simbol Bergerak) */
+    @keyframes logoFloatWave {
       0%, 100% {
         transform: translateY(0px) scale(1);
-        text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
-        color: #ffffff;
+        filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
       }
       50% {
-        transform: translateY(-7px) scale(1.12);
-        text-shadow: 0 0 22px rgba(125, 211, 252, 0.95), 0 4px 14px rgba(14, 165, 233, 0.65);
-        color: #e0f2fe;
+        transform: translateY(-7px) scale(1.06);
+        filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.9)) drop-shadow(0 4px 12px rgba(14, 165, 233, 0.55));
       }
     }
-    .logo-letter {
-      display: inline-block;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.04em;
-      animation: letterWave 2.2s ease-in-out infinite;
+    @keyframes swooshSweep {
+      0%, 100% {
+        transform: translateX(0px) scaleX(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateX(5px) scaleX(1.03);
+        opacity: 1;
+      }
     }
-    .logo-space {
-      display: inline-block;
-      width: 0.45em;
+    @keyframes sparkleTwinkle {
+      0%, 100% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.28) rotate(22deg);
+        opacity: 1;
+      }
+    }
+    .logo-char {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: logoFloatWave 2.3s ease-in-out infinite;
+    }
+    .logo-swoosh {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: swooshSweep 2.6s ease-in-out infinite;
+    }
+    .logo-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleTwinkle 1.8s ease-in-out infinite;
     }
 
-    /* Animasi Gaya Lagi Ngetik (Typewriter Blink + Smooth Typing) */
-    @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .typewriter-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1em;
-      margin-left: 3px;
-      vertical-align: -0.1em;
-      background-color: #ffffff;
-      animation: cursorBlink 0.85s infinite;
-    }
-
-    /* Animasi Tombol Sosial Media / Support Full Kolom */
+    /* Animasi Tombol Link Full Kolom */
     @keyframes socialBtnFloatGlow {
       0%, 100% {
         transform: translateY(0px) scale(1);
         box-shadow: 0 4px 14px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
       50% {
-        transform: translateY(-2.5px) scale(1.015);
-        box-shadow: 0 8px 22px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        transform: translateY(-2.5px) scale(1.012);
+        box-shadow: 0 8px 22px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       }
     }
     @keyframes btnShine {
@@ -251,16 +260,13 @@
       left: 0;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
       animation: btnShine 3.4s ease-in-out infinite;
       pointer-events: none;
     }
     .social-link-anim:nth-child(2n)::after {
       animation-delay: -1.7s;
     }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30 selection:text-white">
@@ -341,78 +347,113 @@
     <!-- VIEW 1: BERANDA UTAMA (HOME CATALOG VIEW)  -->
     <!-- ========================================== -->
     <div id="homeView">
-      <!-- Hero Banner Carousel (4 Slides) -->
+      <!-- Hero Banner (Liquid Glass) -->
       <section class="liquid-glass rounded-3xl mb-6 relative overflow-hidden">
         <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
         <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none"></div>
 
         <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar">
-          <!-- SLIDE 1: LOGO ANIMASI SETIAP HURUF + FULL KOLOM -->
-          <div class="hero-slide p-4 sm:p-6 flex flex-col items-center justify-center text-center min-h-[215px]">
-            <div class="w-full rounded-2xl bg-slate-950/55 border border-white/15 px-4 py-4 flex flex-col items-center justify-center shadow-inner">
-              <div class="w-full max-w-[260px] h-24 rounded-2xl overflow-hidden flex items-center justify-center mb-2.5 bg-black/60 border border-sky-400/25">
-                <img src="data:image/webp;base64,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" alt="RYLIC STR" class="w-full h-full object-contain opacity-90" />
-              </div>
-              <!-- Animasi Setiap Huruf Logo -->
-              <div id="animatedLogoLetters" class="text-xl sm:text-2xl tracking-wider select-none"></div>
+          <!-- SLIDE 1: LOGO TRANSPARAN FULL KOLOM (ANIMASI HURUF & SIMBOL BERGERAK) -->
+          <div class="hero-slide p-4 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
+            <div class="w-full flex items-center justify-center py-1">
+              <svg viewBox="0 0 680 230" class="w-full h-auto max-h-[155px] overflow-visible select-none" xmlns="http://www.w3.org/2000/svg" aria-label="RYLIC STR">
+                <defs>
+                  <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="52%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                  </linearGradient>
+                  <linearGradient id="swooshGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
+                    <stop offset="35%" stop-color="#ffffff"/>
+                    <stop offset="70%" stop-color="#7dd3fc"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Simbol Swoosh Atas -->
+                <path class="logo-swoosh" style="animation-delay: 0s;"
+                      d="M 105 95 C 165 36, 355 24, 545 48 C 375 34, 195 50, 130 98 Z"
+                      fill="url(#swooshGrad)" />
+
+                <!-- Simbol Sparkle / Bintang Kiri -->
+                <g class="logo-sparkle" style="animation-delay: 0.2s;">
+                  <path d="M 122 52 Q 124 64 136 66 Q 124 68 122 80 Q 120 68 108 66 Q 120 64 122 52 Z" fill="#ffffff"/>
+                </g>
+
+                <!-- Simbol Sparkle / Bintang Kanan Atas -->
+                <g class="logo-sparkle" style="animation-delay: 0.7s;">
+                  <path d="M 488 22 Q 491 40 509 43 Q 491 46 488 64 Q 485 46 467 43 Q 485 40 488 22 Z" fill="#ffffff"/>
+                </g>
+
+                <!-- Huruf R Y L I C -->
+                <g font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-style="italic" font-size="88" fill="url(#metalGrad)" stroke="#0f172a" stroke-width="3" paint-order="stroke">
+                  <text x="155" y="122" class="logo-char" style="animation-delay: 0.00s;">R</text>
+                  <text x="225" y="122" class="logo-char" style="animation-delay: 0.14s;">Y</text>
+                  <text x="292" y="122" class="logo-char" style="animation-delay: 0.28s;">L</text>
+                  <text x="352" y="122" class="logo-char" style="animation-delay: 0.42s;">I</text>
+                  <text x="392" y="122" class="logo-char" style="animation-delay: 0.56s;">C</text>
+                </g>
+
+                <!-- Garis Sayap Kiri & Kanan STR -->
+                <path class="logo-swoosh" style="animation-delay: 0.35s;"
+                      d="M 135 168 L 245 163 L 240 171 L 135 168 Z"
+                      fill="url(#swooshGrad)" />
+                <path class="logo-swoosh" style="animation-delay: 0.35s;"
+                      d="M 545 168 L 435 163 L 440 171 L 545 168 Z"
+                      fill="url(#swooshGrad)" />
+
+                <!-- Huruf S T R -->
+                <g font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-style="italic" font-size="56" fill="url(#metalGrad)" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">
+                  <text x="255" y="184" class="logo-char" style="animation-delay: 0.70s;">S</text>
+                  <text x="315" y="184" class="logo-char" style="animation-delay: 0.84s;">T</text>
+                  <text x="372" y="184" class="logo-char" style="animation-delay: 0.98s;">R</text>
+                </g>
+
+                <!-- Simbol Sparkle Bawah Tengah -->
+                <g class="logo-sparkle" style="animation-delay: 1.1s;">
+                  <path d="M 338 178 Q 340 192 354 194 Q 340 196 338 210 Q 336 196 322 194 Q 336 192 338 178 Z" fill="#ffffff"/>
+                </g>
+              </svg>
             </div>
-            <p class="text-[11px] text-sky-200/80 font-medium mt-2.5 flex items-center gap-1.5">
-              <span>Geser ke kiri untuk info, TikTok & support</span>
-              <span class="animate-pulse">→</span>
+            <p class="text-[11px] text-sky-200/80 font-medium mt-1 flex items-center gap-1.5">
+              <span>Geser ke kiri untuk info lainnya</span>
+              <span>→</span>
             </p>
           </div>
 
-          <!-- SLIDE 2: GAYA LAGI NGETIK (JUDUL & DESKRIPSI) + LINK FULL KOLOM -->
-          <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[215px]">
-            <div class="w-full mb-2 min-h-[2.2rem] flex items-center">
-              <h2 id="heroHeadlineDisplay" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug"></h2>
-              <span class="typewriter-cursor"></span>
-            </div>
-
-            <div class="w-full min-h-[2.6rem] flex items-start">
-              <p id="heroSubDisplay" class="text-xs sm:text-sm text-slate-200/90 font-medium leading-relaxed"></p>
-            </div>
-
-            <!-- Custom Social / Link Bar Full Kolom -->
-            <div id="socialLinksBar" class="hidden flex flex-col gap-2 mt-3.5 w-full"></div>
+          <!-- SLIDE 2: ANIMASI KETIK TANPA GARIS KETIK (TANPA LINK) -->
+          <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[205px]">
+            <h2 id="heroHeadlineDisplay" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1.5 leading-snug min-h-[1.75rem]">
+              Kebutuhan Game & Editing Terpercaya
+            </h2>
+            <p id="heroSubDisplay" class="text-xs sm:text-sm text-slate-200/85 font-medium leading-relaxed min-h-[2.5rem]">
+              Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.
+            </p>
           </div>
 
-          <!-- SLIDE 3: GAYA NGETIK "JANGAN LUPA FOLLOW" (PUTIH SAJA) + TEMPAT TARO TIKTOK FULL KOLOM -->
-          <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[215px]">
-            <div class="w-full mb-3 flex items-center">
-              <h2 id="tiktokTypingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug"></h2>
-              <span class="typewriter-cursor"></span>
-            </div>
-
-            <!-- Wadah TikTok Full Kolom -->
+          <!-- SLIDE 3: SAMA KAYA SLIDE 2, GANTI KATA "JANGAN LUPA FOLLOW" (TANPA GARIS KETIK) + TEMPAT TIKTOK -->
+          <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[205px]">
+            <h2 id="tiktokTypingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2 leading-snug min-h-[1.75rem]">
+              JANGAN LUPA FOLLOW
+            </h2>
             <div id="tiktokSlideContainer" class="w-full space-y-2.5"></div>
           </div>
 
-          <!-- SLIDE 4: SLIDE SUPPORT FULL KOLOM -->
-          <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[215px]">
-            <div class="w-full mb-2.5">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 border border-sky-400/35 text-sky-200 mb-1.5">
-                SUPPORT CENTER
-              </span>
-              <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-                Pusat Bantuan & Support
-              </h2>
-              <p class="text-xs text-slate-300/85 mt-0.5">
-                Butuh bantuan, konfirmasi order, atau info terbaru? Hubungi support di bawah ini.
-              </p>
-            </div>
-
-            <!-- Wadah Support Full Kolom -->
-            <div id="supportSlideContainer" class="w-full space-y-2.5"></div>
+          <!-- SLIDE 4: COMING SOON (ANIMASI KETIK TANPA GARIS KETIK) -->
+          <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
+            <h2 id="comingSoonTypingTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase min-h-[2.25rem]">
+              COMING SOON
+            </h2>
           </div>
         </div>
 
-        <!-- Indikator Titik Geser (4 Dots) -->
+        <!-- Indikator Titik Geser (4 Slides) -->
         <div class="flex items-center justify-center gap-2 pb-3.5">
-          <button type="button" onclick="goHeroSlide(0)" id="heroDot0" aria-label="Slide 1 Logo" class="h-1.5 w-6 rounded-full bg-sky-400 transition-all"></button>
-          <button type="button" onclick="goHeroSlide(1)" id="heroDot1" aria-label="Slide 2 Info" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
-          <button type="button" onclick="goHeroSlide(2)" id="heroDot2" aria-label="Slide 3 TikTok" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
-          <button type="button" onclick="goHeroSlide(3)" id="heroDot3" aria-label="Slide 4 Support" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
+          <button type="button" onclick="goHeroSlide(0)" id="heroDot0" aria-label="Slide 1" class="h-1.5 w-6 rounded-full bg-sky-400 transition-all"></button>
+          <button type="button" onclick="goHeroSlide(1)" id="heroDot1" aria-label="Slide 2" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
+          <button type="button" onclick="goHeroSlide(2)" id="heroDot2" aria-label="Slide 3" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
+          <button type="button" onclick="goHeroSlide(3)" id="heroDot3" aria-label="Slide 4" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
         </div>
       </section>
 
@@ -706,29 +747,17 @@
               <label class="block text-[11px] font-semibold text-emerald-300 mb-1">Nomor WhatsApp Admin (Awali 628...)</label>
               <input id="setWaNumber" type="text" placeholder="6281234567890" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
-          </div>
-
-          <!-- TIKTOK SLIDE 3 & SUPPORT SLIDE 4 MANAGER -->
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Slide 3 (TikTok) & Slide 4 (Support)</h4>
-              <p class="text-[10px] text-slate-400 mt-0.5">Isi link TikTok (atau video ID/URL) untuk Slide 3, serta link/embed Support untuk Slide 4</p>
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Link / Embed TikTok (Slide 3)</label>
+              <label class="block text-[11px] font-semibold text-sky-300 mb-1">Link / Embed TikTok (Slide 3)</label>
               <input id="setTiktokUrl" type="url" placeholder="https://www.tiktok.com/@username atau link video TikTok" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Link / Embed Support (Slide 4 — opsional)</label>
-              <input id="setSupportUrl" type="url" placeholder="https://wa.me/628... atau link halaman bantuan / embed" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
           </div>
 
           <!-- DYNAMIC CUSTOM LINKS MANAGER -->
           <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Tombol Link Banner Full Kolom (Slide 2 & Support)</h4>
-              <p class="text-[10px] text-slate-400 mt-0.5">Tempel link bebas (YT, TikTok, Saluran WA, IG, Support, Web lain)</p>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Tombol Link Banner (Bebas Tambah Sendiri)</h4>
+              <p class="text-[10px] text-slate-400 mt-0.5">Kosongkan jika tidak perlu, atau tempel link bebas (YT, TikTok, Saluran WA, IG, Web lain)</p>
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/60 border border-white/10 space-y-2.5">
@@ -738,7 +767,7 @@
               </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nama Tombol (Opsional — otomatis terdeteksi jika dikosongkan)</label>
-                <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / YouTube / Saluran WA / Support" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+                <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / YouTube / Saluran WA" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
               </div>
               <button type="button" onclick="addCustomLink()" class="w-full py-2 rounded-lg bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/40 text-xs font-bold text-sky-100 transition">
                 + Tambah Link Ini
@@ -839,6 +868,7 @@
         heroHeadline: 'Kebutuhan Game & Editing Terpercaya',
         heroSub: 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.',
         waNumber: '6281234567890',
+        tiktokUrl: '',
         adminPin: '2026',
         maintenanceMode: false,
         customLinks: []
@@ -1207,133 +1237,112 @@
       }
     }
 
-    function renderLetterByLetterLogo() {
-      const container = document.getElementById('animatedLogoLetters');
-      if (!container) return;
-      const text = 'RYLIC STR';
-      let delayIdx = 0;
-      container.innerHTML = text.split('').map(ch => {
-        if (ch === ' ') {
-          return `<span class="logo-space"></span>`;
-        }
-        const delayMs = delayIdx * 110;
-        delayIdx++;
-        return `<span class="logo-letter" style="animation-delay: ${delayMs}ms;">${escAttr(ch)}</span>`;
-      }).join('');
-    }
-
-    function runTypewriter(elementId, fullText, speedMs = 75, pauseAfterMs = 1800) {
+    // Typewriter Engine (Tanpa garis ketik / tanpa kursor)
+    const typingIntervals = {};
+    function startTypewriterNoCursor(elementId, fullText, speedMs = 42, pauseMs = 2600) {
       const el = document.getElementById(elementId);
       if (!el) return;
-      if (el._twTimer) {
-        clearTimeout(el._twTimer);
-        el._twTimer = null;
+      const target = String(fullText || '');
+      if (el.dataset.typingTarget === target && typingIntervals[elementId]) return;
+      el.dataset.typingTarget = target;
+
+      if (typingIntervals[elementId]) {
+        clearTimeout(typingIntervals[elementId]);
+        delete typingIntervals[elementId];
       }
-      const targetText = String(fullText || '');
+
       let idx = 0;
       el.textContent = '';
 
       function step() {
-        if (idx <= targetText.length) {
-          el.textContent = targetText.slice(0, idx);
+        if (el.dataset.typingTarget !== target) return;
+        if (idx <= target.length) {
+          el.textContent = target.slice(0, idx);
           idx++;
-          el._twTimer = setTimeout(step, speedMs);
+          typingIntervals[elementId] = setTimeout(step, speedMs);
         } else {
-          el._twTimer = setTimeout(() => {
+          typingIntervals[elementId] = setTimeout(() => {
             idx = 0;
-            el.textContent = '';
-            el._twTimer = setTimeout(step, 350);
-          }, pauseAfterMs);
+            step();
+          }, pauseMs);
         }
       }
       step();
     }
 
-    function extractTikTokVideoId(url) {
-      if (!url) return null;
-      const m = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i) || url.match(/tiktok\.com\/.*\/video\/(\d+)/i);
-      return m ? m[1] : null;
+    function goHeroSlide(index) {
+      const carousel = document.getElementById('heroCarousel');
+      if (!carousel) return;
+      const slideWidth = carousel.clientWidth || 1;
+      carousel.scrollTo({ left: slideWidth * index, behavior: 'smooth' });
+      updateHeroDots(index);
     }
 
-    function renderTikTokSlide() {
+    function updateHeroDots(forcedIdx) {
+      const carousel = document.getElementById('heroCarousel');
+      if (!carousel) return;
+      const slideWidth = carousel.clientWidth || 1;
+      const activeIdx = typeof forcedIdx === 'number'
+        ? forcedIdx
+        : Math.round(carousel.scrollLeft / slideWidth);
+
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('heroDot' + i);
+        if (!dot) continue;
+        if (i === activeIdx) {
+          dot.className = 'h-1.5 w-6 rounded-full bg-sky-400 transition-all';
+        } else {
+          dot.className = 'h-1.5 w-2 rounded-full bg-white/30 transition-all';
+        }
+      }
+    }
+
+    function renderTiktokSlide() {
       const container = document.getElementById('tiktokSlideContainer');
       if (!container) return;
-      const s = appState.settings;
-      const allLinks = Array.isArray(s.customLinks) ? s.customLinks : [];
-      const tiktokFromLinks = allLinks.find(l => (l.url || '').toLowerCase().includes('tiktok.com') || (l.label || '').toLowerCase().includes('tiktok'));
-      const tiktokUrl = (s.tiktokUrl || '').trim() || (tiktokFromLinks ? tiktokFromLinks.url : '');
+      const links = appState.settings.customLinks || [];
+      const tiktokLinks = links.filter(l =>
+        (l.url || '').toLowerCase().includes('tiktok.com') ||
+        (l.label || '').toLowerCase().includes('tiktok')
+      );
+      const primaryUrl = (appState.settings.tiktokUrl || '').trim() || (tiktokLinks[0] ? tiktokLinks[0].url : '');
 
-      if (!tiktokUrl) {
+      const videoMatch = primaryUrl.match(/\/video\/(\d+)/);
+      if (videoMatch && videoMatch[1]) {
+        const vidId = videoMatch[1];
         container.innerHTML = `
-          <div class="w-full rounded-2xl bg-slate-950/55 border border-white/15 p-4 text-center">
-            <p class="text-xs font-semibold text-white">Tempat TikTok (Slide 3)</p>
-            <p class="text-[11px] text-slate-300/80 mt-1">Tambahkan link TikTok di menu <strong>Edit Web → Pengaturan Toko</strong> agar tampil penuh di kolom ini.</p>
+          <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-black/40">
+            <iframe src="https://www.tiktok.com/embed/v2/${vidId}" class="w-full h-[260px]" frameborder="0" allowfullscreen loading="lazy"></iframe>
           </div>
+          <a href="${escAttr(primaryUrl)}" target="_blank" rel="noopener noreferrer"
+             class="social-link-anim w-full px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500/30 to-cyan-500/25 border border-sky-400/40 text-sky-100 text-xs font-bold flex items-center justify-center gap-2">
+            <span>Buka di TikTok</span>
+            <span>↗</span>
+          </a>
         `;
         return;
       }
 
-      const vidId = extractTikTokVideoId(tiktokUrl);
-      const embedHtml = vidId
-        ? `<div class="w-full rounded-2xl overflow-hidden border border-white/20 bg-black/60 mb-2.5">
-             <iframe src="https://www.tiktok.com/embed/v2/${escAttr(vidId)}" class="w-full h-44 border-0" allow="encrypted-media;" allowfullscreen></iframe>
-           </div>`
-        : '';
-
-      container.innerHTML = `
-        ${embedHtml}
-        <a href="${escAttr(tiktokUrl)}" target="_blank" rel="noopener noreferrer"
-           class="social-link-anim w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-500/25 to-cyan-500/20 border border-sky-300/40 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 backdrop-blur-md transition">
-          <svg class="w-4 h-4 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          <span>Buka TikTok Sekarang</span>
-        </a>
-      `;
-    }
-
-    function renderSupportSlide() {
-      const container = document.getElementById('supportSlideContainer');
-      if (!container) return;
-      const s = appState.settings;
-      const waDigits = (s.waNumber || '').replace(/[^0-9]/g, '');
-      const defaultWaSupport = waDigits
-        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(`Halo Admin ${s.storeName}, saya butuh bantuan / support.`)}`
-        : '';
-      const supportUrl = (s.supportUrl || '').trim() || defaultWaSupport;
-      const allLinks = Array.isArray(s.customLinks) ? s.customLinks : [];
-      const extraSupportLinks = allLinks.filter(l => {
-        const comb = ((l.url || '') + ' ' + (l.label || '')).toLowerCase();
-        return comb.includes('support') || comb.includes('bantuan') || comb.includes('cs') || comb.includes('saluran') || comb.includes('channel');
-      });
-
-      const buttons = [];
-      if (supportUrl) {
-        buttons.push(`
-          <a href="${escAttr(supportUrl)}" target="_blank" rel="noopener noreferrer"
-             class="social-link-anim w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500/25 to-teal-500/20 border border-emerald-300/40 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 backdrop-blur-md transition">
-            <span>💬</span>
-            <span>Chat Support / Bantuan</span>
-          </a>
-        `);
-      }
-      extraSupportLinks.forEach(item => {
-        const meta = detectLinkMeta(item.url, item.label);
-        buttons.push(`
-          <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
-             class="social-link-anim w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-center gap-2 backdrop-blur-md transition">
-            <span>${meta.icon}</span>
-            <span>${meta.label}</span>
-          </a>
-        `);
-      });
-
-      if (buttons.length === 0) {
+      if (primaryUrl) {
+        const handleMatch = primaryUrl.match(/tiktok\.com\/(@[a-zA-Z0-9._]+)/i);
+        const handleText = handleMatch ? handleMatch[1] : 'TikTok Official';
         container.innerHTML = `
-          <div class="w-full rounded-2xl bg-slate-950/55 border border-white/15 p-3.5 text-center">
-            <p class="text-xs text-slate-300">Atur nomor WA atau link Support di menu <strong>Edit Web → Pengaturan Toko</strong>.</p>
-          </div>
+          <a href="${escAttr(primaryUrl)}" target="_blank" rel="noopener noreferrer"
+             class="social-link-anim w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500/30 to-cyan-500/25 border border-sky-400/40 text-white text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-5 h-5 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span class="truncate">${escAttr(handleText)}</span>
+            </span>
+            <span class="text-xs text-sky-200 shrink-0">Follow ↗</span>
+          </a>
         `;
       } else {
-        container.innerHTML = buttons.join('');
+        container.innerHTML = `
+          <div class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-dashed border-white/25 text-center">
+            <p class="text-xs text-slate-300/85 font-medium">Tempat Link / Video TikTok</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan link TikTok di menu Edit Web → Pengaturan Toko</p>
+          </div>
+        `;
       }
     }
 
@@ -1344,32 +1353,13 @@
       document.getElementById('footerStoreName').textContent = s.storeName;
       document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-      renderLetterByLetterLogo();
-      runTypewriter('heroHeadlineDisplay', s.heroHeadline || 'Kebutuhan Game & Editing Terpercaya', 70, 1700);
-      runTypewriter('heroSubDisplay', s.heroSub || 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.', 35, 2200);
-      runTypewriter('tiktokTypingTitle', 'JANGAN LUPA FOLLOW', 80, 1600);
+      // Animasi ketik tanpa garis ketik untuk Slide 2, Slide 3, dan Slide 4
+      startTypewriterNoCursor('heroHeadlineDisplay', s.heroHeadline || 'Kebutuhan Game & Editing Terpercaya', 42, 3200);
+      startTypewriterNoCursor('heroSubDisplay', s.heroSub || 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.', 24, 3800);
+      startTypewriterNoCursor('tiktokTypingTitle', 'JANGAN LUPA FOLLOW', 60, 2600);
+      startTypewriterNoCursor('comingSoonTypingTitle', 'COMING SOON', 75, 2400);
 
-      const socialBar = document.getElementById('socialLinksBar');
-      const links = s.customLinks || [];
-      if (links.length === 0) {
-        socialBar.classList.add('hidden');
-        socialBar.innerHTML = '';
-      } else {
-        socialBar.classList.remove('hidden');
-        socialBar.innerHTML = links.map(item => {
-          const meta = detectLinkMeta(item.url, item.label);
-          return `
-            <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
-               class="social-link-anim w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs font-bold flex items-center justify-center gap-2 backdrop-blur-md transition">
-              <span class="animate-pulse">${meta.icon}</span>
-              <span>${meta.label}</span>
-            </a>
-          `;
-        }).join('');
-      }
-
-      renderTikTokSlide();
-      renderSupportSlide();
+      renderTiktokSlide();
 
       const categories = ['Semua', ...new Set(appState.items.map(i => i.category).filter(Boolean))];
       if (!categories.includes(activeCategory)) activeCategory = 'Semua';
@@ -1385,241 +1375,6 @@
       renderCatalog();
       renderAdminItemsList();
       renderCustomLinksAdminList();
-    }
-
-    function goHeroSlide(index) {
-      const el = document.getElementById('heroCarousel');
-      if (!el) return;
-      el.scrollTo({ left: el.clientWidth * index, behavior: 'smooth' });
-    }
-
-    function updateHeroDots() {
-      const el = document.getElementById('heroCarousel');
-      if (!el) return;
-      const idx = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
-      for (let i = 0; i < 4; i++) {
-        const dot = document.getElementById('heroDot' + i);
-        if (dot) {
-          dot.className = idx === i
-            ? 'h-1.5 w-6 rounded-full bg-sky-400 transition-all'
-            : 'h-1.5 w-2 rounded-full bg-white/30 transition-all';
-        }
-      }
-    }
-
-    renderAll();
-      if (currentOpenedServiceId) {
-        renderPackageDetailView();
-      }
-      try {
-        await saveStateToSupabase(appState);
-        return true;
-      } catch (err) {
-        console.error(err);
-        if (showCloudError) {
-          alert('Perubahan tersimpan di perangkat ini, namun gagal tersinkron ke Supabase:\n' + err.message);
-        }
-        return false;
-      }
-    }
-
-    async function initStoreFromCloud() {
-      try {
-        const cloudState = await fetchStateFromSupabase();
-        if (cloudState) {
-          appState = cloudState;
-          saveLocalState(appState);
-          renderAll();
-          if (currentOpenedServiceId) {
-            renderPackageDetailView();
-          }
-        }
-      } catch (err) {
-        console.warn('Menggunakan cache lokal / default:', err.message);
-      }
-    }
-
-    function detectLinkMeta(url, customLabel) {
-      const lower = (url || '').toLowerCase();
-      const lblLower = (customLabel || '').toLowerCase();
-
-      // Saluran WA (WhatsApp Channel)
-      if (lower.includes('whatsapp.com/channel') || lblLower.includes('saluran') || lblLower.includes('channel')) {
-        return {
-          label: customLabel || 'Saluran WA',
-          icon: `<svg class="w-4 h-4 text-emerald-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.66 15l-1.2 4.38a.75.75 0 0 0 .92.92l4.38-1.2A10 10 0 1 0 12 2zm0 4.5a5.5 5.5 0 0 1 5.5 5.5h-1.8a3.7 3.7 0 0 0-3.7-3.7V6.5zm0 3a2.5 2.5 0 0 1 2.5 2.5h-1.7a.8.8 0 0 0-.8-.8V9.5zm-1.2 4.3a1.4 1.4 0 1 1 2.4 1l-.9 1.7h-.6l-.9-1.7a1.4 1.4 0 0 1 0-1z"/></svg>`,
-          color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200'
-        };
-      }
-
-      // WhatsApp Chat / Nomor
-      if (lower.includes('wa.me') || lower.includes('whatsapp.com') || lblLower.includes('wa') || lblLower.includes('whatsapp')) {
-        return {
-          label: customLabel || 'WhatsApp',
-          icon: `<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>`,
-          color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200'
-        };
-      }
-
-      // TikTok
-      if (lower.includes('tiktok.com') || lblLower.includes('tiktok')) {
-        return {
-          label: customLabel || 'TikTok',
-          icon: `<svg class="w-4 h-4 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
-          color: 'from-sky-500/25 to-cyan-500/20 border-sky-400/35 text-sky-200'
-        };
-      }
-
-      // YouTube
-      if (lower.includes('youtube.com') || lower.includes('youtu.be') || lblLower.includes('youtube') || lblLower.includes('yt')) {
-        return {
-          label: customLabel || 'YouTube',
-          icon: `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`,
-          color: 'from-rose-500/25 to-orange-500/20 border-rose-400/35 text-rose-200'
-        };
-      }
-
-      // Instagram
-      if (lower.includes('instagram.com') || lblLower.includes('instagram') || lblLower.includes('ig')) {
-        return {
-          label: customLabel || 'Instagram',
-          icon: `<svg class="w-4 h-4 text-pink-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
-          color: 'from-fuchsia-500/25 to-pink-500/20 border-fuchsia-400/35 text-fuchsia-200'
-        };
-      }
-
-      // Discord
-      if (lower.includes('discord.gg') || lower.includes('discord.com') || lblLower.includes('discord')) {
-        return {
-          label: customLabel || 'Discord',
-          icon: `<svg class="w-4 h-4 text-indigo-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.07.07 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.89.07.07 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.04 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.07.07 0 0 1-.01.12c-.6.35-1.22.65-1.87.89a.07.07 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.67-3.54-13.66a.06.06 0 0 0-.03-.03z"/></svg>`,
-          color: 'from-indigo-500/25 to-violet-500/20 border-indigo-400/35 text-indigo-200'
-        };
-      }
-
-      // Telegram
-      if (lower.includes('t.me') || lower.includes('telegram.') || lblLower.includes('telegram')) {
-        return {
-          label: customLabel || 'Telegram',
-          icon: `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>`,
-          color: 'from-sky-500/25 to-blue-500/20 border-sky-400/35 text-sky-200'
-        };
-      }
-
-      let fallbackHost = 'Kunjungi Link';
-      try { fallbackHost = new URL(url).hostname.replace('www.', ''); } catch (e) {}
-      return {
-        label: customLabel || fallbackHost,
-        icon: `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
-        color: 'from-white/15 to-white/5 border-white/25 text-white'
-      };
-    }
-
-    function applyMaintenanceView() {
-      const isMaint = Boolean(appState.settings.maintenanceMode);
-      const badge = document.getElementById('storeStatusBadge');
-      const dot = document.getElementById('storeStatusDot');
-      const statusText = document.getElementById('storeStatusText');
-      const maintScreen = document.getElementById('maintenanceScreen');
-      const homeView = document.getElementById('homeView');
-      const pkgView = document.getElementById('packageDetailView');
-
-      if (isMaint) {
-        badge.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-bold text-amber-300 flex items-center gap-1';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
-        statusText.textContent = 'Maintenance';
-      } else {
-        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300 flex items-center gap-1';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-        statusText.textContent = 'Online';
-      }
-
-      if (isMaint && !isAdminUnlocked) {
-        maintScreen.classList.remove('hidden');
-        homeView.classList.add('hidden');
-        pkgView.classList.add('hidden');
-        document.getElementById('homeNavBtn').classList.add('hidden');
-      } else {
-        maintScreen.classList.add('hidden');
-        if (currentOpenedServiceId) {
-          homeView.classList.add('hidden');
-          pkgView.classList.remove('hidden');
-          document.getElementById('homeNavBtn').classList.remove('hidden');
-        } else {
-          pkgView.classList.add('hidden');
-          homeView.classList.remove('hidden');
-          document.getElementById('homeNavBtn').classList.add('hidden');
-        }
-      }
-    }
-
-    function renderAll() {
-      const s = appState.settings;
-      document.getElementById('storeTitleDisplay').textContent = s.storeName;
-      document.getElementById('storeDomainDisplay').textContent = s.storeDomain;
-      document.getElementById('heroHeadlineDisplay').textContent = s.heroHeadline;
-      const cloneEl = document.getElementById('heroHeadlineClone');
-      if (cloneEl) cloneEl.textContent = s.heroHeadline;
-      document.getElementById('heroSubDisplay').textContent = s.heroSub;
-      const subCloneEl = document.getElementById('heroSubClone');
-      if (subCloneEl) subCloneEl.textContent = s.heroSub;
-      document.getElementById('footerStoreName').textContent = s.storeName;
-      document.getElementById('yearNow').textContent = new Date().getFullYear();
-
-      const socialBar = document.getElementById('socialLinksBar');
-      const links = s.customLinks || [];
-      if (links.length === 0) {
-        socialBar.classList.add('hidden');
-        socialBar.innerHTML = '';
-      } else {
-        socialBar.classList.remove('hidden');
-        socialBar.innerHTML = links.map(item => {
-          const meta = detectLinkMeta(item.url, item.label);
-          return `
-            <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
-               class="social-link-anim px-3.5 py-2 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs font-bold flex items-center gap-1.5 backdrop-blur-md transition">
-              <span class="animate-pulse">${meta.icon}</span>
-              <span>${meta.label}</span>
-            </a>
-          `;
-        }).join('');
-      }
-
-      const categories = ['Semua', ...new Set(appState.items.map(i => i.category).filter(Boolean))];
-      if (!categories.includes(activeCategory)) activeCategory = 'Semua';
-
-      document.getElementById('categoryPills').innerHTML = categories.map(cat => `
-        <button data-cat="${escAttr(cat)}" onclick="setCategory(this.dataset.cat)"
-                class="liquid-pill ${activeCategory === cat ? 'active' : 'text-slate-300'} px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
-          ${cat}
-        </button>
-      `).join('');
-
-      applyMaintenanceView();
-      renderCatalog();
-      renderAdminItemsList();
-      renderCustomLinksAdminList();
-    }
-
-
-    function goHeroSlide(index) {
-      const el = document.getElementById('heroCarousel');
-      if (!el) return;
-      el.scrollTo({ left: el.clientWidth * index, behavior: 'smooth' });
-    }
-
-    function updateHeroDots() {
-      const el = document.getElementById('heroCarousel');
-      const d0 = document.getElementById('heroDot0');
-      const d1 = document.getElementById('heroDot1');
-      if (!el || !d0 || !d1) return;
-      const idx = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
-      d0.className = idx === 0
-        ? 'h-1.5 w-6 rounded-full bg-sky-400 transition-all'
-        : 'h-1.5 w-2 rounded-full bg-white/30 transition-all';
-      d1.className = idx === 1
-        ? 'h-1.5 w-6 rounded-full bg-sky-400 transition-all'
-        : 'h-1.5 w-2 rounded-full bg-white/30 transition-all';
     }
 
     function setCategory(cat) {
@@ -2233,7 +1988,6 @@
       document.getElementById('setHeroSub').value = s.heroSub;
       document.getElementById('setWaNumber').value = s.waNumber;
       document.getElementById('setTiktokUrl').value = s.tiktokUrl || '';
-      document.getElementById('setSupportUrl').value = s.supportUrl || '';
       document.getElementById('setAdminPin').value = s.adminPin;
       renderCustomLinksAdminList();
      updateVisitorStatsDisplay();
@@ -2249,7 +2003,6 @@
         heroSub: document.getElementById('setHeroSub').value.trim(),
         waNumber: document.getElementById('setWaNumber').value.trim(),
         tiktokUrl: document.getElementById('setTiktokUrl').value.trim(),
-        supportUrl: document.getElementById('setSupportUrl').value.trim(),
         adminPin: document.getElementById('setAdminPin').value.trim() || '2026'
       };
       const synced = await persistState(true);
