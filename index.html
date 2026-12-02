@@ -306,7 +306,7 @@
         <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none"></div>
 
         <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar">
-          <!-- SLIDE 1: ANIMASI KETIK TANPA GARIS KETIK (TANPA LINK) -->
+          <!-- SLIDE 1: ANIMASI KETIK BERURUTAN DARI ATAS DULU BARU BAWAH -->
           <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[205px]">
             <h2 id="heroHeadlineDisplay" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1.5 leading-snug min-h-[1.75rem]">
               Kebutuhan Game & Editing Terpercaya
@@ -316,18 +316,18 @@
             </p>
           </div>
 
-          <!-- SLIDE 2: JANGAN LUPA FOLLOW (TANPA GARIS KETIK) + TEMPAT TIKTOK -->
-          <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[205px]">
+          <!-- SLIDE 2: KETENGAH + 𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖 + TEMPAT TIKTOK -->
+          <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
             <h2 id="tiktokTypingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2 leading-snug min-h-[1.75rem]">
-              JANGAN LUPA FOLLOW
+              𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖
             </h2>
             <div id="tiktokSlideContainer" class="w-full space-y-2.5"></div>
           </div>
 
-          <!-- SLIDE 3: COMING SOON (ANIMASI KETIK TANPA GARIS KETIK) -->
+          <!-- SLIDE 3: KETENGAH + FONT 𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍 -->
           <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
             <h2 id="comingSoonTypingTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase min-h-[2.25rem]">
-              COMING SOON
+              𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍
             </h2>
           </div>
         </div>
@@ -620,11 +620,11 @@
               <input id="setStoreDomain" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Judul Utama Banner</label>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Judul Utama Banner (Slide 1 Atas)</label>
               <input id="setHeroHeadline" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Deskripsi Banner</label>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Deskripsi Banner (Slide 1 Bawah)</label>
               <textarea id="setHeroSub" rows="2" class="w-full liquid-input rounded-xl px-3 py-2 text-xs"></textarea>
             </div>
             <div>
@@ -1115,37 +1115,68 @@
       }
     }
 
-    // Typewriter Engine (Tanpa garis ketik / tanpa kursor)
-    const typingIntervals = {};
-    function startTypewriterNoCursor(elementId, fullText, speedMs = 42, pauseMs = 2600) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      const target = String(fullText || '');
-      if (el.dataset.typingTarget === target && typingIntervals[elementId]) return;
-      el.dataset.typingTarget = target;
+    // Sequentially typed across all 3 slides (Slide 1 top -> Slide 1 bottom -> Slide 2 -> Slide 3)
+    let sequentialTimerId = null;
+    let sequentialSignature = '';
 
-      if (typingIntervals[elementId]) {
-        clearTimeout(typingIntervals[elementId]);
-        delete typingIntervals[elementId];
+    function startSequentialSlidesTyping(s1Top, s1Bottom, s2Text, s3Text, charDelay = 45, pauseEndMs = 2600) {
+      const signature = `${s1Top}|||${s1Bottom}|||${s2Text}|||${s3Text}`;
+      if (signature === sequentialSignature && sequentialTimerId) return;
+      sequentialSignature = signature;
+
+      if (sequentialTimerId) {
+        clearTimeout(sequentialTimerId);
+        sequentialTimerId = null;
       }
 
-      let idx = 0;
-      el.textContent = '';
+      const el1Top = document.getElementById('heroHeadlineDisplay');
+      const el1Bottom = document.getElementById('heroSubDisplay');
+      const el2 = document.getElementById('tiktokTypingTitle');
+      const el3 = document.getElementById('comingSoonTypingTitle');
 
-      function step() {
-        if (el.dataset.typingTarget !== target) return;
-        if (idx <= target.length) {
-          el.textContent = target.slice(0, idx);
-          idx++;
-          typingIntervals[elementId] = setTimeout(step, speedMs);
+      const steps = [
+        { el: el1Top, chars: Array.from(String(s1Top || '')) },
+        { el: el1Bottom, chars: Array.from(String(s1Bottom || '')) },
+        { el: el2, chars: Array.from(String(s2Text || '')) },
+        { el: el3, chars: Array.from(String(s3Text || '')) }
+      ];
+
+      function clearAll() {
+        steps.forEach(st => {
+          if (st.el) st.el.textContent = '';
+        });
+      }
+
+      let stepIdx = 0;
+      let charIdx = 0;
+
+      function tick() {
+        if (sequentialSignature !== signature) return;
+
+        if (stepIdx < steps.length) {
+          const current = steps[stepIdx];
+          if (charIdx <= current.chars.length) {
+            if (current.el) current.el.textContent = current.chars.slice(0, charIdx).join('');
+            charIdx++;
+            sequentialTimerId = setTimeout(tick, charDelay);
+          } else {
+            stepIdx++;
+            charIdx = 0;
+            sequentialTimerId = setTimeout(tick, 180);
+          }
         } else {
-          typingIntervals[elementId] = setTimeout(() => {
-            idx = 0;
-            step();
-          }, pauseMs);
+          sequentialTimerId = setTimeout(() => {
+            if (sequentialSignature !== signature) return;
+            clearAll();
+            stepIdx = 0;
+            charIdx = 0;
+            sequentialTimerId = setTimeout(tick, 320);
+          }, pauseEndMs);
         }
       }
-      step();
+
+      clearAll();
+      tick();
     }
 
     function goHeroSlide(index) {
@@ -1231,10 +1262,14 @@
       document.getElementById('footerStoreName').textContent = s.storeName;
       document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-      startTypewriterNoCursor('heroHeadlineDisplay', s.heroHeadline || 'Kebutuhan Game & Editing Terpercaya', 42, 3200);
-      startTypewriterNoCursor('heroSubDisplay', s.heroSub || 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.', 24, 3800);
-      startTypewriterNoCursor('tiktokTypingTitle', 'JANGAN LUPA FOLLOW', 60, 2600);
-      startTypewriterNoCursor('comingSoonTypingTitle', 'COMING SOON', 75, 2400);
+      startSequentialSlidesTyping(
+        s.heroHeadline || 'Kebutuhan Game & Editing Terpercaya',
+        s.heroSub || 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.',
+        '𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖',
+        '𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍',
+        45,
+        2600
+      );
 
       renderTiktokSlide();
 
