@@ -34,90 +34,127 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.42;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+      filter: blur(85px);
+      opacity: 0.52;
+      animation: floatOrb 14s ease-in-out infinite alternate;
     }
 
     .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, #38bdf8, #3b82f6);
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #38bdf8, #2563eb);
       top: -80px;
       left: -60px;
     }
 
     .orb-2 {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, #818cf8, #6366f1);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #06b6d4, #6366f1);
       bottom: 8%;
       right: -100px;
-      animation-delay: -6s;
+      animation-delay: -5s;
     }
 
     .orb-3 {
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, #2dd4bf, #0ea5e9);
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, #38bdf8, #0284c7);
       top: 45%;
       left: 20%;
-      opacity: 0.22;
-      animation-delay: -11s;
+      opacity: 0.3;
+      animation-delay: -9s;
     }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 45px) scale(1.12); }
+      100% { transform: translate(35px, 45px) scale(1.14); }
     }
 
     /* Liquid Glass Surfaces */
     .liquid-glass {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(56, 189, 248, 0.06) 50%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-bottom-color: rgba(56, 189, 248, 0.24);
+      border-right-color: rgba(56, 189, 248, 0.24);
       box-shadow:
-        0 12px 36px -8px rgba(0, 0, 0, 0.55),
-        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        0 20px 42px -10px rgba(0, 0, 0, 0.62),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 10px rgba(14, 165, 233, 0.18);
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      pointer-events: none;
     }
 
     .liquid-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(56, 189, 248, 0.05) 55%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom-color: rgba(56, 189, 248, 0.22);
+      border-right-color: rgba(56, 189, 248, 0.22);
       box-shadow:
-        0 10px 30px -10px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        0 14px 34px -10px rgba(0, 0, 0, 0.65),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+        inset 0 -2px 8px rgba(14, 165, 233, 0.14);
+      overflow: hidden;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .liquid-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      pointer-events: none;
     }
 
     .liquid-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, 0.45);
+      border-color: rgba(125, 211, 252, 0.5);
       box-shadow:
-        0 18px 38px -12px rgba(14, 165, 233, 0.28),
-        inset 0 1px 1px rgba(255, 255, 255, 0.32);
+        0 20px 44px -12px rgba(14, 165, 233, 0.32),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52);
     }
 
     .liquid-pill {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 14px rgba(0, 0, 0, 0.28);
       transition: all 0.2s ease;
     }
 
     .liquid-pill.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.28));
-      border-color: rgba(125, 211, 252, 0.55);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.72), rgba(14, 165, 233, 0.68));
+      border-color: rgba(186, 230, 253, 0.58);
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.36), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
     }
 
     .liquid-input {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
       color: #f8fafc;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -125,7 +162,7 @@
     .liquid-input:focus {
       outline: none;
       border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -1086,7 +1123,7 @@
             <div>
               <div class="relative aspect-square rounded-2xl overflow-hidden mb-2.5 bg-slate-900/70 border border-white/10">
                 <img src="${item.cover}" alt="${escAttr(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-md border border-white/15 text-sky-200">
+                <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/45 backdrop-blur-md border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] text-sky-100">
                   ${item.category || 'Layanan'}
                 </span>
               </div>
