@@ -183,56 +183,53 @@
       box-sizing: border-box;
     }
 
-    /* Animasi Tombol Link Slide 2 Bergantian Atas-Bawah (Keluar-Masuk Berurutan) */
-    @keyframes socialVerticalInOut {
+    /* Animasi Tombol Link Slide 2: Tampil 2 Link Bergantian Atas-Bawah (Keluar-Masuk) */
+    @keyframes socialPairIn {
       0% {
         opacity: 0;
-        transform: translateY(18px) scale(0.95);
+        transform: translateY(20px) scale(0.96);
         filter: brightness(0.92);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
       }
-      12% {
-        opacity: 1;
-        transform: translateY(-3px) scale(1.015);
-        filter: brightness(1.16);
-        box-shadow: 0 10px 24px rgba(56, 189, 248, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.68);
-      }
-      22%, 68% {
+      100% {
         opacity: 1;
         transform: translateY(0px) scale(1);
         filter: brightness(1);
-        box-shadow: 0 4px 14px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
-      82% {
-        opacity: 0;
-        transform: translateY(-18px) scale(0.95);
-        filter: brightness(0.9);
+    }
+    @keyframes socialPairOut {
+      0% {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+        filter: brightness(1);
       }
       100% {
         opacity: 0;
-        transform: translateY(18px) scale(0.95);
+        transform: translateY(-20px) scale(0.96);
+        filter: brightness(0.92);
       }
     }
-    @keyframes btnShineTurn {
-      0%, 10% { transform: translateX(-150%) skewX(-22deg); opacity: 0; }
-      18% { opacity: 1; }
-      38% { transform: translateX(280%) skewX(-22deg); opacity: 0; }
-      100% { transform: translateX(280%) skewX(-22deg); opacity: 0; }
+    @keyframes btnShine {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      50%, 100% { transform: translateX(260%) skewX(-22deg); }
     }
     .social-link-anim {
       position: relative;
       overflow: hidden;
-      animation: socialVerticalInOut var(--cycle-dur, 5.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--turn-delay, 0s) infinite both;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      animation: socialPairIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0s) both;
+    }
+    .social-link-anim.is-exiting {
+      animation: socialPairOut 0.42s cubic-bezier(0.4, 0, 0.2, 1) var(--stagger-delay, 0s) forwards;
     }
     .social-link-anim::after {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
-      width: 48%;
+      width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      animation: btnShineTurn var(--cycle-dur, 5.2s) ease-in-out var(--turn-delay, 0s) infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      animation: btnShine 3.2s ease-in-out infinite;
       pointer-events: none;
     }
   </style>
@@ -331,12 +328,9 @@
             </p>
           </div>
 
-          <!-- SLIDE 2: 𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖 + CUSTOM LINKS ANIMASI -->
+          <!-- SLIDE 2: KHUSUS 2 LINK BERGANTIAN ATAS-BAWA -->
           <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
-            <h2 id="tiktokTypingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-3 leading-snug min-h-[1.75rem] text-center w-full">
-              𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖
-            </h2>
-            <div id="tiktokSlideContainer" class="w-full space-y-2.5 flex flex-col items-center"></div>
+            <div id="tiktokSlideContainer" class="w-full space-y-2.5 flex flex-col items-center justify-center"></div>
           </div>
 
           <!-- SLIDE 3: 𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍 (ANIMASI KETIK TANPA GARIS KETIK) -->
@@ -1193,20 +1187,49 @@
       }
     }
 
-    function renderTiktokSlide() {
+    let slide2PairTimer = null;
+    let slide2SwapTimeout = null;
+    let slide2BatchIdx = 0;
+
+    function renderTiktokSlide(resetBatch = true) {
       const container = document.getElementById('tiktokSlideContainer');
       if (!container) return;
       const links = appState.settings.customLinks || [];
 
-      if (links.length > 0) {
-        const staggerSec = 0.22;
-        const cycleDur = Math.max(4.6, 3.8 + links.length * staggerSec);
-        container.innerHTML = links.map((item, idx) => {
+      if (slide2PairTimer) {
+        clearInterval(slide2PairTimer);
+        slide2PairTimer = null;
+      }
+      if (slide2SwapTimeout) {
+        clearTimeout(slide2SwapTimeout);
+        slide2SwapTimeout = null;
+      }
+
+      if (links.length === 0) {
+        container.innerHTML = `
+          <div class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-dashed border-white/25 text-center">
+            <p class="text-xs text-slate-300/85 font-medium">Belum ada custom link</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan link di menu Edit Web → Tombol Link Slide 2</p>
+          </div>
+        `;
+        return;
+      }
+
+      const pageSize = 2;
+      const totalBatches = Math.ceil(links.length / pageSize);
+      if (resetBatch || slide2BatchIdx >= totalBatches) {
+        slide2BatchIdx = 0;
+      }
+
+      function paintCurrentPair() {
+        const start = slide2BatchIdx * pageSize;
+        const pair = links.slice(start, start + pageSize);
+        container.innerHTML = pair.map((item, i) => {
           const meta = detectLinkMeta(item.url, item.label);
-          const turnDelay = (idx * staggerSec).toFixed(2) + 's';
+          const staggerDelay = (i * 0.12).toFixed(2) + 's';
           return `
             <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
-               style="--cycle-dur:${cycleDur.toFixed(2)}s; --turn-delay:${turnDelay};"
+               style="--stagger-delay:${staggerDelay};"
                class="social-link-anim w-full px-4 py-3 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition hover:brightness-110">
               <span class="flex items-center gap-2.5 truncate">
                 ${meta.icon}
@@ -1216,13 +1239,22 @@
             </a>
           `;
         }).join('');
-      } else {
-        container.innerHTML = `
-          <div class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-dashed border-white/25 text-center">
-            <p class="text-xs text-slate-300/85 font-medium">Belum ada custom link</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan link di menu Edit Web → Tombol Link Slide 2</p>
-          </div>
-        `;
+      }
+
+      paintCurrentPair();
+
+      if (totalBatches > 1) {
+        slide2PairTimer = setInterval(() => {
+          const cards = container.querySelectorAll('.social-link-anim');
+          cards.forEach((el, i) => {
+            el.style.setProperty('--stagger-delay', (i * 0.1).toFixed(2) + 's');
+            el.classList.add('is-exiting');
+          });
+          slide2SwapTimeout = setTimeout(() => {
+            slide2BatchIdx = (slide2BatchIdx + 1) % totalBatches;
+            paintCurrentPair();
+          }, 460);
+        }, 3200);
       }
     }
 
@@ -1235,7 +1267,6 @@
 
       startTypewriterNoCursor('heroHeadlineDisplay', s.heroHeadline || 'Kebutuhan Game & Editing Terpercaya', 42, 3200);
       startTypewriterNoCursor('heroSubDisplay', s.heroSub || 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.', 24, 3800);
-      startTypewriterNoCursor('tiktokTypingTitle', '𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖', 60, 2600);
       startTypewriterNoCursor('comingSoonTypingTitle', '𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍', 75, 2400);
 
       renderTiktokSlide();
