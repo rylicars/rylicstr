@@ -183,42 +183,57 @@
       box-sizing: border-box;
     }
 
-    /* Animasi Tombol Link Full Kolom */
-    @keyframes socialBtnFloatGlow {
-      0%, 100% {
+    /* Animasi Tombol Link Slide 2 Bergantian Atas-Bawah (Keluar-Masuk Berurutan) */
+    @keyframes socialVerticalInOut {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+        filter: brightness(0.92);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+      12% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.015);
+        filter: brightness(1.16);
+        box-shadow: 0 10px 24px rgba(56, 189, 248, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.68);
+      }
+      22%, 68% {
+        opacity: 1;
         transform: translateY(0px) scale(1);
+        filter: brightness(1);
         box-shadow: 0 4px 14px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
-      50% {
-        transform: translateY(-2.5px) scale(1.012);
-        box-shadow: 0 8px 22px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      82% {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.95);
+        filter: brightness(0.9);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
       }
     }
-    @keyframes btnShine {
-      0% { transform: translateX(-140%) skewX(-22deg); }
-      50%, 100% { transform: translateX(260%) skewX(-22deg); }
+    @keyframes btnShineTurn {
+      0%, 10% { transform: translateX(-150%) skewX(-22deg); opacity: 0; }
+      18% { opacity: 1; }
+      38% { transform: translateX(280%) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(280%) skewX(-22deg); opacity: 0; }
     }
     .social-link-anim {
       position: relative;
       overflow: hidden;
-      animation: socialBtnFloatGlow 2.8s ease-in-out infinite;
-    }
-    .social-link-anim:nth-child(2n) {
-      animation-delay: -1.4s;
+      animation: socialVerticalInOut var(--cycle-dur, 5.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--turn-delay, 0s) infinite both;
     }
     .social-link-anim::after {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
-      width: 45%;
+      width: 48%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
-      animation: btnShine 3.4s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: btnShineTurn var(--cycle-dur, 5.2s) ease-in-out var(--turn-delay, 0s) infinite;
       pointer-events: none;
-    }
-    .social-link-anim:nth-child(2n)::after {
-      animation-delay: -1.7s;
     }
   </style>
 </head>
@@ -1170,6 +1185,12 @@
           dot.className = 'h-1.5 w-2 rounded-full bg-white/30 transition-all';
         }
       }
+      if (window._lastHeroSlideIdx !== activeIdx) {
+        window._lastHeroSlideIdx = activeIdx;
+        if (activeIdx === 1) {
+          renderTiktokSlide();
+        }
+      }
     }
 
     function renderTiktokSlide() {
@@ -1178,10 +1199,14 @@
       const links = appState.settings.customLinks || [];
 
       if (links.length > 0) {
-        container.innerHTML = links.map(item => {
+        const staggerSec = 0.22;
+        const cycleDur = Math.max(4.6, 3.8 + links.length * staggerSec);
+        container.innerHTML = links.map((item, idx) => {
           const meta = detectLinkMeta(item.url, item.label);
+          const turnDelay = (idx * staggerSec).toFixed(2) + 's';
           return `
             <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
+               style="--cycle-dur:${cycleDur.toFixed(2)}s; --turn-delay:${turnDelay};"
                class="social-link-anim w-full px-4 py-3 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition hover:brightness-110">
               <span class="flex items-center gap-2.5 truncate">
                 ${meta.icon}
