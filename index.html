@@ -198,15 +198,6 @@
       0% { transform: translateX(-140%) skewX(-22deg); }
       50%, 100% { transform: translateX(260%) skewX(-22deg); }
     }
-    @keyframes slide2FadeInOut {
-      0% { opacity: 0; transform: translateY(6px) scale(0.98); }
-      15% { opacity: 1; transform: translateY(0) scale(1); }
-      85% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
-    }
-    .slide2-cycle-item {
-      animation: slide2FadeInOut 3.2s ease-in-out infinite;
-    }
     .social-link-anim {
       position: relative;
       overflow: hidden;
@@ -325,7 +316,7 @@
             </p>
           </div>
 
-          <!-- SLIDE 2: CUSTOM LINK (TIKTOK, YOUTUBE, DISCORD, SALURAN WA) -->
+          <!-- SLIDE 2: JANGAN LUPA FOLLOW (TANPA GARIS KETIK) + TEMPAT TIKTOK -->
           <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[205px]">
             <h2 id="tiktokTypingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2 leading-snug min-h-[1.75rem]">
               JANGAN LUPA FOLLOW
@@ -640,23 +631,27 @@
               <label class="block text-[11px] font-semibold text-emerald-300 mb-1">Nomor WhatsApp Admin (Awali 628...)</label>
               <input id="setWaNumber" type="text" placeholder="6281234567890" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-sky-300 mb-1">Link / Embed TikTok (Slide 2)</label>
+              <input id="setTiktokUrl" type="url" placeholder="https://www.tiktok.com/@username atau link video TikTok" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
           </div>
 
-          <!-- DYNAMIC CUSTOM LINKS MANAGER (SLIDE 2) -->
+          <!-- DYNAMIC CUSTOM LINKS MANAGER -->
           <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Custom Link Slide 2 (TikTok, YouTube, Discord, Saluran WA)</h4>
-              <p class="text-[10px] text-slate-400 mt-0.5">Link yang ditambahkan akan tampil di Slide 2. Mendukung TikTok, YouTube, Discord, dan Saluran WA.</p>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Tombol Link Banner (Bebas Tambah Sendiri)</h4>
+              <p class="text-[10px] text-slate-400 mt-0.5">Kosongkan jika tidak perlu, atau tempel link bebas (YT, TikTok, Saluran WA, IG, Web lain)</p>
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/60 border border-white/10 space-y-2.5">
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Cantumkan Link (URL)</label>
-                <input id="newLinkUrl" type="url" placeholder="https://tiktok.com/@... / youtube.com/... / discord.gg/... / whatsapp.com/channel/..." class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+                <input id="newLinkUrl" type="url" placeholder="https://tiktok.com/@... atau https://youtube.com/..." class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
               </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nama Tombol (Opsional — otomatis terdeteksi jika dikosongkan)</label>
-                <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / YouTube / Discord / Saluran WA" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+                <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / YouTube / Saluran WA" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
               </div>
               <button type="button" onclick="addCustomLink()" class="w-full py-2 rounded-lg bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/40 text-xs font-bold text-sky-100 transition">
                 + Tambah Link Ini
@@ -757,6 +752,7 @@
         heroHeadline: 'Kebutuhan Game & Editing Terpercaya',
         heroSub: 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.',
         waNumber: '6281234567890',
+        tiktokUrl: '',
         adminPin: '2026',
         maintenanceMode: false,
         customLinks: []
@@ -917,8 +913,6 @@
     let isAdminUnlocked = false;
     let currentDraftCover = createSvgCover('Layanan Baru', 'RYLIC STORE', 'sky');
     let draftPackages = [];
-    let slide2CycleIndex = 0;
-    let slide2CycleTimer = null;
 
     function loadLocalState() {
       try {
@@ -992,8 +986,7 @@
       } catch (err) {
         console.error(err);
         if (showCloudError) {
-          alert('Perubahan tersimpan di perangkat ini, namun gagal tersinkron ke Supabase:
-' + err.message);
+          alert('Perubahan tersimpan di perangkat ini, namun gagal tersinkron ke Supabase:\n' + err.message);
         }
         return false;
       }
@@ -1182,74 +1175,52 @@
       }
     }
 
-    function renderSlide2LinkCard(item) {
-      const meta = detectLinkMeta(item.url, item.label);
-      const videoMatch = (item.url || '').match(/tiktok\.com\/.*\/video\/(\d+)/i);
-      if (videoMatch && videoMatch[1]) {
-        const vidId = videoMatch[1];
-        return `
-          <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-black/40 mb-2">
-            <iframe src="https://www.tiktok.com/embed/v2/${vidId}" class="w-full h-[220px]" frameborder="0" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
-             class="social-link-anim w-full px-4 py-2.5 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs font-bold flex items-center justify-between gap-2">
-            <span class="flex items-center gap-2.5 truncate">
-              ${meta.icon}
-              <span class="truncate">${escAttr(meta.label)}</span>
-            </span>
-            <span class="text-xs opacity-90 shrink-0">Buka ↗</span>
-          </a>
-        `;
-      }
-
-      return `
-        <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
-           class="social-link-anim w-full px-4 py-3 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
-          <span class="flex items-center gap-2.5 truncate">
-            ${meta.icon}
-            <span class="truncate">${escAttr(meta.label)}</span>
-          </span>
-          <span class="text-xs opacity-90 shrink-0">Buka ↗</span>
-        </a>
-      `;
-    }
-
     function renderTiktokSlide() {
       const container = document.getElementById('tiktokSlideContainer');
       if (!container) return;
-      if (slide2CycleTimer) {
-        clearInterval(slide2CycleTimer);
-        slide2CycleTimer = null;
-      }
-
       const links = appState.settings.customLinks || [];
+      const tiktokLinks = links.filter(l =>
+        (l.url || '').toLowerCase().includes('tiktok.com') ||
+        (l.label || '').toLowerCase().includes('tiktok')
+      );
+      const primaryUrl = (appState.settings.tiktokUrl || '').trim() || (tiktokLinks[0] ? tiktokLinks[0].url : '');
 
-      if (!links.length) {
-        slide2CycleIndex = 0;
+      const videoMatch = primaryUrl.match(/\/video\/(\d+)/);
+      if (videoMatch && videoMatch[1]) {
+        const vidId = videoMatch[1];
         container.innerHTML = `
-          <div class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-dashed border-white/25 text-center">
-            <p class="text-xs text-slate-300/85 font-medium">Belum ada link di Slide 2</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan link TikTok, YouTube, Discord, atau Saluran WA di Edit Web → Pengaturan Toko</p>
+          <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-black/40">
+            <iframe src="https://www.tiktok.com/embed/v2/${vidId}" class="w-full h-[260px]" frameborder="0" allowfullscreen loading="lazy"></iframe>
           </div>
+          <a href="${escAttr(primaryUrl)}" target="_blank" rel="noopener noreferrer"
+             class="social-link-anim w-full px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500/30 to-cyan-500/25 border border-sky-400/40 text-sky-100 text-xs font-bold flex items-center justify-center gap-2">
+            <span>Buka di TikTok</span>
+            <span>↗</span>
+          </a>
         `;
         return;
       }
 
-      const drawCycle = () => {
-        const current = links[slide2CycleIndex % links.length];
+      if (primaryUrl) {
+        const handleMatch = primaryUrl.match(/tiktok\.com\/(@[a-zA-Z0-9._]+)/i);
+        const handleText = handleMatch ? handleMatch[1] : 'TikTok Official';
         container.innerHTML = `
-          <div class="slide2-cycle-item w-full">
-            ${renderSlide2LinkCard(current)}
+          <a href="${escAttr(primaryUrl)}" target="_blank" rel="noopener noreferrer"
+             class="social-link-anim w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500/30 to-cyan-500/25 border border-sky-400/40 text-white text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-5 h-5 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span class="truncate">${escAttr(handleText)}</span>
+            </span>
+            <span class="text-xs text-sky-200 shrink-0">Follow ↗</span>
+          </a>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-dashed border-white/25 text-center">
+            <p class="text-xs text-slate-300/85 font-medium">Tempat Link / Video TikTok</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan link TikTok di menu Edit Web → Pengaturan Toko</p>
           </div>
         `;
-      };
-
-      drawCycle();
-      if (links.length > 1) {
-        slide2CycleTimer = setInterval(() => {
-          slide2CycleIndex = (slide2CycleIndex + 1) % links.length;
-          drawCycle();
-        }, 3200);
       }
     }
 
@@ -1511,13 +1482,7 @@
 
     function openOrderModal(payload) {
       const wa = (appState.settings.waNumber || '').replace(/[^0-9]/g, '');
-      const text = `Halo *${appState.settings.storeName}*! Saya mau beli:
-
-• *Layanan:* ${payload.serviceTitle}
-• *Paket:* ${payload.packageTitle}
-• *Harga:* ${payload.price}
-
-Mohon diproses ya kak!`;
+      const text = `Halo *${appState.settings.storeName}*! Saya mau beli:\n\n• *Layanan:* ${payload.serviceTitle}\n• *Paket:* ${payload.packageTitle}\n• *Harga:* ${payload.price}\n\nMohon diproses ya kak!`;
       const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
@@ -1532,15 +1497,7 @@ Mohon diproses ya kak!`;
       const note = document.getElementById('buyerNote').value.trim() || '-';
       const wa = (appState.settings.waNumber || '').replace(/[^0-9]/g, '');
 
-      const text = `Halo *${appState.settings.storeName}*! Saya mau beli:
-
-• *Layanan:* ${selectedOrderPayload.serviceTitle}
-• *Paket:* ${selectedOrderPayload.packageTitle}
-• *Harga:* ${selectedOrderPayload.price}
-• *ID / Nama:* ${name}
-• *Catatan:* ${note}
-
-Mohon diproses ya kak!`;
+      const text = `Halo *${appState.settings.storeName}*! Saya mau beli:\n\n• *Layanan:* ${selectedOrderPayload.serviceTitle}\n• *Paket:* ${selectedOrderPayload.packageTitle}\n• *Harga:* ${selectedOrderPayload.price}\n• *ID / Nama:* ${name}\n• *Catatan:* ${note}\n\nMohon diproses ya kak!`;
       const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       closeOrderModal();
@@ -1688,9 +1645,7 @@ Mohon diproses ya kak!`;
       }
 
       const features = rawFeatures
-        .split(/
-?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean);
 
@@ -1719,8 +1674,7 @@ Mohon diproses ya kak!`;
       document.getElementById('pkgBadgeInput').value = pkg.badge || '';
       document.getElementById('pkgTitleInput').value = pkg.title || '';
       document.getElementById('pkgPriceInput').value = pkg.price || '';
-      document.getElementById('pkgFeaturesInput').value = (pkg.features || []).join('
-');
+      document.getElementById('pkgFeaturesInput').value = (pkg.features || []).join('\n');
       document.getElementById('cancelDraftPkgBtn').classList.remove('hidden');
     }
 
@@ -1866,13 +1820,11 @@ Mohon diproses ya kak!`;
       appState.settings.customLinks.push({ id: 'lnk-' + Date.now(), url, label });
       document.getElementById('newLinkUrl').value = '';
       document.getElementById('newLinkLabel').value = '';
-      slide2CycleIndex = 0;
       await persistState(true);
     }
 
     async function deleteCustomLink(id) {
       appState.settings.customLinks = (appState.settings.customLinks || []).filter(l => l.id !== id);
-      slide2CycleIndex = 0;
       await persistState(true);
     }
 
@@ -1906,6 +1858,7 @@ Mohon diproses ya kak!`;
       document.getElementById('setHeroHeadline').value = s.heroHeadline;
       document.getElementById('setHeroSub').value = s.heroSub;
       document.getElementById('setWaNumber').value = s.waNumber;
+      document.getElementById('setTiktokUrl').value = s.tiktokUrl || '';
       document.getElementById('setAdminPin').value = s.adminPin;
       renderCustomLinksAdminList();
       updateVisitorStatsDisplay();
@@ -1920,9 +1873,9 @@ Mohon diproses ya kak!`;
         heroHeadline: document.getElementById('setHeroHeadline').value.trim(),
         heroSub: document.getElementById('setHeroSub').value.trim(),
         waNumber: document.getElementById('setWaNumber').value.trim(),
+        tiktokUrl: document.getElementById('setTiktokUrl').value.trim(),
         adminPin: document.getElementById('setAdminPin').value.trim() || '2026'
       };
-      slide2CycleIndex = 0;
       const synced = await persistState(true);
       alert(synced ? 'Pengaturan toko berhasil disimpan ke Supabase!' : 'Pengaturan disimpan secara lokal.');
     }
@@ -1981,4 +1934,4 @@ Mohon diproses ya kak!`;
     })();
   </script>
 </body>
-</html>
+        </html>
