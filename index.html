@@ -250,7 +250,7 @@
   <div class="relative z-10 max-w-2xl mx-auto px-4 pt-5 pb-16">
 
     <!-- Top Liquid Header -->
-    <header class="liquid-glass rounded-3xl px-4 py-3.5 mb-6 flex items-center justify-between gap-3">
+    <header class="liquid-glass rounded-3xl px-4 py-3 mb-4 flex items-center justify-between gap-3">
       <div id="secretLogoTrigger" class="flex items-center gap-3 cursor-pointer select-none" title="RYLIC STORE">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-white/25 via-sky-300/25 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)]">
           <span class="font-extrabold text-base tracking-tight bg-gradient-to-br from-white to-sky-100 bg-clip-text text-transparent">R</span>
@@ -316,7 +316,7 @@
     <!-- ========================================== -->
     <div id="homeView">
       <!-- Hero Banner (Crystal Liquid Glass - Auto Slide 3 Slides) -->
-      <section class="liquid-glass rounded-3xl mb-6 relative overflow-hidden"
+      <section class="liquid-glass rounded-3xl mb-4 relative overflow-hidden"
                onmouseenter="pauseHeroAutoSlide()"
                onmouseleave="resumeHeroAutoSlide()"
                ontouchstart="pauseHeroAutoSlide()"
@@ -326,29 +326,29 @@
 
         <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar">
           <!-- SLIDE 1: ANIMASI KETIK BERURUTAN (JUDUL DULU BARU KATA KECILNYA) -->
-          <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[205px]">
-            <h2 id="heroHeadlineDisplay" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1.5 leading-snug min-h-[1.75rem]">
+          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-center min-h-[138px] sm:min-h-[152px]">
+            <h2 id="heroHeadlineDisplay" class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-1 leading-snug min-h-[1.4rem]">
               Everything You Need, In One Place
             </h2>
-            <p id="heroSubDisplay" class="text-xs sm:text-sm text-slate-100/85 font-medium leading-relaxed min-h-[2.5rem]">
+            <p id="heroSubDisplay" class="text-[11px] sm:text-xs text-slate-100/85 font-medium leading-relaxed min-h-[2rem]">
               Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.
             </p>
           </div>
 
           <!-- SLIDE 2: 𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖 + 2 LINK BERGANTIAN -->
-          <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
-            <h2 id="tiktokTypingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-3 leading-snug min-h-[1.75rem] text-center w-full">
+          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[138px] sm:min-h-[152px]">
+            <h2 id="tiktokTypingTitle" class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-2 leading-snug min-h-[1.4rem] text-center w-full">
               𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖
             </h2>
-            <div id="tiktokSlideContainer" class="w-full space-y-2.5 flex flex-col items-center justify-center"></div>
+            <div id="tiktokSlideContainer" class="w-full space-y-1.5 flex flex-col items-center justify-center"></div>
           </div>
 
           <!-- SLIDE 3: SUPPORT (TAMPILAN TOMBOL TABUNG PILL + PAKAI CUSTOM LINK YANG SUDAH ADA) -->
-          <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1 leading-snug">
+          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[138px] sm:min-h-[152px]">
+            <h2 class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-0.5 leading-snug">
               Support
             </h2>
-            <p class="text-xs sm:text-sm text-sky-100/85 font-medium mb-4 leading-relaxed">
+            <p class="text-[11px] sm:text-xs text-sky-100/85 font-medium mb-2.5 leading-relaxed">
               Terima kasih sudah menjadi bagian dari RYLIC STR
             </p>
             <div id="supportSlideBtnWrapper" class="flex items-center justify-center w-full"></div>
@@ -356,7 +356,7 @@
         </div>
 
         <!-- Indikator Titik Geser (3 Slides) -->
-        <div class="flex items-center justify-center gap-2 pb-3.5">
+        <div class="flex items-center justify-center gap-2 pb-2.5">
           <button type="button" onclick="manualGoHeroSlide(0)" id="heroDot0" aria-label="Slide 1" class="h-1.5 w-6 rounded-full bg-sky-300 transition-all"></button>
           <button type="button" onclick="manualGoHeroSlide(1)" id="heroDot1" aria-label="Slide 2" class="h-1.5 w-2 rounded-full bg-white/35 transition-all"></button>
           <button type="button" onclick="manualGoHeroSlide(2)" id="heroDot2" aria-label="Slide 3" class="h-1.5 w-2 rounded-full bg-white/35 transition-all"></button>
@@ -364,7 +364,7 @@
       </section>
 
       <!-- Search & Category Filter -->
-      <div class="mb-5 space-y-3">
+      <div class="mb-4 space-y-2.5">
         <div class="relative">
           <svg class="w-4 h-4 text-sky-100/75 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
           <input id="searchInput" type="text" placeholder="Cari layanan" oninput="renderCatalog()" class="w-full liquid-glass rounded-2xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-200/70 focus:outline-none focus:border-sky-300/60" />
@@ -374,7 +374,7 @@
       </div>
 
       <!-- Catalog Grid -->
-      <main id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4"></main>
+      <main id="catalogGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3.5"></main>
 
       <!-- Empty State -->
       <div id="emptyState" class="hidden liquid-glass rounded-3xl p-8 text-center mt-4">
@@ -1305,10 +1305,27 @@
     let slide2SwapTimeout = null;
     let slide2BatchIdx = 0;
 
+    function isSupportOrDonationLink(item) {
+      const u = (item?.url || '').toLowerCase();
+      const l = (item?.label || '').toLowerCase();
+      return (
+        u.includes('sociabuzz') ||
+        u.includes('saweria') ||
+        u.includes('trakteer') ||
+        u.includes('ko-fi') ||
+        u.includes('buymeacoffee') ||
+        l.includes('support') ||
+        l.includes('sociabuzz') ||
+        l.includes('donasi') ||
+        l.includes('donate')
+      );
+    }
+
     function renderTiktokSlide(resetBatch = true) {
       const container = document.getElementById('tiktokSlideContainer');
       if (!container) return;
-      const links = appState.settings.customLinks || [];
+      const allLinks = appState.settings.customLinks || [];
+      const links = allLinks.filter(item => !isSupportOrDonationLink(item));
 
       if (slide2PairTimer) {
         clearInterval(slide2PairTimer);
@@ -1344,7 +1361,7 @@
           return `
             <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
                style="--stagger-delay:${staggerDelay};"
-               class="social-link-anim w-full px-4 py-3 rounded-2xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition hover:brightness-110">
+               class="social-link-anim w-full px-3.5 py-2 rounded-xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition hover:brightness-110">
               <span class="flex items-center gap-2.5 truncate">
                 ${meta.icon}
                 <span class="truncate">${escAttr(meta.label)}</span>
@@ -1378,9 +1395,8 @@
       if (!btnWrap) return;
 
       const links = Array.isArray(s.customLinks) ? s.customLinks : [];
-      // Cari link yang diberi nama "support" dari daftar custom link yang sudah ada,
-      // jika tidak ada ambil link pertama dari customLinks, atau fallback ke WhatsApp admin
-      const supportEntry = links.find(l => (l.label || '').toLowerCase().includes('support')) || links[0];
+      // Cari link support / sociabuzz dari daftar custom link yang sudah ada, atau fallback ke WhatsApp admin
+      const supportEntry = links.find(l => isSupportOrDonationLink(l));
 
       let targetHref = '#';
       let hasValidHref = false;
@@ -1399,7 +1415,7 @@
       btnWrap.innerHTML = `
         <a href="${escAttr(targetHref)}"
            ${hasValidHref ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault()"'}
-           class="inline-flex items-center justify-center px-10 py-3.5 rounded-full bg-gradient-to-r from-white/25 via-sky-300/25 to-teal-300/25 hover:brightness-110 active:scale-95 backdrop-blur-md border border-white/40 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.65),0_10px_25px_rgba(2,8,23,0.3)] text-white font-extrabold text-sm sm:text-base tracking-widest uppercase transition">
+           class="inline-flex items-center justify-center px-8 py-2.5 rounded-full bg-gradient-to-r from-white/25 via-sky-300/25 to-teal-300/25 hover:brightness-110 active:scale-95 backdrop-blur-md border border-white/40 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.65),0_10px_25px_rgba(2,8,23,0.3)] text-white font-extrabold text-sm sm:text-base tracking-widest uppercase transition">
           SUPPORT
         </a>
       `;
@@ -1473,19 +1489,19 @@
         }
 
         return `
-          <div onclick="handleCardClick('${escAttr(item.id)}')" class="liquid-card rounded-3xl p-2.5 cursor-pointer flex flex-col justify-between group">
+          <div onclick="handleCardClick('${escAttr(item.id)}')" class="liquid-card rounded-2xl p-2 cursor-pointer flex flex-col justify-between group">
             <div>
-              <div class="relative aspect-square rounded-2xl overflow-hidden mb-2.5 bg-slate-900/50 border border-white/20">
+              <div class="relative aspect-square rounded-xl overflow-hidden mb-1.5 bg-slate-900/50 border border-white/20">
                 <img src="${item.cover}" alt="${escAttr(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/45 backdrop-blur-md border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] text-white">
+                <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold bg-slate-950/50 backdrop-blur-md border border-white/30 text-white leading-none">
                   ${item.category || 'Layanan'}
                 </span>
               </div>
-              <h3 class="font-bold text-xs sm:text-sm text-white leading-snug px-1 line-clamp-1">${item.title}</h3>
-              <p class="text-[11px] text-slate-200/80 px-1 mt-0.5 line-clamp-1">${item.subtitle || ''}</p>
+              <h3 class="font-bold text-[11px] sm:text-xs text-white leading-tight px-0.5 line-clamp-1">${item.title}</h3>
+              <p class="text-[9px] sm:text-[10px] text-slate-200/75 px-0.5 mt-0.5 line-clamp-1">${item.subtitle || ''}</p>
             </div>
-            <div class="mt-2.5 pt-2 border-t border-white/15 px-1 flex items-center justify-between text-[11px] font-semibold">
-              <span class="${actionColor}">${actionLabel}</span>
+            <div class="mt-1.5 pt-1.5 border-t border-white/15 px-0.5 flex items-center justify-between text-[9px] sm:text-[10px] font-semibold">
+              <span class="${actionColor} truncate">${actionLabel}</span>
             </div>
           </div>
         `;
@@ -1518,13 +1534,16 @@
       });
     }
 
-    function openPackageView(serviceId) {
+    function openPackageView(serviceId, pushHistory = true) {
       if (appState.settings.maintenanceMode && !isAdminUnlocked) {
         applyMaintenanceView();
         return;
       }
       currentOpenedServiceId = serviceId;
       activePkgTier = 'Semua';
+      if (pushHistory && (!history.state || history.state.view !== 'package' || history.state.serviceId !== serviceId)) {
+        history.pushState({ view: 'package', serviceId: serviceId }, '', '#paket-' + encodeURIComponent(serviceId));
+      }
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('packageDetailView').classList.remove('hidden');
       document.getElementById('homeNavBtn').classList.remove('hidden');
@@ -1532,7 +1551,11 @@
       renderPackageDetailView();
     }
 
-    function closePackageView() {
+    function closePackageView(fromPopState = false) {
+      if (!fromPopState && history.state && history.state.view === 'package') {
+        history.back();
+        return;
+      }
       currentOpenedServiceId = null;
       document.getElementById('packageDetailView').classList.add('hidden');
       document.getElementById('homeNavBtn').classList.add('hidden');
@@ -1540,6 +1563,14 @@
         document.getElementById('homeView').classList.remove('hidden');
       }
     }
+
+    window.addEventListener('popstate', (event) => {
+      if (event.state && event.state.view === 'package' && event.state.serviceId) {
+        openPackageView(event.state.serviceId, false);
+      } else if (currentOpenedServiceId) {
+        closePackageView(true);
+      }
+    });
 
     function setPkgTier(tier) {
       activePkgTier = tier;
