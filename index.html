@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYLIC STORE — Digital Services & Top-Up</title>
+  <title>RYLIC STORE — rylicstr.id</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,12 +19,15 @@
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Liquid Glass Ambient Background */
     .ambient-bg {
       position: fixed;
-      inset: 0;
+      top: -5%;
+      left: -5%;
+      width: 110vw;
+      height: 110vh;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
@@ -60,7 +63,6 @@
       right: -80px;
     }
 
-    /* Crystal Liquid Glass Surfaces */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
@@ -80,6 +82,14 @@
       overflow: hidden;
     }
 
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .view-animate {
+      animation: viewReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     .liquid-glass::before {
       content: "";
       position: absolute;
@@ -89,14 +99,6 @@
       height: 1.5px;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
       pointer-events: none;
-    }
-
-    @keyframes viewReveal {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .view-animate {
-      animation: viewReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .liquid-card {
@@ -154,10 +156,25 @@
       box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
     }
 
+    .liquid-input {
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .liquid-input:focus {
+      outline: none;
+      border-color: #7dd3fc;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Hero Slider / Carousel */
     .hero-carousel {
       display: flex;
       overflow-x: auto;
@@ -172,46 +189,6 @@
       box-sizing: border-box;
     }
 
-    /* Animasi Logo Resmi Slide 1 */
-    @keyframes logoFloatPulse {
-      0%, 100% {
-        transform: translateY(0px) scale(1);
-        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55));
-      }
-      50% {
-        transform: translateY(-5px) scale(1.04);
-        filter: drop-shadow(0 0 24px rgba(45, 212, 191, 0.85));
-      }
-    }
-    @keyframes logoRingSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .official-logo-float {
-      animation: logoFloatPulse 3.6s ease-in-out infinite;
-    }
-    .official-logo-ring {
-      animation: logoRingSpin 12s linear infinite;
-    }
-
-    /* Animasi Hilang Timbul untuk Judul Slide 3 */
-    @keyframes fadePulseText {
-      0%, 100% {
-        opacity: 0.25;
-        transform: scale(0.97);
-        filter: blur(1px);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0px);
-      }
-    }
-    .fade-in-out-title {
-      animation: fadePulseText 2.8s ease-in-out infinite;
-    }
-
-    /* Animasi Tombol Link Slide */
     @keyframes socialPairIn {
       0% { opacity: 0; transform: translateY(16px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0px) scale(1); }
@@ -235,40 +212,44 @@
 </head>
 <body class="antialiased selection:bg-sky-300/30 selection:text-white">
 
-  <!-- Ambient Background -->
   <div class="ambient-bg">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
   </div>
 
-  <!-- Main Container -->
   <div class="relative z-10 max-w-2xl mx-auto px-4 pt-5 pb-16">
 
     <!-- Top Liquid Header -->
     <header class="liquid-glass rounded-3xl px-4 py-3 mb-4 flex items-center justify-between gap-3">
-      <div id="secretLogoTrigger" class="flex items-center gap-3 cursor-pointer select-none" title="RYLIC STORE">
-        <!-- LOGO RESMI RYLIC STR -->
-        <div id="headerLogoBox" class="w-11 h-11 rounded-2xl bg-slate-950/85 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_4px_14px_rgba(14,165,233,0.28)] overflow-hidden shrink-0 p-1"></div>
-        <div>
+      <div id="secretLogoTrigger" class="flex items-center gap-3 cursor-pointer select-none min-w-0" title="RYLIC STORE">
+        <div id="brandLogoBox" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-white/25 via-sky-300/25 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] overflow-hidden shrink-0">
+          <span id="brandLogoFallback" class="font-extrabold text-base tracking-tight bg-gradient-to-br from-white to-sky-100 bg-clip-text text-transparent">R</span>
+          <img id="brandLogoImg" src="" alt="Logo R" class="hidden w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 id="storeTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight text-white">RYLIC STORE</h1>
-            <span id="storeStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1">
+            <h1 id="storeTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight text-white truncate">RYLIC STORE</h1>
+            <span id="storeStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1 shrink-0">
               <span id="storeStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
               <span id="storeStatusText">Online</span>
             </span>
           </div>
-          <p id="storeDomainDisplay" class="text-[11px] text-sky-100/80 font-medium">rylicstr.vercel.app</p>
+          <p id="storeDomainDisplay" class="text-[11px] text-sky-100/80 font-medium truncate">rylicstr.vercel.app</p>
         </div>
       </div>
 
-      <div class="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_12px_rgba(2,8,23,0.2)] shrink-0">
+      <div id="publicVisitorBadge" class="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_12px_rgba(2,8,23,0.2)] shrink-0">
         <span class="w-2 h-2 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.95)]"></span>
         <span class="text-xs text-white leading-none">Visitor : <strong id="publicTotalVisitors" class="font-bold text-white">0</strong></span>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="homeNavBtn" onclick="closePackageView()" class="hidden p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white transition" title="Kembali ke Beranda">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="homeNavBtn" onclick="exitSubView()" class="hidden p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white transition" title="Kembali ke Beranda">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </button>
+
+        <button id="adminExitBtn" onclick="lockAdminAndReturnHome()" class="hidden px-3 py-2 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/35 text-rose-100 text-xs font-bold transition" title="Keluar Mode Admin">
+          Keluar
         </button>
       </div>
     </header>
@@ -294,7 +275,6 @@
 
     <!-- VIEW 1: BERANDA UTAMA -->
     <div id="homeView">
-      <!-- Hero Banner -->
       <section class="liquid-glass rounded-3xl mb-4 relative overflow-hidden"
                onmouseenter="pauseHeroAutoSlide()"
                onmouseleave="resumeHeroAutoSlide()"
@@ -303,16 +283,41 @@
         <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-300/20 blur-2xl pointer-events-none"></div>
         <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-teal-300/15 blur-2xl pointer-events-none"></div>
 
-        <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar"></div>
+        <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar">
+          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-center min-h-[138px] sm:min-h-[152px]">
+            <h2 id="heroHeadlineDisplay" class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-1 leading-snug min-h-[1.4rem]">
+              Everything You Need, In One Place
+            </h2>
+            <p id="heroSubDisplay" class="text-[11px] sm:text-xs text-slate-100/85 font-medium leading-relaxed min-h-[2rem]">
+              Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.
+            </p>
+          </div>
 
-        <!-- Indikator Titik Geser -->
-        <div id="heroDotsContainer" class="flex items-center justify-center gap-2 pb-2.5"></div>
+          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[138px] sm:min-h-[152px]">
+            <h2 id="tiktokTypingTitle" class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-2 leading-snug min-h-[1.4rem] text-center w-full">
+              𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖
+            </h2>
+            <div id="tiktokSlideContainer" class="w-full space-y-1.5 flex flex-col items-center justify-center"></div>
+          </div>
+
+          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[138px] sm:min-h-[152px]">
+            <h2 class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-0.5 leading-snug">
+              Support
+            </h2>
+            <p class="text-[11px] sm:text-xs text-sky-100/85 font-medium mb-2.5 leading-relaxed">
+              Terima kasih sudah menjadi bagian dari RYLIC STR
+            </p>
+            <div id="supportSlideBtnWrapper" class="flex items-center justify-center w-full"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 pb-2.5">
+          <button type="button" onclick="manualGoHeroSlide(0)" id="heroDot0" aria-label="Slide 1" class="h-1.5 w-6 rounded-full bg-sky-300 transition-all"></button>
+          <button type="button" onclick="manualGoHeroSlide(1)" id="heroDot1" aria-label="Slide 2" class="h-1.5 w-2 rounded-full bg-white/35 transition-all"></button>
+          <button type="button" onclick="manualGoHeroSlide(2)" id="heroDot2" aria-label="Slide 3" class="h-1.5 w-2 rounded-full bg-white/35 transition-all"></button>
+        </div>
       </section>
 
-      <!-- Active Timed Promo Banner -->
-      <div id="activePromoBannerContainer" class="mb-3 space-y-2"></div>
-
-      <!-- Search & Category Filter -->
       <div class="mb-4 space-y-2.5">
         <div class="relative">
           <svg class="w-4 h-4 text-sky-100/75 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -322,10 +327,8 @@
         <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <!-- Catalog Grid -->
       <main id="catalogGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3.5"></main>
 
-      <!-- Empty State -->
       <div id="emptyState" class="hidden liquid-glass rounded-3xl p-8 text-center mt-4">
         <p class="text-sm text-slate-200 font-medium">Layanan tidak ditemukan.</p>
       </div>
@@ -354,12 +357,271 @@
         </div>
       </div>
 
-      <!-- Tier Filter Pills -->
       <div id="pkgTierPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-      <!-- Package Cards List -->
       <div id="packageCardsContainer" class="space-y-3.5"></div>
     </div>
+
+    <!-- VIEW 3: PANEL ADMIN LIQUID GLASS TERPISAH -->
+    <section id="adminStudioView" class="hidden view-animate space-y-4">
+      <div class="liquid-glass rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3 border border-sky-300/35">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-400/20 border border-sky-200/40 text-sky-200 mb-1">
+            Admin Studio
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">Custom Panel RYLIC STORE</h2>
+          <p class="text-[11px] text-sky-100/80">Halaman khusus admin • Web utama tetap bersih &amp; tersinkron</p>
+        </div>
+        <button type="button" onclick="lockAdminAndReturnHome()" class="px-3.5 py-2 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white shrink-0 transition">
+          ← Ke Web
+        </button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="liquid-glass rounded-2xl p-1.5 flex gap-2">
+        <button id="tabBtnItems" onclick="switchAdminTab('items')" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-sky-500/35 border border-sky-300/50 text-white transition">
+          1. Layanan &amp; Paket
+        </button>
+        <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 transition">
+          2. Logo R &amp; Pengaturan
+        </button>
+      </div>
+
+      <!-- TAB 1: LAYANAN & PAKET -->
+      <div id="adminTabItems" class="space-y-4">
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 id="formItemHeading" class="text-xs font-extrabold uppercase tracking-wider text-sky-200">+ Tambah Layanan Utama</h3>
+            <button id="cancelEditItemBtn" type="button" onclick="resetItemForm()" class="hidden text-[11px] font-semibold text-rose-200 underline">Batal Edit</button>
+          </div>
+
+          <input type="hidden" id="editItemId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Judul Kartu Utama</label>
+              <input id="itemTitleInput" type="text" placeholder="Contoh: Suntik Like FF" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Subjudul / Tagline Kartu</label>
+              <input id="itemSubInput" type="text" placeholder="Contoh: Aman No Banned • Proses Bertahap" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Kategori</label>
+              <input id="itemCatInput" type="text" placeholder="Contoh: Gaming / Editing" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Jika Kartu Utama Diklik</label>
+              <select id="itemActionInput" onchange="toggleActionFields()" class="w-full liquid-input rounded-xl px-3 py-2 text-xs">
+                <option value="packages">Buka Halaman Daftar Paket (Pricelist)</option>
+                <option value="whatsapp">Langsung Pesan ke WhatsApp</option>
+                <option value="link">Buka Link Web / YT Lain</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="externalUrlWrapper" class="hidden">
+            <label class="block text-[11px] font-semibold text-sky-200 mb-1">Alamat URL Tujuan</label>
+            <input id="itemUrlInput" type="url" placeholder="https://..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+
+          <!-- Foto Sampul Kartu -->
+          <div class="pt-1">
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1.5">Foto Sampul Kartu Utama</label>
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+              <img id="coverPreviewImg" src="" alt="Preview" class="w-24 h-24 rounded-2xl object-cover border border-white/25 bg-slate-900 shrink-0" />
+              <div class="flex-1 w-full space-y-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="generateLiquidCover('sky')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 border border-sky-300/40 text-[11px] font-semibold text-sky-100">Auto Biru</button>
+                  <button type="button" onclick="generateLiquidCover('indigo')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/25 border border-indigo-300/40 text-[11px] font-semibold text-indigo-100">Auto Ungu</button>
+                  <button type="button" onclick="generateLiquidCover('emerald')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-300/40 text-[11px] font-semibold text-emerald-100">Auto Hijau</button>
+                  <button type="button" onclick="generateLiquidCover('amber')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/25 border border-amber-300/40 text-[11px] font-semibold text-amber-100">Auto Emas</button>
+                </div>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/20 border border-white/25 text-[11px] font-semibold text-white cursor-pointer">
+                  <span>Upload Foto Sampul dari Galeri</span>
+                  <input type="file" accept="image/*" onchange="handleCoverUpload(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Builder -->
+          <div id="packagesBuilderWrapper" class="pt-3 border-t border-white/15 space-y-3">
+            <div>
+              <h4 class="text-xs font-extrabold text-amber-200">Daftar Paket di Dalam Layanan Ini</h4>
+              <p class="text-[10px] text-slate-300">Ketik badge, judul paket, harga, dan rincian (1 baris = 1 poin)</p>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-900/55 border border-amber-300/30 space-y-2.5">
+              <input type="hidden" id="editPkgIndex" value="-1" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-200 mb-1">Label Tier (Badge)</label>
+                  <input id="pkgBadgeInput" type="text" placeholder="★ PAKET BIASA" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-200 mb-1">Judul Paket</label>
+                  <input id="pkgTitleInput" type="text" placeholder="3.500 LIKE" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-200 mb-1">Harga</label>
+                  <input id="pkgPriceInput" type="text" placeholder="Rp 60.000" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-200 mb-1">Keterangan / Poin Rincian</label>
+                <textarea id="pkgFeaturesInput" rows="4" placeholder="Estimasi proses pengiriman ± 3 Hari&#10;Aman No Banned • Proses Bertahap" class="w-full liquid-input rounded-lg px-3 py-2 text-xs leading-relaxed"></textarea>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="saveDraftPackage()" class="flex-1 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-300/40 text-xs font-bold text-amber-100 transition">
+                  + Simpan Paket ke Daftar
+                </button>
+                <button type="button" id="cancelDraftPkgBtn" onclick="resetDraftPackageForm()" class="hidden px-3 py-2 rounded-xl bg-white/15 text-xs text-slate-200">
+                  Batal
+                </button>
+              </div>
+            </div>
+
+            <div id="draftPackagesList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+
+          <button type="button" onclick="saveCatalogItem()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-xs font-extrabold text-white shadow-lg transition">
+            Simpan Kartu Layanan Ini
+          </button>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-200 mb-3">Daftar Kartu Layanan di Halaman Utama</h3>
+          <div id="adminItemsList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LOGO R & PENGATURAN -->
+      <div id="adminTabSettings" class="hidden space-y-4">
+        <!-- Custom Upload Foto Galeri untuk Logo R -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 border border-sky-300/35">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Custom Foto Galeri untuk Logo "R"</h3>
+            <p class="text-[11px] text-slate-200/85 mt-0.5">
+              Upload foto dari galeri untuk mengganti kotak logo <strong>R</strong> di header web utama, atau kembalikan ke huruf <strong>R</strong>.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-900/55 border border-white/15">
+            <div id="logoRPreviewBox" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-white/25 via-sky-300/25 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] overflow-hidden shrink-0">
+              <span id="logoRFallbackText" class="font-extrabold text-2xl tracking-tight bg-gradient-to-br from-white to-sky-100 bg-clip-text text-transparent">R</span>
+              <img id="logoRUploadedImg" src="" alt="Logo R" class="hidden w-full h-full object-cover" />
+            </div>
+
+            <div class="flex-1 space-y-2 min-w-0">
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 border border-sky-300/45 text-xs font-bold text-white cursor-pointer transition">
+                  <span>Pilih Foto Galeri</span>
+                  <input id="logoRGalleryInput" type="file" accept="image/*" onchange="handleLogoRUpload(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="resetLogoRToDefault()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-slate-200 transition">
+                  Pakai Huruf R
+                </button>
+              </div>
+              <p id="logoRStatusHint" class="text-[10px] text-slate-300">Status: Menggunakan emblem huruf R default</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistik Pengunjung -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 border border-sky-300/30">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-3">Statistik Pengunjung</h3>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="liquid-card rounded-2xl p-3">
+              <p class="text-[11px] text-slate-300">Hari Ini</p>
+              <p id="statDailyVisitors" class="text-xl font-extrabold text-white mt-0.5">0</p>
+            </div>
+            <div class="liquid-card rounded-2xl p-3">
+              <p class="text-[11px] text-slate-300">Bulan Ini</p>
+              <p id="statMonthlyVisitors" class="text-xl font-extrabold text-emerald-200 mt-0.5">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Maintenance -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 border border-amber-300/35 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Mode Maintenance</h3>
+            <p class="text-[11px] text-slate-200/85 mt-0.5">
+              Aktifkan untuk menampilkan layar pembaruan sistem kepada pengunjung web utama.
+            </p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="setMaintenanceMode" type="checkbox" class="sr-only peer" />
+            <div class="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+          </label>
+        </div>
+
+        <!-- Identitas Toko & Slide 1 -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Identitas Toko &amp; Banner Slide 1</h3>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Nama Toko</label>
+            <input id="setStoreName" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Teks Domain / Tagline Kecil</label>
+            <input id="setStoreDomain" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Judul Utama Banner (Slide 1)</label>
+            <input id="setHeroHeadline" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Deskripsi Banner (Slide 1)</label>
+            <textarea id="setHeroSub" rows="2" class="w-full liquid-input rounded-xl px-3 py-2 text-xs"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-emerald-200 mb-1">Nomor WhatsApp Admin (Awali 628...)</label>
+            <input id="setWaNumber" type="text" placeholder="6281234567890" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <!-- Custom Link -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-200">Custom Link (Slide 2 &amp; Support Slide 3)</h3>
+            <p class="text-[10px] text-slate-300 mt-0.5">Beri nama "Support" agar otomatis dipakai oleh tombol SUPPORT di Slide 3.</p>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-900/50 border border-white/15 space-y-2.5">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-200 mb-1">Alamat Link (URL)</label>
+              <input id="newLinkUrl" type="url" placeholder="https://tiktok.com/@..." class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-200 mb-1">Nama Tombol</label>
+              <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / Saluran WA / Support" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <button type="button" onclick="addCustomLink()" class="w-full py-2 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 border border-sky-300/45 text-xs font-bold text-white transition">
+              + Tambah Link Ini
+            </button>
+          </div>
+
+          <div id="customLinksAdminList" class="space-y-2"></div>
+        </div>
+
+        <!-- PIN Admin -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Keamanan PIN Admin</h3>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">PIN Admin (Default: 021982)</label>
+            <input id="setAdminPin" type="text" maxlength="10" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <button type="button" onclick="saveStoreSettings()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-xs font-extrabold text-white shadow-lg transition">
+          Simpan Pengaturan Toko &amp; Logo R
+        </button>
+      </div>
+    </section>
 
     <!-- Footer -->
     <footer class="mt-10 text-center text-[11px] text-slate-300/80">
@@ -367,16 +629,32 @@
     </footer>
   </div>
 
+  <!-- MODAL PIN LOGIN ADMIN -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-xs rounded-3xl p-6 text-center border border-white/30">
+      <div class="w-12 h-12 rounded-2xl bg-sky-400/25 border border-sky-200/40 flex items-center justify-center mx-auto mb-3 text-sky-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3 class="text-base font-extrabold text-white mb-1">Akses Admin Studio</h3>
+      <p class="text-xs text-slate-200/85 mb-4">Masukkan PIN khusus untuk membuka panel admin</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="10" placeholder="••••••"
+             onkeydown="if(event.key==='Enter') verifyPin()"
+             class="w-full liquid-input rounded-2xl px-4 py-3 text-center text-lg font-bold tracking-widest mb-3" />
+      <p id="pinError" class="hidden text-xs text-rose-300 mb-3">PIN salah! Coba lagi.</p>
+      <div class="flex gap-2">
+        <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-xs font-semibold text-slate-200">Batal</button>
+        <button type="button" onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-bold text-white">Masuk</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = 'https://wsihnsojnhbdkxmyoylr.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_muqXDC0jyMxjfWztGV3Rhw_wF_LNg0l';
     const SUPABASE_TABLE = 'store_config';
     const SUPABASE_ROW_ID = 'main';
-    const STORAGE_KEY = 'rylic_store_v7_data';
-    const ADMIN_PAGE_URL = 'admin.html';
-
-    // Opsional: isi URL/path gambar logo secara langsung jika tidak memakai upload dari admin.html
-    const OFFICIAL_LOGO_URL = '';
+    const STORAGE_KEY = 'rylic_store_v6_data';
+    const DEFAULT_PIN = '021982';
 
     function escAttr(str) {
       return String(str || '')
@@ -435,52 +713,18 @@
       'SUPPORT FOR REGION : ID • SG • RU • ME • VN • BD • PK • EU • TW • TH • BR • IN • US'
     ];
 
-    const defaultSlides = [
-      {
-        id: 'slide-logo',
-        type: 'logo',
-        title: 'RYLIC STORE OFFICIAL',
-        subtitle: 'Solusi Layanan Digital & Top-Up Terpercaya — Cepat, Aman, dan Bergaransi Penuh.',
-        btnLabel: '',
-        btnUrl: ''
-      },
-      {
-        id: 'slide-intro',
-        type: 'typewriter',
-        title: 'Everything You Need, In One Place',
-        subtitle: 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.',
-        btnLabel: '',
-        btnUrl: ''
-      },
-      {
-        id: 'slide-social',
-        type: 'social',
-        title: '𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖',
-        subtitle: '',
-        btnLabel: '',
-        btnUrl: ''
-      },
-      {
-        id: 'slide-support',
-        type: 'support',
-        title: 'Support',
-        subtitle: 'Terima kasih sudah menjadi bagian dari RYLIC STR',
-        btnLabel: 'SUPPORT',
-        btnUrl: ''
-      }
-    ];
-
     const defaultState = {
       settings: {
         storeName: 'RYLIC STORE',
         storeDomain: 'rylicstr.vercel.app',
-        officialLogoDataUrl: '',
+        heroHeadline: 'Everything You Need, In One Place',
+        heroSub: 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.',
         waNumber: '6281234567890',
-        adminPin: '2026',
+        tiktokUrl: '',
+        adminPin: DEFAULT_PIN,
         maintenanceMode: false,
         customLinks: [],
-        slides: JSON.parse(JSON.stringify(defaultSlides)),
-        promos: []
+        logoRDataUrl: ''
       },
       items: [
         {
@@ -516,27 +760,13 @@
       if (!parsed || typeof parsed !== 'object') {
         return JSON.parse(JSON.stringify(defaultState));
       }
-      const rawSettings = parsed.settings || {};
-      let slides = Array.isArray(rawSettings.slides) && rawSettings.slides.length > 0
-        ? rawSettings.slides
-        : JSON.parse(JSON.stringify(defaultSlides));
-
-      if (!rawSettings.slides && (rawSettings.heroHeadline || rawSettings.heroSub)) {
-        const introIdx = slides.findIndex(s => s.type === 'typewriter');
-        if (introIdx !== -1) {
-          slides[introIdx].title = rawSettings.heroHeadline || slides[introIdx].title;
-          slides[introIdx].subtitle = rawSettings.heroSub || slides[introIdx].subtitle;
-        }
-      }
-
       return {
         settings: {
           ...defaultState.settings,
-          ...rawSettings,
-          maintenanceMode: Boolean(rawSettings.maintenanceMode),
-          customLinks: Array.isArray(rawSettings.customLinks) ? rawSettings.customLinks : [],
-          slides,
-          promos: Array.isArray(rawSettings.promos) ? rawSettings.promos : []
+          ...(parsed.settings || {}),
+          maintenanceMode: Boolean(parsed.settings?.maintenanceMode),
+          customLinks: Array.isArray(parsed.settings?.customLinks) ? parsed.settings.customLinks : [],
+          logoRDataUrl: typeof parsed.settings?.logoRDataUrl === 'string' ? parsed.settings.logoRDataUrl : ''
         },
         items: Array.isArray(parsed.items) ? parsed.items : JSON.parse(JSON.stringify(defaultState.items)),
         stats: parsed.stats || undefined
@@ -547,10 +777,14 @@
     let activeCategory = 'Semua';
     let currentOpenedServiceId = null;
     let activePkgTier = 'Semua';
+    let isAdminUnlocked = false;
+    let isAdminStudioOpen = false;
+    let currentDraftCover = createSvgCover('Layanan Baru', 'RYLIC STORE', 'sky');
+    let draftPackages = [];
 
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('rylic_store_v6_data');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         return normalizeState(JSON.parse(raw));
       } catch (e) {
@@ -592,51 +826,166 @@
       const payload = [{ id: SUPABASE_ROW_ID, data: stateObj }];
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: supabaseHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+        headers: supabaseHeaders({
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        }),
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error(`Supabase simpan gagal (${res.status})`);
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`Supabase simpan gagal (${res.status}): ${errText}`);
+      }
     }
 
-    async function initStoreFromCloud() {
+    async function persistState(showCloudError = true) {
+      saveLocalState(appState);
+      renderAll();
+      if (currentOpenedServiceId) renderPackageDetailView();
       try {
-        const cloudState = await fetchStateFromSupabase();
-        if (cloudState) {
-          appState = cloudState;
-          saveLocalState(appState);
-          renderAll();
-          if (currentOpenedServiceId) renderPackageDetailView();
-        }
+        await saveStateToSupabase(appState);
+        return true;
       } catch (err) {
-        console.warn('Menggunakan cache lokal / default:', err.message);
+        console.error(err);
+        if (showCloudError) {
+          alert('Perubahan tersimpan di perangkat ini, namun gagal sinkron ke Supabase:\n' + err.message);
+        }
+        return false;
       }
     }
 
-    /* Official Logo Helper */
-    function getOfficialLogoHtml(sizeClass = 'w-12 h-12', isHeader = false) {
-      const activeLogoSrc = (OFFICIAL_LOGO_URL || '').trim() || (appState.settings.officialLogoDataUrl || '').trim();
-      if (activeLogoSrc) {
-        const imgFit = isHeader ? 'w-full h-full object-contain rounded-xl' : `${sizeClass} object-contain rounded-2xl`;
-        return `<img src="${escAttr(activeLogoSrc)}" alt="RYLIC STR Logo" class="${imgFit}" />`;
+    function renderBrandLogo() {
+      const dataUrl = (appState.settings.logoRDataUrl || '').trim();
+      const logoImg = document.getElementById('brandLogoImg');
+      const logoFallback = document.getElementById('brandLogoFallback');
+      const uploadedPreview = document.getElementById('logoRUploadedImg');
+      const fallbackPreview = document.getElementById('logoRFallbackText');
+      const hint = document.getElementById('logoRStatusHint');
+
+      if (logoImg && logoFallback) {
+        if (dataUrl) {
+          logoImg.src = dataUrl;
+          logoImg.classList.remove('hidden');
+          logoFallback.classList.add('hidden');
+        } else {
+          logoImg.src = '';
+          logoImg.classList.add('hidden');
+          logoFallback.classList.remove('hidden');
+        }
       }
-      return `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rylicLogoG1" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38BDF8"/>
-              <stop offset="50%" stop-color="#818CF8"/>
-              <stop offset="100%" stop-color="#2DD4BF"/>
-            </linearGradient>
-            <linearGradient id="rylicLogoG2" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="100%" stop-color="#BAE6FD"/>
-            </linearGradient>
-          </defs>
-          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#rylicLogoG1)" stroke-width="3.2" fill="rgba(15,23,42,0.58)"/>
-          <path d="M22 45V19H34.5C39.2 19 42.5 21.8 42.5 26.2C42.5 29.8 40.2 32.4 36.6 33.2L43.5 45H37.2L31.1 33.8H27.3V45H22ZM27.3 29.5H33.9C36.3 29.5 37.6 28.2 37.6 26.2C37.6 24.2 36.3 23.1 33.9 23.1H27.3V29.5Z" fill="url(#rylicLogoG2)"/>
-          <circle cx="48" cy="16" r="3.2" fill="#38BDF8"/>
-        </svg>
-      `;
+
+      if (uploadedPreview && fallbackPreview) {
+        if (dataUrl) {
+          uploadedPreview.src = dataUrl;
+          uploadedPreview.classList.remove('hidden');
+          fallbackPreview.classList.add('hidden');
+          if (hint) hint.textContent = 'Status: Foto galeri aktif untuk logo R';
+        } else {
+          uploadedPreview.src = '';
+          uploadedPreview.classList.add('hidden');
+          fallbackPreview.classList.remove('hidden');
+          if (hint) hint.textContent = 'Status: Menggunakan emblem huruf R default';
+        }
+      }
+    }
+
+    function handleLogoRUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSize = 256;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          appState.settings.logoRDataUrl = canvas.toDataURL('image/png');
+          saveLocalState(appState);
+          renderBrandLogo();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogoRToDefault() {
+      appState.settings.logoRDataUrl = '';
+      const inputEl = document.getElementById('logoRGalleryInput');
+      if (inputEl) inputEl.value = '';
+      saveLocalState(appState);
+      renderBrandLogo();
+    }
+
+    function applyActiveScreen() {
+      const isMaint = Boolean(appState.settings.maintenanceMode);
+      const badge = document.getElementById('storeStatusBadge');
+      const dot = document.getElementById('storeStatusDot');
+      const statusText = document.getElementById('storeStatusText');
+
+      const maintScreen = document.getElementById('maintenanceScreen');
+      const homeView = document.getElementById('homeView');
+      const pkgView = document.getElementById('packageDetailView');
+      const adminView = document.getElementById('adminStudioView');
+      const homeNavBtn = document.getElementById('homeNavBtn');
+      const adminExitBtn = document.getElementById('adminExitBtn');
+      const visitorBadge = document.getElementById('publicVisitorBadge');
+
+      if (isMaint) {
+        badge.className = 'px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[10px] font-bold text-amber-200 flex items-center gap-1 shrink-0';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse';
+        statusText.textContent = 'Maintenance';
+      } else {
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1 shrink-0';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse';
+        statusText.textContent = 'Online';
+      }
+
+      maintScreen.classList.add('hidden');
+      homeView.classList.add('hidden');
+      pkgView.classList.add('hidden');
+      adminView.classList.add('hidden');
+      homeNavBtn.classList.add('hidden');
+      adminExitBtn.classList.add('hidden');
+      visitorBadge.classList.remove('hidden');
+
+      if (isAdminUnlocked && isAdminStudioOpen) {
+        adminView.classList.remove('hidden');
+        adminExitBtn.classList.remove('hidden');
+        visitorBadge.classList.add('hidden');
+        return;
+      }
+
+      if (isMaint && !isAdminUnlocked) {
+        maintScreen.classList.remove('hidden');
+        return;
+      }
+
+      if (currentOpenedServiceId) {
+        pkgView.classList.remove('hidden');
+        homeNavBtn.classList.remove('hidden');
+      } else {
+        homeView.classList.remove('hidden');
+      }
+    }
+
+    function exitSubView() {
+      if (isAdminStudioOpen) {
+        lockAdminAndReturnHome();
+        return;
+      }
+      if (currentOpenedServiceId) {
+        closePackageView();
+      }
     }
 
     const CLEAN_WA_ICON = `<svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>`;
@@ -644,7 +993,6 @@
     function detectLinkMeta(url, customLabel) {
       const lower = (url || '').toLowerCase();
       const lblLower = (customLabel || '').toLowerCase();
-
       if (lower.includes('whatsapp.com/channel') || lblLower.includes('saluran') || lblLower.includes('channel')) {
         return { label: customLabel || 'Saluran WhatsApp', icon: CLEAN_WA_ICON, color: 'from-emerald-400/25 to-teal-400/20 border-emerald-300/40 text-emerald-100' };
       }
@@ -652,246 +1000,155 @@
         return { label: customLabel || 'WhatsApp', icon: CLEAN_WA_ICON, color: 'from-emerald-400/25 to-teal-400/20 border-emerald-300/40 text-emerald-100' };
       }
       if (lower.includes('tiktok.com') || lblLower.includes('tiktok')) {
-        return {
-          label: customLabel || 'TikTok',
-          icon: `<svg class="w-4 h-4 text-cyan-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
-          color: 'from-sky-400/25 to-cyan-400/20 border-sky-300/40 text-sky-100'
-        };
+        return { label: customLabel || 'TikTok', icon: `<svg class="w-4 h-4 text-cyan-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`, color: 'from-sky-400/25 to-cyan-400/20 border-sky-300/40 text-sky-100' };
       }
       if (lower.includes('youtube.com') || lower.includes('youtu.be') || lblLower.includes('youtube') || lblLower.includes('yt')) {
-        return {
-          label: customLabel || 'YouTube',
-          icon: `<svg class="w-4 h-4 text-rose-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`,
-          color: 'from-rose-400/25 to-orange-400/20 border-rose-300/40 text-rose-100'
-        };
-      }
-      if (lower.includes('instagram.com') || lblLower.includes('instagram') || lblLower.includes('ig')) {
-        return {
-          label: customLabel || 'Instagram',
-          icon: `<svg class="w-4 h-4 text-pink-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
-          color: 'from-fuchsia-400/25 to-pink-400/20 border-fuchsia-300/40 text-fuchsia-100'
-        };
+        return { label: customLabel || 'YouTube', icon: `<svg class="w-4 h-4 text-rose-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`, color: 'from-rose-400/25 to-orange-400/20 border-rose-300/40 text-rose-100' };
       }
       let fallbackHost = 'Kunjungi Link';
       try { fallbackHost = new URL(url).hostname.replace('www.', ''); } catch (e) {}
-      return {
-        label: customLabel || fallbackHost,
-        icon: `<svg class="w-4 h-4 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
-        color: 'from-white/20 to-white/10 border-white/30 text-white'
-      };
+      return { label: customLabel || fallbackHost, icon: `<svg class="w-4 h-4 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`, color: 'from-white/20 to-white/10 border-white/30 text-white' };
     }
 
-    function applyMaintenanceView() {
-      const isMaint = Boolean(appState.settings.maintenanceMode);
-      const badge = document.getElementById('storeStatusBadge');
-      const dot = document.getElementById('storeStatusDot');
-      const statusText = document.getElementById('storeStatusText');
-      const maintScreen = document.getElementById('maintenanceScreen');
-      const homeView = document.getElementById('homeView');
-      const pkgView = document.getElementById('packageDetailView');
-
-      if (isMaint) {
-        badge.className = 'px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[10px] font-bold text-amber-200 flex items-center gap-1';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse';
-        statusText.textContent = 'Maintenance';
-      } else {
-        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse';
-        statusText.textContent = 'Online';
-      }
-
-      if (isMaint) {
-        maintScreen.classList.remove('hidden');
-        homeView.classList.add('hidden');
-        pkgView.classList.add('hidden');
-        document.getElementById('homeNavBtn').classList.add('hidden');
-      } else {
-        maintScreen.classList.add('hidden');
-        if (currentOpenedServiceId) {
-          homeView.classList.add('hidden');
-          pkgView.classList.remove('hidden');
-          document.getElementById('homeNavBtn').classList.remove('hidden');
-        } else {
-          pkgView.classList.add('hidden');
-          homeView.classList.remove('hidden');
-          document.getElementById('homeNavBtn').classList.add('hidden');
-        }
-      }
-    }
-
-    let slideSeqTimer = null;
-    let slideSeqKey = '';
-
-    function startSequentialTypewriter(titleElId, subElId, titleText, subText) {
-      const titleEl = document.getElementById(titleElId);
-      const subEl = document.getElementById(subElId);
+    let slide1SeqTimer = null;
+    let slide1SeqKey = '';
+    function startSequentialSlide1Typewriter(titleText, subText) {
+      const titleEl = document.getElementById('heroHeadlineDisplay');
+      const subEl = document.getElementById('heroSubDisplay');
       if (!titleEl || !subEl) return;
-
       const tStr = String(titleText || '');
       const sStr = String(subText || '');
-      const key = titleElId + '::' + tStr + '|||' + sStr;
-
-      if (slideSeqKey === key && slideSeqTimer) return;
-      slideSeqKey = key;
-
-      if (slideSeqTimer) {
-        clearTimeout(slideSeqTimer);
-        slideSeqTimer = null;
-      }
+      const key = tStr + '|||' + sStr;
+      if (slide1SeqKey === key && slide1SeqTimer) return;
+      slide1SeqKey = key;
+      if (slide1SeqTimer) clearTimeout(slide1SeqTimer);
 
       function runCycle() {
-        if (slideSeqKey !== key) return;
+        if (slide1SeqKey !== key) return;
         let tIdx = 0;
         let sIdx = 0;
         titleEl.textContent = '';
         subEl.textContent = '';
-
         function typeTitle() {
-          if (slideSeqKey !== key) return;
+          if (slide1SeqKey !== key) return;
           if (tIdx <= tStr.length) {
-            titleEl.textContent = tStr.slice(0, tIdx);
-            tIdx++;
-            slideSeqTimer = setTimeout(typeTitle, 38);
+            titleEl.textContent = tStr.slice(0, tIdx++);
+            slide1SeqTimer = setTimeout(typeTitle, 38);
           } else {
-            slideSeqTimer = setTimeout(typeSub, 180);
+            slide1SeqTimer = setTimeout(typeSub, 180);
           }
         }
-
         function typeSub() {
-          if (slideSeqKey !== key) return;
+          if (slide1SeqKey !== key) return;
           if (sIdx <= sStr.length) {
-            subEl.textContent = sStr.slice(0, sIdx);
-            sIdx++;
-            slideSeqTimer = setTimeout(typeSub, 22);
+            subEl.textContent = sStr.slice(0, sIdx++);
+            slide1SeqTimer = setTimeout(typeSub, 22);
           } else {
-            slideSeqTimer = setTimeout(runCycle, 4500);
+            slide1SeqTimer = setTimeout(runCycle, 3400);
           }
         }
-
         typeTitle();
       }
-
       runCycle();
+    }
+
+    const typingIntervals = {};
+    function startTypewriterNoCursor(elementId, fullText, speedMs = 55, pauseMs = 2600) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const target = String(fullText || '');
+      if (el.dataset.typingTarget === target && typingIntervals[elementId]) return;
+      el.dataset.typingTarget = target;
+      if (typingIntervals[elementId]) clearTimeout(typingIntervals[elementId]);
+      let idx = 0;
+      el.textContent = '';
+      function step() {
+        if (el.dataset.typingTarget !== target) return;
+        if (idx <= target.length) {
+          el.textContent = target.slice(0, idx++);
+          typingIntervals[elementId] = setTimeout(step, speedMs);
+        } else {
+          typingIntervals[elementId] = setTimeout(() => { idx = 0; step(); }, pauseMs);
+        }
+      }
+      step();
     }
 
     let currentHeroIndex = 0;
     let heroAutoTimer = null;
-
-    function getSlidesList() {
-      const slides = appState.settings.slides;
-      return Array.isArray(slides) && slides.length > 0 ? slides : defaultSlides;
-    }
-
     function goHeroSlide(index) {
       const carousel = document.getElementById('heroCarousel');
-      const total = getSlidesList().length;
-      if (!carousel || total === 0) return;
+      if (!carousel) return;
       const slideWidth = carousel.clientWidth || 1;
-      currentHeroIndex = ((index % total) + total) % total;
+      currentHeroIndex = ((index % 3) + 3) % 3;
       carousel.scrollTo({ left: slideWidth * currentHeroIndex, behavior: 'smooth' });
       updateHeroDots(currentHeroIndex);
     }
-
-    function manualGoHeroSlide(index) {
-      goHeroSlide(index);
-      restartHeroAutoSlide();
-    }
-
+    function manualGoHeroSlide(index) { goHeroSlide(index); restartHeroAutoSlide(); }
     function startHeroAutoSlide() {
       if (heroAutoTimer) clearInterval(heroAutoTimer);
       heroAutoTimer = setInterval(() => {
-        if (document.hidden) return;
-        const homeView = document.getElementById('homeView');
-        if (homeView && homeView.classList.contains('hidden')) return;
-        const total = getSlidesList().length;
-        if (total <= 1) return;
-        const nextIdx = (currentHeroIndex + 1) % total;
-        goHeroSlide(nextIdx);
-      }, 10000);
+        if (document.hidden || currentOpenedServiceId || isAdminStudioOpen) return;
+        goHeroSlide((currentHeroIndex + 1) % 3);
+      }, 6200);
     }
-
-    function pauseHeroAutoSlide() {
-      if (heroAutoTimer) {
-        clearInterval(heroAutoTimer);
-        heroAutoTimer = null;
-      }
-    }
-
-    function resumeHeroAutoSlide() {
-      startHeroAutoSlide();
-    }
-
-    function restartHeroAutoSlide() {
-      pauseHeroAutoSlide();
-      startHeroAutoSlide();
-    }
-
+    function pauseHeroAutoSlide() { if (heroAutoTimer) { clearInterval(heroAutoTimer); heroAutoTimer = null; } }
+    function resumeHeroAutoSlide() { startHeroAutoSlide(); }
+    function restartHeroAutoSlide() { pauseHeroAutoSlide(); startHeroAutoSlide(); }
     function updateHeroDots(forcedIdx) {
       const carousel = document.getElementById('heroCarousel');
-      const total = getSlidesList().length;
-      if (!carousel || total === 0) return;
+      if (!carousel) return;
       const slideWidth = carousel.clientWidth || 1;
-      const activeIdx = typeof forcedIdx === 'number'
-        ? forcedIdx
-        : Math.min(total - 1, Math.max(0, Math.round(carousel.scrollLeft / slideWidth)));
+      const activeIdx = typeof forcedIdx === 'number' ? forcedIdx : Math.round(carousel.scrollLeft / slideWidth);
       currentHeroIndex = activeIdx;
-
-      for (let i = 0; i < total; i++) {
+      for (let i = 0; i < 3; i++) {
         const dot = document.getElementById('heroDot' + i);
         if (!dot) continue;
-        if (i === activeIdx) {
-          dot.className = 'h-1.5 w-6 rounded-full bg-sky-300 transition-all';
-        } else {
-          dot.className = 'h-1.5 w-2 rounded-full bg-white/35 transition-all';
-        }
+        dot.className = i === activeIdx ? 'h-1.5 w-6 rounded-full bg-sky-300 transition-all' : 'h-1.5 w-2 rounded-full bg-white/35 transition-all';
+      }
+      if (window._lastHeroSlideIdx !== activeIdx) {
+        window._lastHeroSlideIdx = activeIdx;
+        if (activeIdx === 1) renderTiktokSlide();
       }
     }
 
-    let slideSocialTimer = null;
-    let slideSocialSwapTimeout = null;
-    let slideSocialBatchIdx = 0;
+    let slide2PairTimer = null;
+    let slide2SwapTimeout = null;
+    let slide2BatchIdx = 0;
 
     function isSupportOrDonationLink(item) {
       const u = (item?.url || '').toLowerCase();
       const l = (item?.label || '').toLowerCase();
       return (
-        u.includes('sociabuzz') ||
-        u.includes('saweria') ||
-        u.includes('trakteer') ||
-        u.includes('ko-fi') ||
-        u.includes('buymeacoffee') ||
-        l.includes('support') ||
-        l.includes('sociabuzz') ||
-        l.includes('donasi') ||
-        l.includes('donate')
+        u.includes('sociabuzz') || u.includes('saweria') || u.includes('trakteer') ||
+        u.includes('ko-fi') || u.includes('buymeacoffee') || l.includes('support') ||
+        l.includes('sociabuzz') || l.includes('donasi') || l.includes('donate')
       );
     }
 
-    function mountSocialLinksInContainer(containerId) {
-      const container = document.getElementById(containerId);
+    function renderTiktokSlide(resetBatch = true) {
+      const container = document.getElementById('tiktokSlideContainer');
       if (!container) return;
       const allLinks = appState.settings.customLinks || [];
       const links = allLinks.filter(item => !isSupportOrDonationLink(item));
-
-      if (slideSocialTimer) { clearInterval(slideSocialTimer); slideSocialTimer = null; }
-      if (slideSocialSwapTimeout) { clearTimeout(slideSocialSwapTimeout); slideSocialSwapTimeout = null; }
+      if (slide2PairTimer) clearInterval(slide2PairTimer);
+      if (slide2SwapTimeout) clearTimeout(slide2SwapTimeout);
 
       if (links.length === 0) {
         container.innerHTML = `
-          <div class="w-full px-4 py-2.5 rounded-2xl bg-white/10 border border-dashed border-white/30 text-center">
-            <p class="text-xs text-slate-100 font-medium">Belum ada tautan sosial media</p>
-            <p class="text-[11px] text-slate-200/75 mt-0.5">Kelola tautan melalui Panel Admin</p>
-          </div>
-        `;
+          <div class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-dashed border-white/30 text-center">
+            <p class="text-xs text-slate-100 font-medium">Belum ada custom link</p>
+            <p class="text-[11px] text-slate-200/75 mt-0.5">Tambahkan link di panel Admin Studio</p>
+          </div>`;
         return;
       }
 
       const pageSize = 2;
       const totalBatches = Math.ceil(links.length / pageSize);
-      if (slideSocialBatchIdx >= totalBatches) slideSocialBatchIdx = 0;
+      if (resetBatch || slide2BatchIdx >= totalBatches) slide2BatchIdx = 0;
 
       function paintCurrentPair() {
-        const start = slideSocialBatchIdx * pageSize;
+        const start = slide2BatchIdx * pageSize;
         const pair = links.slice(start, start + pageSize);
         container.innerHTML = pair.map((item, i) => {
           const meta = detectLinkMeta(item.url, item.label);
@@ -900,242 +1157,52 @@
             <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
                style="--stagger-delay:${staggerDelay};"
                class="social-link-anim w-full px-3.5 py-2 rounded-xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition hover:brightness-110">
-              <span class="flex items-center gap-2.5 truncate">
-                ${meta.icon}
-                <span class="truncate">${escAttr(meta.label)}</span>
-              </span>
+              <span class="flex items-center gap-2.5 truncate">${meta.icon}<span class="truncate">${escAttr(meta.label)}</span></span>
               <span class="text-xs opacity-90 shrink-0">Kunjungi ↗</span>
-            </a>
-          `;
+            </a>`;
         }).join('');
       }
 
       paintCurrentPair();
-
       if (totalBatches > 1) {
-        slideSocialTimer = setInterval(() => {
+        slide2PairTimer = setInterval(() => {
           const cards = container.querySelectorAll('.social-link-anim');
           cards.forEach((el, i) => {
             el.style.setProperty('--stagger-delay', (i * 0.08).toFixed(2) + 's');
             el.classList.add('is-exiting');
           });
-          slideSocialSwapTimeout = setTimeout(() => {
-            slideSocialBatchIdx = (slideSocialBatchIdx + 1) % totalBatches;
+          slide2SwapTimeout = setTimeout(() => {
+            slide2BatchIdx = (slide2BatchIdx + 1) % totalBatches;
             paintCurrentPair();
           }, 400);
         }, 3200);
       }
     }
 
-    function getSupportHref(customBtnUrl) {
-      if ((customBtnUrl || '').trim()) return customBtnUrl.trim();
-      const links = Array.isArray(appState.settings.customLinks) ? appState.settings.customLinks : [];
+    function renderSupportSlide() {
+      const s = appState.settings;
+      const btnWrap = document.getElementById('supportSlideBtnWrapper');
+      if (!btnWrap) return;
+      const links = Array.isArray(s.customLinks) ? s.customLinks : [];
       const supportEntry = links.find(l => isSupportOrDonationLink(l));
-      if (supportEntry && (supportEntry.url || '').trim()) return supportEntry.url.trim();
-      const waFallback = (appState.settings.waNumber || '').replace(/[^0-9]/g, '');
-      if (waFallback) {
-        return `https://wa.me/${waFallback}?text=${encodeURIComponent('Halo Admin ' + (appState.settings.storeName || 'RYLIC STORE') + ', saya ingin memberikan support / bertanya.')}`;
-      }
-      return '';
-    }
-
-    function renderHeroSlides() {
-      const carousel = document.getElementById('heroCarousel');
-      const dotsWrap = document.getElementById('heroDotsContainer');
-      if (!carousel || !dotsWrap) return;
-
-      const slides = getSlidesList();
-      let socialTargetId = null;
-      let typewriterTarget = null;
-
-      carousel.innerHTML = slides.map((sl, idx) => {
-        const type = sl.type || 'custom';
-
-        if (type === 'logo') {
-          return `
-            <div class="hero-slide px-4 py-4 sm:px-6 sm:py-5 flex items-center gap-4 min-h-[144px] sm:min-h-[158px]">
-              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-slate-950/85 border border-white/35 flex items-center justify-center shrink-0 official-logo-float p-1.5">
-                <div class="absolute inset-1 rounded-2xl border border-dashed border-sky-300/45 official-logo-ring pointer-events-none"></div>
-                ${getOfficialLogoHtml('w-12 h-12 sm:w-14 sm:h-14', false)}
-              </div>
-              <div class="min-w-0 flex-1">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-[10px] font-bold tracking-wider uppercase text-sky-200 mb-1">
-                  Official Digital Platform
-                </span>
-                <h2 class="text-base sm:text-xl font-extrabold text-white tracking-tight leading-snug">
-                  ${escAttr(sl.title || appState.settings.storeName)}
-                </h2>
-                <p class="text-[11px] sm:text-xs text-slate-100/85 font-medium leading-relaxed mt-0.5 line-clamp-2">
-                  ${escAttr(sl.subtitle || 'Solusi Layanan Digital & Top-Up Terpercaya — Cepat, Aman, dan Bergaransi Penuh.')}
-                </p>
-              </div>
-            </div>
-          `;
+      let targetHref = '#';
+      let hasValidHref = false;
+      if (supportEntry && (supportEntry.url || '').trim()) {
+        targetHref = supportEntry.url.trim();
+        hasValidHref = true;
+      } else {
+        const waFallback = (s.waNumber || '').replace(/[^0-9]/g, '');
+        if (waFallback) {
+          targetHref = `https://wa.me/${waFallback}?text=${encodeURIComponent('Halo Admin ' + (s.storeName || 'RYLIC STORE') + ', saya butuh support.')}`;
+          hasValidHref = true;
         }
-
-        if (type === 'typewriter') {
-          const tId = `slideTwTitle_${idx}`;
-          const sId = `slideTwSub_${idx}`;
-          typewriterTarget = {
-            tId,
-            sId,
-            title: sl.title || 'Everything You Need, In One Place',
-            sub: sl.subtitle || 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.'
-          };
-          return `
-            <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-center min-h-[144px] sm:min-h-[158px]">
-              <h2 id="${tId}" class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-1 leading-snug min-h-[1.4rem]">
-                ${escAttr(typewriterTarget.title)}
-              </h2>
-              <p id="${sId}" class="text-[11px] sm:text-xs text-slate-100/85 font-medium leading-relaxed min-h-[2rem]">
-                ${escAttr(typewriterTarget.sub)}
-              </p>
-            </div>
-          `;
-        }
-
-        if (type === 'social') {
-          socialTargetId = `socialContainer_${idx}`;
-          return `
-            <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[144px] sm:min-h-[158px]">
-              <h2 class="fade-in-out-title text-base sm:text-xl font-extrabold text-white tracking-tight mb-2 leading-snug text-center w-full">
-                ${escAttr(sl.title || '𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖')}
-              </h2>
-              <div id="${socialTargetId}" class="w-full space-y-1.5 flex flex-col items-center justify-center"></div>
-            </div>
-          `;
-        }
-
-        if (type === 'support') {
-          const href = getSupportHref(sl.btnUrl);
-          const hasValidHref = Boolean(href);
-          return `
-            <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[144px] sm:min-h-[158px]">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1 leading-tight">
-                ${escAttr(sl.title || 'Support')}
-              </h2>
-              <p class="text-xs sm:text-sm text-sky-100/95 font-semibold mb-2.5 leading-snug max-w-md">
-                ${escAttr(sl.subtitle || 'Terima kasih sudah menjadi bagian dari RYLIC STR')}
-              </p>
-              <a href="${escAttr(href || '#')}"
-                 ${hasValidHref ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault()"'}
-                 class="inline-flex items-center justify-center px-5 py-1.5 rounded-full bg-gradient-to-r from-white/25 via-sky-300/25 to-teal-300/25 hover:brightness-110 active:scale-95 backdrop-blur-md border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_6px_16px_rgba(2,8,23,0.28)] text-white font-bold text-xs tracking-wider uppercase transition">
-                ${escAttr(sl.btnLabel || 'SUPPORT')}
-              </a>
-            </div>
-          `;
-        }
-
-        const hasBtn = Boolean((sl.btnLabel || '').trim() && (sl.btnUrl || '').trim());
-        return `
-          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[144px] sm:min-h-[158px]">
-            <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mb-1 leading-snug">
-              ${escAttr(sl.title || 'Info Terbaru')}
-            </h2>
-            ${sl.subtitle ? `
-              <p class="text-xs sm:text-sm text-slate-100/90 font-medium leading-relaxed max-w-md ${hasBtn ? 'mb-2.5' : ''}">
-                ${escAttr(sl.subtitle)}
-              </p>
-            ` : ''}
-            ${hasBtn ? `
-              <a href="${escAttr(sl.btnUrl)}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center px-5 py-1.5 rounded-full bg-gradient-to-r from-sky-400/35 to-teal-400/30 hover:brightness-110 border border-sky-200/45 text-white font-bold text-xs tracking-wide transition">
-                ${escAttr(sl.btnLabel)} ↗
-              </a>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-
-      dotsWrap.innerHTML = slides.map((_, i) => `
-        <button type="button" onclick="manualGoHeroSlide(${i})" id="heroDot${i}" aria-label="Slide ${i + 1}"
-                class="${i === currentHeroIndex ? 'h-1.5 w-6 rounded-full bg-sky-300' : 'h-1.5 w-2 rounded-full bg-white/35'} transition-all"></button>
-      `).join('');
-
-      if (typewriterTarget) {
-        startSequentialTypewriter(typewriterTarget.tId, typewriterTarget.sId, typewriterTarget.title, typewriterTarget.sub);
       }
-      if (socialTargetId) {
-        mountSocialLinksInContainer(socialTargetId);
-      }
-    }
-
-    let promoCountdownTimer = null;
-
-    function getActivePromos() {
-      const now = Date.now();
-      const promos = Array.isArray(appState.settings.promos) ? appState.settings.promos : [];
-      return promos.filter(p => {
-        if (!p || p.active === false) return false;
-        const startMs = p.startTime ? new Date(p.startTime).getTime() : 0;
-        const endMs = p.endTime ? new Date(p.endTime).getTime() : Infinity;
-        return now >= startMs && now <= endMs;
-      });
-    }
-
-    function formatRemainingTime(ms) {
-      if (!Number.isFinite(ms) || ms <= 0) return 'Berakhir';
-      const totalSec = Math.floor(ms / 1000);
-      const d = Math.floor(totalSec / 86400);
-      const h = Math.floor((totalSec % 86400) / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-      if (d > 0) return `${d}h ${String(h).padStart(2, '0')}j ${String(m).padStart(2, '0')}m`;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function renderActivePromos() {
-      const container = document.getElementById('activePromoBannerContainer');
-      if (!container) return;
-      const activeList = getActivePromos();
-
-      if (activeList.length === 0) {
-        container.innerHTML = '';
-        container.classList.add('hidden');
-        return;
-      }
-
-      container.classList.remove('hidden');
-      const now = Date.now();
-      container.innerHTML = activeList.map(p => {
-        const endMs = p.endTime ? new Date(p.endTime).getTime() : null;
-        const countdownText = endMs ? formatRemainingTime(endMs - now) : 'TERBATAS';
-        return `
-          <div class="liquid-glass rounded-2xl px-3.5 py-2.5 border border-amber-300/40 bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-sky-500/15 flex items-center justify-between gap-2.5">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/45 text-[9px] font-extrabold uppercase tracking-wider text-amber-200">
-                  ⚡ PROMO TERBATAS
-                </span>
-                ${p.discountBadge ? `<span class="text-[11px] font-extrabold text-emerald-300">${escAttr(p.discountBadge)}</span>` : ''}
-              </div>
-              <p class="text-xs font-extrabold text-white truncate mt-0.5">${escAttr(p.title)}</p>
-              ${p.description ? `<p class="text-[10px] text-slate-200/85 truncate">${escAttr(p.description)}</p>` : ''}
-            </div>
-            <div class="px-2.5 py-1.5 rounded-xl bg-slate-950/60 border border-amber-300/35 text-right shrink-0">
-              <p class="text-[8px] uppercase tracking-wider text-amber-200/80 font-bold">Sisa Waktu</p>
-              <p class="text-xs font-extrabold text-amber-200 font-mono" data-promo-end="${endMs || ''}">${countdownText}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (!promoCountdownTimer) {
-        promoCountdownTimer = setInterval(() => {
-          const els = document.querySelectorAll('[data-promo-end]');
-          if (els.length === 0) return;
-          const tNow = Date.now();
-          let needsRerender = false;
-          els.forEach(el => {
-            const endVal = Number(el.getAttribute('data-promo-end'));
-            if (!endVal) return;
-            const diff = endVal - tNow;
-            if (diff <= 0) needsRerender = true;
-            else el.textContent = formatRemainingTime(diff);
-          });
-          if (needsRerender) renderActivePromos();
-        }, 1000);
-      }
+      btnWrap.innerHTML = `
+        <a href="${escAttr(targetHref)}"
+           ${hasValidHref ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault()"'}
+           class="inline-flex items-center justify-center px-8 py-2.5 rounded-full bg-gradient-to-r from-white/25 via-sky-300/25 to-teal-300/25 hover:brightness-110 active:scale-95 backdrop-blur-md border border-white/40 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.65),0_10px_25px_rgba(2,8,23,0.3)] text-white font-extrabold text-sm sm:text-base tracking-widest uppercase transition">
+          SUPPORT
+        </a>`;
     }
 
     function renderAll() {
@@ -1145,11 +1212,15 @@
       document.getElementById('footerStoreName').textContent = s.storeName;
       document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-      const headerLogo = document.getElementById('headerLogoBox');
-      if (headerLogo) headerLogo.innerHTML = getOfficialLogoHtml('w-7 h-7', true);
+      renderBrandLogo();
+      startSequentialSlide1Typewriter(
+        s.heroHeadline || 'Everything You Need, In One Place',
+        s.heroSub || 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.'
+      );
+      startTypewriterNoCursor('tiktokTypingTitle', '𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖', 55, 2600);
 
-      renderHeroSlides();
-      renderActivePromos();
+      renderTiktokSlide();
+      renderSupportSlide();
 
       const categories = ['Semua', ...new Set(appState.items.map(i => i.category).filter(Boolean))];
       if (!categories.includes(activeCategory)) activeCategory = 'Semua';
@@ -1158,11 +1229,13 @@
         <button data-cat="${escAttr(cat)}" onclick="setCategory(this.dataset.cat)"
                 class="liquid-pill ${activeCategory === cat ? 'active' : 'text-slate-100'} px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
           ${cat}
-        </button>
-      `).join('');
+        </button>`).join('');
 
-      applyMaintenanceView();
+      applyActiveScreen();
       renderCatalog();
+      renderAdminItemsList();
+      renderCustomLinksAdminList();
+      updateVisitorStatsDisplay();
     }
 
     function setCategory(cat) {
@@ -1215,50 +1288,34 @@
             <div class="mt-1.5 pt-1.5 border-t border-white/15 px-0.5 flex items-center justify-between text-[9px] sm:text-[10px] font-semibold">
               <span class="${actionColor} truncate">${actionLabel}</span>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
     function handleCardClick(id) {
-      if (appState.settings.maintenanceMode) {
-        applyMaintenanceView();
+      if (appState.settings.maintenanceMode && !isAdminUnlocked) {
+        applyActiveScreen();
         return;
       }
       const item = appState.items.find(i => i.id === id);
       if (!item) return;
-
-      if (item.action === 'packages') {
-        openPackageView(item.id);
-        return;
-      }
-
-      if (item.action === 'link' && item.url) {
-        window.open(item.url, '_blank', 'noopener,noreferrer');
-        return;
-      }
-
-      openWhatsAppDirect({
-        serviceTitle: item.title,
-        packageTitle: item.title,
-        price: item.subtitle || 'Tanya Admin',
-        customWa: item.customWaNumber || ''
-      });
+      if (item.action === 'packages') { openPackageView(item.id); return; }
+      if (item.action === 'link' && item.url) { window.open(item.url, '_blank', 'noopener,noreferrer'); return; }
+      openOrderWhatsApp({ serviceTitle: item.title, packageTitle: item.title, price: item.subtitle || 'Tanya Admin' });
     }
 
     function openPackageView(serviceId, pushHistory = true) {
-      if (appState.settings.maintenanceMode) {
-        applyMaintenanceView();
+      if (appState.settings.maintenanceMode && !isAdminUnlocked) {
+        applyActiveScreen();
         return;
       }
       currentOpenedServiceId = serviceId;
+      isAdminStudioOpen = false;
       activePkgTier = 'Semua';
       if (pushHistory && (!history.state || history.state.view !== 'package' || history.state.serviceId !== serviceId)) {
         history.pushState({ view: 'package', serviceId: serviceId }, '', '#paket-' + encodeURIComponent(serviceId));
       }
-      document.getElementById('homeView').classList.add('hidden');
-      document.getElementById('packageDetailView').classList.remove('hidden');
-      document.getElementById('homeNavBtn').classList.remove('hidden');
+      applyActiveScreen();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderPackageDetailView();
     }
@@ -1269,11 +1326,7 @@
         return;
       }
       currentOpenedServiceId = null;
-      document.getElementById('packageDetailView').classList.add('hidden');
-      document.getElementById('homeNavBtn').classList.add('hidden');
-      if (!appState.settings.maintenanceMode) {
-        document.getElementById('homeView').classList.remove('hidden');
-      }
+      applyActiveScreen();
     }
 
     window.addEventListener('popstate', (event) => {
@@ -1284,10 +1337,7 @@
       }
     });
 
-    function setPkgTier(tier) {
-      activePkgTier = tier;
-      renderPackageDetailView();
-    }
+    function setPkgTier(tier) { activePkgTier = tier; renderPackageDetailView(); }
 
     function renderPackageDetailView() {
       const service = appState.items.find(i => i.id === currentOpenedServiceId);
@@ -1313,19 +1363,14 @@
           <button data-tier="${escAttr(t)}" onclick="setPkgTier(this.dataset.tier)"
                   class="liquid-pill ${activePkgTier === t ? 'active' : 'text-slate-100'} px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">
             ${t}
-          </button>
-        `).join('');
+          </button>`).join('');
       }
 
       const filteredPkgs = pkgs.filter(p => activePkgTier === 'Semua' || p.badge === activePkgTier);
       const container = document.getElementById('packageCardsContainer');
 
       if (filteredPkgs.length === 0) {
-        container.innerHTML = `
-          <div class="liquid-glass rounded-3xl p-8 text-center">
-            <p class="text-sm text-slate-200">Belum ada daftar paket di layanan ini.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="liquid-glass rounded-3xl p-8 text-center"><p class="text-sm text-slate-200">Belum ada daftar paket di layanan ini.</p></div>`;
         return;
       }
 
@@ -1339,44 +1384,35 @@
           <div class="liquid-card rounded-3xl p-4 sm:p-5">
             <div class="flex items-start justify-between gap-3 mb-3.5">
               <div class="min-w-0">
-                <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest ${accentColor} mb-0.5">
-                  ${pkg.badge || 'PAKET LAYANAN'}
-                </span>
-                <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
-                  ${pkg.title}
-                </h3>
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest ${accentColor} mb-0.5">${pkg.badge || 'PAKET LAYANAN'}</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">${pkg.title}</h3>
               </div>
               <div class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-400/25 via-cyan-400/20 to-teal-400/25 border ${borderAccent} backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] text-white font-extrabold text-xs sm:text-sm whitespace-nowrap shrink-0">
                 ${pkg.price || 'Hubungi Admin'}
               </div>
             </div>
-
             ${features.length > 0 ? `
               <ul class="pl-3 border-l-2 ${borderAccent} space-y-1.5 mb-4">
                 ${features.map(feat => `
                   <li class="flex items-start gap-2 text-xs text-slate-100/90 leading-relaxed">
                     <span class="w-1.5 h-1.5 rounded-full bg-sky-300 mt-1.5 shrink-0"></span>
                     <span>${feat}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            ` : ''}
-
+                  </li>`).join('')}
+              </ul>` : ''}
             <div class="flex items-center gap-2.5 pt-1">
               <button data-svc="${escAttr(service.title)}" data-pkg="${escAttr(pkg.title)}" data-prc="${escAttr(pkg.price || '')}"
                       onclick="sharePackage(this.dataset.svc, this.dataset.pkg, this.dataset.prc)"
                       title="Bagikan Paket"
-                      class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] text-white flex items-center justify-center shrink-0 transition">
+                      class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white flex items-center justify-center shrink-0 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
               </button>
               <button onclick="buyPackageItem('${escAttr(service.id)}', '${escAttr(pkg.id)}')"
-                      class="flex-1 h-10 px-5 rounded-full bg-gradient-to-r from-emerald-400/35 via-teal-400/30 to-sky-400/30 hover:brightness-110 active:scale-[0.98] backdrop-blur-md border border-emerald-200/45 text-white font-extrabold text-xs sm:text-sm shadow-[0_6px_18px_rgba(16,185,129,0.22),inset_0_1px_0_rgba(255,255,255,0.55)] flex items-center justify-center gap-2 transition">
+                      class="flex-1 h-10 px-5 rounded-full bg-gradient-to-r from-emerald-400/35 via-teal-400/30 to-sky-400/30 hover:brightness-110 active:scale-[0.98] backdrop-blur-md border border-emerald-200/45 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
                 <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 <span>Order Paket</span>
               </button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
@@ -1395,32 +1431,19 @@
       if (!service) return;
       const pkg = (service.packages || []).find(p => p.id === pkgId);
       if (!pkg) return;
-
-      openWhatsAppDirect({
-        serviceTitle: `${service.title} (${pkg.badge || ''})`,
-        packageTitle: pkg.title,
-        price: pkg.price || '',
-        customWa: service.customWaNumber || ''
-      });
+      openOrderWhatsApp({ serviceTitle: `${service.title} (${pkg.badge || ''})`, packageTitle: pkg.title, price: pkg.price || '' });
     }
 
-    function normalizeWaNumber(raw) {
-      let digits = String(raw || '').replace(/[^0-9]/g, '');
-      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
-      return digits;
-    }
-
-    function openWhatsAppDirect(payload) {
-      const targetRaw = (payload.customWa || '').trim() || appState.settings.waNumber;
-      const wa = normalizeWaNumber(targetRaw);
-      const text = `Halo *${appState.settings.storeName}*! Saya mau pesan:\n\n• *Layanan:* ${payload.serviceTitle}\n• *Paket:* ${payload.packageTitle}\n• *Harga:* ${payload.price}\n\nMohon diproses ya kak!`;
-      const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    function openOrderWhatsApp(payload) {
+      const wa = (appState.settings.waNumber || '').replace(/[^0-9]/g, '');
+      const text = `Halo *${appState.settings.storeName}*! Saya mau beli:\n\n• *Layanan:* ${payload.serviceTitle}\n• *Paket:* ${payload.packageTitle}\n• *Harga:* ${payload.price}\n\nMohon diproses ya kak!`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
 
     function checkHashAccess() {
       if (window.location.hash === '#admin-rylic') {
-        window.location.href = ADMIN_PAGE_URL;
+        if (!isAdminUnlocked) openPinModal();
+        else openAdminStudio();
       }
     }
     window.addEventListener('hashchange', checkHashAccess);
@@ -1433,9 +1456,320 @@
       logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
       if (logoTapCount >= 5) {
         logoTapCount = 0;
-        window.location.href = ADMIN_PAGE_URL;
+        if (!isAdminUnlocked) openPinModal();
+        else openAdminStudio();
       }
     });
+
+    function openPinModal() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+      if (window.location.hash === '#admin-rylic') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function verifyPin() {
+      const entered = (document.getElementById('pinInput').value || '').trim();
+      const actual = (appState.settings.adminPin || DEFAULT_PIN).trim();
+      if (entered === actual || entered === DEFAULT_PIN) {
+        isAdminUnlocked = true;
+        document.getElementById('pinModal').classList.add('hidden');
+        openAdminStudio();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function openAdminStudio() {
+      if (!isAdminUnlocked) { openPinModal(); return; }
+      currentOpenedServiceId = null;
+      isAdminStudioOpen = true;
+      populateSettingsForm();
+      resetItemForm();
+      applyActiveScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function lockAdminAndReturnHome() {
+      isAdminUnlocked = false;
+      isAdminStudioOpen = false;
+      if (window.location.hash === '#admin-rylic') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      applyActiveScreen();
+      renderAll();
+    }
+
+    function switchAdminTab(tab) {
+      const isItems = tab === 'items';
+      document.getElementById('adminTabItems').classList.toggle('hidden', !isItems);
+      document.getElementById('adminTabSettings').classList.toggle('hidden', isItems);
+      document.getElementById('tabBtnItems').className = isItems
+        ? 'flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-sky-500/35 border border-sky-300/50 text-white transition'
+        : 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 transition';
+      document.getElementById('tabBtnSettings').className = !isItems
+        ? 'flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-sky-500/35 border border-sky-300/50 text-white transition'
+        : 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 transition';
+    }
+
+    function toggleActionFields() {
+      const act = document.getElementById('itemActionInput').value;
+      document.getElementById('externalUrlWrapper').classList.toggle('hidden', act !== 'link');
+      document.getElementById('packagesBuilderWrapper').classList.toggle('hidden', act !== 'packages');
+    }
+
+    function generateLiquidCover(theme) {
+      const title = document.getElementById('itemTitleInput').value.trim() || 'RYLIC STORE';
+      const cat = document.getElementById('itemCatInput').value.trim() || 'OFFICIAL';
+      currentDraftCover = createSvgCover(title, cat.toUpperCase(), theme);
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+    }
+
+    function handleCoverUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSize = 480;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          currentDraftCover = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('coverPreviewImg').src = currentDraftCover;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDraftPackageForm() {
+      document.getElementById('editPkgIndex').value = '-1';
+      document.getElementById('pkgBadgeInput').value = '';
+      document.getElementById('pkgTitleInput').value = '';
+      document.getElementById('pkgPriceInput').value = '';
+      document.getElementById('pkgFeaturesInput').value = '';
+      document.getElementById('cancelDraftPkgBtn').classList.add('hidden');
+    }
+
+    function saveDraftPackage() {
+      const idx = parseInt(document.getElementById('editPkgIndex').value, 10);
+      const badge = document.getElementById('pkgBadgeInput').value.trim() || '★ PAKET';
+      const title = document.getElementById('pkgTitleInput').value.trim();
+      const price = document.getElementById('pkgPriceInput').value.trim();
+      const rawFeatures = document.getElementById('pkgFeaturesInput').value;
+      if (!title || !price) { alert('Judul Paket dan Harga wajib diisi!'); return; }
+      const features = rawFeatures.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      const pkgObj = {
+        id: idx >= 0 && draftPackages[idx] ? draftPackages[idx].id : 'pkg-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        badge, title, price, features
+      };
+      if (idx >= 0) draftPackages[idx] = pkgObj;
+      else draftPackages.push(pkgObj);
+      resetDraftPackageForm();
+      renderDraftPackagesList();
+    }
+
+    function editDraftPackage(idx) {
+      const pkg = draftPackages[idx];
+      if (!pkg) return;
+      document.getElementById('editPkgIndex').value = idx;
+      document.getElementById('pkgBadgeInput').value = pkg.badge || '';
+      document.getElementById('pkgTitleInput').value = pkg.title || '';
+      document.getElementById('pkgPriceInput').value = pkg.price || '';
+      document.getElementById('pkgFeaturesInput').value = (pkg.features || []).join('\n');
+      document.getElementById('cancelDraftPkgBtn').classList.remove('hidden');
+    }
+
+    function deleteDraftPackage(idx) {
+      draftPackages.splice(idx, 1);
+      renderDraftPackagesList();
+    }
+
+    function renderDraftPackagesList() {
+      const container = document.getElementById('draftPackagesList');
+      if (!container) return;
+      if (draftPackages.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-300 text-center py-2">Belum ada paket ditambahkan di layanan ini.</p>`;
+        return;
+      }
+      container.innerHTML = draftPackages.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold text-amber-200">${escAttr(p.badge)}</p>
+            <p class="text-xs font-extrabold text-white truncate">${escAttr(p.title)} — <span class="text-emerald-200">${escAttr(p.price)}</span></p>
+            <p class="text-[10px] text-slate-300">${(p.features || []).length} poin keterangan</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-sky-500/25 text-sky-100 text-[11px] font-semibold">Edit</button>
+            <button type="button" onclick="deleteDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function resetItemForm() {
+      document.getElementById('editItemId').value = '';
+      document.getElementById('formItemHeading').textContent = '+ Tambah Layanan Utama';
+      document.getElementById('cancelEditItemBtn').classList.add('hidden');
+      document.getElementById('itemTitleInput').value = '';
+      document.getElementById('itemSubInput').value = '';
+      document.getElementById('itemCatInput').value = '';
+      document.getElementById('itemActionInput').value = 'packages';
+      document.getElementById('itemUrlInput').value = '';
+      draftPackages = [];
+      resetDraftPackageForm();
+      renderDraftPackagesList();
+      toggleActionFields();
+      currentDraftCover = createSvgCover('Layanan Baru', 'RYLIC STORE', 'sky');
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+    }
+
+    async function saveCatalogItem() {
+      const id = document.getElementById('editItemId').value;
+      const title = document.getElementById('itemTitleInput').value.trim();
+      if (!title) { alert('Judul kartu utama wajib diisi!'); return; }
+      const subtitle = document.getElementById('itemSubInput').value.trim();
+      const category = document.getElementById('itemCatInput').value.trim() || 'Layanan';
+      const action = document.getElementById('itemActionInput').value;
+      const url = document.getElementById('itemUrlInput').value.trim();
+
+      if (id) {
+        const idx = appState.items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          appState.items[idx] = { ...appState.items[idx], title, subtitle, category, action, url, cover: currentDraftCover, packages: JSON.parse(JSON.stringify(draftPackages)) };
+        }
+      } else {
+        appState.items.unshift({ id: 'item-' + Date.now(), title, subtitle, category, action, url, cover: currentDraftCover, packages: JSON.parse(JSON.stringify(draftPackages)) });
+      }
+      const synced = await persistState(true);
+      resetItemForm();
+      alert(synced ? 'Layanan berhasil disimpan ke Supabase!' : 'Layanan disimpan secara lokal.');
+    }
+
+    function editCatalogItem(id) {
+      const item = appState.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('formItemHeading').textContent = 'Edit Layanan: ' + item.title;
+      document.getElementById('cancelEditItemBtn').classList.remove('hidden');
+      document.getElementById('itemTitleInput').value = item.title;
+      document.getElementById('itemSubInput').value = item.subtitle || '';
+      document.getElementById('itemCatInput').value = item.category || '';
+      document.getElementById('itemActionInput').value = item.action || 'whatsapp';
+      document.getElementById('itemUrlInput').value = item.url || '';
+      draftPackages = Array.isArray(item.packages) ? JSON.parse(JSON.stringify(item.packages)) : [];
+      resetDraftPackageForm();
+      renderDraftPackagesList();
+      toggleActionFields();
+      currentDraftCover = item.cover;
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteCatalogItem(id) {
+      if (!confirm('Hapus layanan ini dari katalog?')) return;
+      appState.items = appState.items.filter(i => i.id !== id);
+      await persistState(true);
+    }
+
+    function renderAdminItemsList() {
+      const container = document.getElementById('adminItemsList');
+      if (!container) return;
+      container.innerHTML = appState.items.map(item => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/10 border border-white/15">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${item.cover}" alt="" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${item.title}</p>
+              <p class="text-[10px] text-slate-300 truncate">${item.category} • ${item.action === 'packages' ? ((item.packages || []).length + ' Paket') : (item.action === 'link' ? 'Link Web' : 'Order WA')}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 text-sky-100 text-[11px] font-semibold">Edit</button>
+            <button type="button" onclick="deleteCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function addCustomLink() {
+      let url = document.getElementById('newLinkUrl').value.trim();
+      const label = document.getElementById('newLinkLabel').value.trim();
+      if (!url) { alert('Cantumkan alamat link terlebih dahulu!'); return; }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      if (!Array.isArray(appState.settings.customLinks)) appState.settings.customLinks = [];
+      appState.settings.customLinks.push({ id: 'lnk-' + Date.now(), url, label });
+      document.getElementById('newLinkUrl').value = '';
+      document.getElementById('newLinkLabel').value = '';
+      await persistState(true);
+    }
+
+    async function deleteCustomLink(id) {
+      appState.settings.customLinks = (appState.settings.customLinks || []).filter(l => l.id !== id);
+      await persistState(true);
+    }
+
+    function renderCustomLinksAdminList() {
+      const container = document.getElementById('customLinksAdminList');
+      if (!container) return;
+      const links = appState.settings.customLinks || [];
+      if (links.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-300 text-center py-2">Belum ada tombol link yang ditambahkan.</p>`;
+        return;
+      }
+      container.innerHTML = links.map(item => {
+        const meta = detectLinkMeta(item.url, item.label);
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate flex items-center gap-1.5">${meta.icon} <span>${meta.label}</span></p>
+              <p class="text-[10px] text-slate-300 truncate">${item.url}</p>
+            </div>
+            <button type="button" onclick="deleteCustomLink('${escAttr(item.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold shrink-0">Hapus</button>
+          </div>`;
+      }).join('');
+    }
+
+    function populateSettingsForm() {
+      const s = appState.settings;
+      document.getElementById('setMaintenanceMode').checked = Boolean(s.maintenanceMode);
+      document.getElementById('setStoreName').value = s.storeName || '';
+      document.getElementById('setStoreDomain').value = s.storeDomain || '';
+      document.getElementById('setHeroHeadline').value = s.heroHeadline || '';
+      document.getElementById('setHeroSub').value = s.heroSub || '';
+      document.getElementById('setWaNumber').value = s.waNumber || '';
+      document.getElementById('setAdminPin').value = s.adminPin || DEFAULT_PIN;
+      renderBrandLogo();
+      renderCustomLinksAdminList();
+      updateVisitorStatsDisplay();
+    }
+
+    async function saveStoreSettings() {
+      appState.settings = {
+        ...appState.settings,
+        maintenanceMode: Boolean(document.getElementById('setMaintenanceMode').checked),
+        storeName: document.getElementById('setStoreName').value.trim() || 'RYLIC STORE',
+        storeDomain: document.getElementById('setStoreDomain').value.trim() || 'rylicstr.vercel.app',
+        heroHeadline: document.getElementById('setHeroHeadline').value.trim(),
+        heroSub: document.getElementById('setHeroSub').value.trim(),
+        waNumber: document.getElementById('setWaNumber').value.trim(),
+        adminPin: document.getElementById('setAdminPin').value.trim() || DEFAULT_PIN,
+        logoRDataUrl: appState.settings.logoRDataUrl || ''
+      };
+      const synced = await persistState(true);
+      alert(synced ? 'Pengaturan & Logo R berhasil disimpan ke Supabase!' : 'Pengaturan & Logo R disimpan secara lokal.');
+    }
 
     function getTodayKey() {
       const now = new Date();
@@ -1449,34 +1783,33 @@
 
     function updateVisitorStatsDisplay() {
       const stats = appState.stats || { dayKey: getTodayKey(), daily: 0, monthKey: getMonthKey(), monthly: 0 };
+      const dailyCount = stats.dayKey === getTodayKey() ? (stats.daily || 0) : 0;
       const monthlyCount = stats.monthKey === getMonthKey() ? (stats.monthly || 0) : 0;
+      const elDaily = document.getElementById('statDailyVisitors');
+      const elMonthly = document.getElementById('statMonthlyVisitors');
+      if (elDaily) elDaily.textContent = dailyCount.toLocaleString('id-ID');
+      if (elMonthly) elMonthly.textContent = monthlyCount.toLocaleString('id-ID');
       const pubTotal = document.getElementById('publicTotalVisitors');
       if (pubTotal) pubTotal.textContent = monthlyCount.toLocaleString('id-ID');
     }
 
     async function trackVisitorOncePerSession() {
-      if (sessionStorage.getItem('rylic_visited_counted')) {
+      if (isAdminUnlocked || sessionStorage.getItem('rylic_visited_counted')) {
         updateVisitorStatsDisplay();
         return;
       }
       sessionStorage.setItem('rylic_visited_counted', '1');
-
       const today = getTodayKey();
       const month = getMonthKey();
       const prev = appState.stats || {};
-
       appState.stats = {
         dayKey: today,
         daily: prev.dayKey === today ? (Number(prev.daily) || 0) + 1 : 1,
         monthKey: month,
         monthly: prev.monthKey === month ? (Number(prev.monthly) || 0) + 1 : 1
       };
-
-      saveLocalState(appState);
       updateVisitorStatsDisplay();
-      try {
-        await saveStateToSupabase(appState);
-      } catch (e) {}
+      await persistState(false);
     }
 
     renderAll();
@@ -1484,9 +1817,19 @@
     checkHashAccess();
 
     (async function bootStore() {
-      await initStoreFromCloud();
+      try {
+        const cloudState = await fetchStateFromSupabase();
+        if (cloudState) {
+          appState = cloudState;
+          saveLocalState(appState);
+          renderAll();
+          if (currentOpenedServiceId) renderPackageDetailView();
+        }
+      } catch (err) {
+        console.warn('Menggunakan cache lokal / default:', err.message);
+      }
       await trackVisitorOncePerSession();
     })();
   </script>
 </body>
-  </html>
+ </html>
