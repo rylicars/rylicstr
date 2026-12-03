@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel — RYLIC STORE</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
   <style>
     * {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -95,9 +95,7 @@
       <button id="tabBtnSystem" onclick="switchTab('system')" class="py-2.5 px-3 rounded-2xl text-xs font-bold bg-white/10 border border-white/15 text-slate-200">4. WA, Link & Sistem</button>
     </div>
 
-    <!-- ===================================== -->
-    <!-- TAB 1: LAYANAN, GALERI & PAKET        -->
-    <!-- ===================================== -->
+    <!-- TAB 1: LAYANAN, GALERI & PAKET -->
     <section id="panelItems" class="space-y-4">
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between">
@@ -142,7 +140,6 @@
           <input id="itemUrlInput" type="url" placeholder="https://..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
         </div>
 
-        <!-- HANYA UPLOAD GALERI (Auto cover dihapus sesuai permintaan) -->
         <div class="p-3.5 rounded-2xl bg-slate-900/50 border border-white/15">
           <label class="block text-[11px] font-semibold text-slate-200 mb-2">Foto Sampul Kartu (Upload dari Galeri)</label>
           <div class="flex items-center gap-3.5">
@@ -157,7 +154,6 @@
           </div>
         </div>
 
-        <!-- PACKAGE BUILDER -->
         <div id="packagesBuilderWrapper" class="pt-2 border-t border-white/15 space-y-3">
           <div>
             <h3 class="text-xs font-extrabold text-amber-200">📦 Daftar Paket di Dalam Layanan Ini</h3>
@@ -200,18 +196,14 @@
         </button>
       </div>
 
-      <!-- Existing Items List -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-200 mb-3">Daftar Kartu Layanan Aktif</h3>
         <div id="adminItemsList" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- ===================================== -->
     <!-- TAB 2: CUSTOM SLIDES & IDENTITAS TOKO -->
-    <!-- ===================================== -->
     <section id="panelSlides" class="hidden space-y-4">
-      <!-- Identitas Toko & Logo Resmi (Terkoneksi ke Slide 1 & Header) -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
         <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Identitas Toko & Logo Resmi (Tampil di Header & Slide 1)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -227,10 +219,10 @@
 
         <div class="p-3 rounded-2xl bg-slate-900/50 border border-white/15 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div id="officialLogoAdminPreview" class="w-12 h-12 rounded-2xl bg-slate-950 border border-white/25 flex items-center justify-center overflow-hidden"></div>
+            <div id="officialLogoAdminPreview" class="w-12 h-12 rounded-2xl bg-slate-950 border border-white/25 flex items-center justify-center overflow-hidden p-1"></div>
             <div>
-              <p class="text-xs font-bold text-white">Logo Resmi Website</p>
-              <p class="text-[10px] text-slate-300">Gunakan logo vektor resmi bawaan atau upload file PNG/JPG logo kamu.</p>
+              <p class="text-xs font-bold text-white">Logo Resmi Website (RYLIC STR)</p>
+              <p class="text-[10px] text-slate-300">Upload file gambar logo kamu dari galeri untuk mengganti ikon pojok kiri atas & slide 1.</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -247,7 +239,6 @@
         </button>
       </div>
 
-      <!-- Tambah / Edit Slide Hero (Custom Semua Teks Slide + Tambah Slide Baru) -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -303,9 +294,7 @@
       </div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- TAB 3: PROMO PER WAKTU                -->
-    <!-- ===================================== -->
+    <!-- TAB 3: PROMO PER WAKTU -->
     <section id="panelPromos" class="hidden space-y-4">
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
@@ -356,11 +345,8 @@
       </div>
     </section>
 
-    <!-- ===================================== -->
     <!-- TAB 4: WA ADMIN, LINK SOSMED & SISTEM -->
-    <!-- ===================================== -->
     <section id="panelSystem" class="hidden space-y-4">
-      <!-- Statistik Pengunjung -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5">
         <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-3">📊 Statistik Pengunjung</h2>
         <div class="grid grid-cols-2 gap-3 text-center">
@@ -375,7 +361,6 @@
         </div>
       </div>
 
-      <!-- Nomor WhatsApp Admin & Maintenance & PIN -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
         <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-200">Kontak WhatsApp Order & Keamanan</h2>
         <div>
@@ -405,7 +390,6 @@
         </button>
       </div>
 
-      <!-- Custom Link Sosial Media & Support -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
         <div>
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Custom Link Sosial Media & Support</h2>
@@ -421,7 +405,6 @@
         <div id="customLinksAdminList" class="space-y-2"></div>
       </div>
 
-      <!-- Backup / Restore JSON -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-2.5">
         <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Backup & Restore Konfigurasi (JSON)</h2>
         <div class="flex gap-2">
@@ -436,7 +419,7 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://wsihnsojnhbdkxmyoylr.supabase.co';
+    const SUPABASE_URL = '[https://wsihnsojnhbdkxmyoylr.supabase.co](https://wsihnsojnhbdkxmyoylr.supabase.co)';
     const SUPABASE_KEY = 'sb_publishable_muqXDC0jyMxjfWztGV3Rhw_wF_LNg0l';
     const SUPABASE_TABLE = 'store_config';
     const SUPABASE_ROW_ID = 'main';
@@ -460,7 +443,7 @@
     ];
 
     const defaultPlaceholderCover = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><rect x="20" y="20" width="360" height="360" rx="28" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="8 8"/><text x="200" y="195" font-family="sans-serif" font-size="16" font-weight="700" fill="#bae6fd" text-anchor="middle">PILIH FOTO GALERI</text><text x="200" y="220" font-family="sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Belum ada foto sampul</text></svg>`
+      `<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><rect x="20" y="20" width="360" height="360" rx="28" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="8 8"/><text x="200" y="195" font-family="sans-serif" font-size="16" font-weight="700" fill="#bae6fd" text-anchor="middle">PILIH FOTO GALERI</text><text x="200" y="220" font-family="sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Belum ada foto sampul</text></svg>`
     );
 
     let appState = {
@@ -588,7 +571,6 @@
       });
     }
 
-    /* TAB 1: ITEMS & GALLERY COVER */
     function toggleActionFields() {
       const act = document.getElementById('itemActionInput').value;
       document.getElementById('externalUrlWrapper').classList.toggle('hidden', act !== 'link');
@@ -607,7 +589,7 @@
           canvas.width = w;
           canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/webp', 0.84));
+          callback(canvas.toDataURL('image/webp', 0.85));
         };
         img.src = e.target.result;
       };
@@ -766,13 +748,12 @@
       await persistState();
     }
 
-    /* TAB 2: SLIDES & IDENTITY */
     function renderOfficialLogoPreview() {
       const box = document.getElementById('officialLogoAdminPreview');
       if (!box) return;
       const custom = (appState.settings.officialLogoDataUrl || '').trim();
       if (custom) {
-        box.innerHTML = `<img src="${escAttr(custom)}" class="w-9 h-9 object-contain" />`;
+        box.innerHTML = `<img src="${escAttr(custom)}" class="w-full h-full object-contain rounded-xl" />`;
       } else {
         box.innerHTML = `<span class="text-xs font-extrabold text-sky-300">SVG</span>`;
       }
@@ -781,7 +762,7 @@
     function handleOfficialLogoUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      compressImageFile(file, 256, async (dataUrl) => {
+      compressImageFile(file, 320, async (dataUrl) => {
         appState.settings.officialLogoDataUrl = dataUrl;
         renderOfficialLogoPreview();
         await persistState();
@@ -799,7 +780,6 @@
     async function saveIdentitySettings() {
       appState.settings.storeName = document.getElementById('setStoreName').value.trim() || 'RYLIC STORE';
       appState.settings.storeDomain = document.getElementById('setStoreDomain').value.trim() || 'rylicstr.vercel.app';
-      // Sinkronkan juga ke slide logo jika ada
       const logoSlide = (appState.settings.slides || []).find(s => s.type === 'logo');
       if (logoSlide && !logoSlide.title) {
         logoSlide.title = appState.settings.storeName + ' OFFICIAL';
@@ -884,7 +864,6 @@
       await persistState();
     }
 
-    /* TAB 3: TIMED PROMOS */
     function resetPromoForm() {
       document.getElementById('editPromoId').value = '';
       document.getElementById('promoFormHeading').textContent = '+ Buat Promo Terjadwal (Per Waktu)';
@@ -947,7 +926,6 @@
       await persistState();
     }
 
-    /* TAB 4: SYSTEM, WA, LINKS & BACKUP */
     async function saveSystemSettings() {
       appState.settings.waNumber = document.getElementById('setWaNumber').value.trim();
       appState.settings.maintenanceMode = Boolean(document.getElementById('setMaintenanceMode').checked);
@@ -1014,7 +992,6 @@
     }
 
     function renderAdminUI() {
-      // Items list
       const itemsList = document.getElementById('adminItemsList');
       itemsList.innerHTML = appState.items.map(item => `
         <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/10 border border-white/15">
@@ -1032,7 +1009,6 @@
         </div>
       `).join('') || `<p class="text-xs text-slate-300 text-center py-2">Belum ada layanan.</p>`;
 
-      // Slides list
       const slides = appState.settings.slides || [];
       document.getElementById('adminSlidesList').innerHTML = slides.map((sl, idx) => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
@@ -1050,7 +1026,6 @@
         </div>
       `).join('');
 
-      // Promos list
       const promos = appState.settings.promos || [];
       const now = Date.now();
       document.getElementById('adminPromosList').innerHTML = promos.map(p => {
@@ -1073,7 +1048,6 @@
         `;
       }).join('') || `<p class="text-xs text-slate-300 text-center py-2">Belum ada promo terjadwal.</p>`;
 
-      // Custom links
       const links = appState.settings.customLinks || [];
       document.getElementById('customLinksAdminList').innerHTML = links.map(l => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
@@ -1085,7 +1059,6 @@
         </div>
       `).join('') || `<p class="text-xs text-slate-300 text-center py-2">Belum ada link ditambahkan.</p>`;
 
-      // Visitor stats
       const stats = appState.stats || {};
       document.getElementById('statDailyVisitors').textContent = Number(stats.daily || 0).toLocaleString('id-ID');
       document.getElementById('statMonthlyVisitors').textContent = Number(stats.monthly || 0).toLocaleString('id-ID');
@@ -1101,4 +1074,4 @@
     })();
   </script>
 </body>
-</html>
+  </html>
