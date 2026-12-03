@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYLIC STORE — rylicstr.id</title>
+  <title>RYLIC STORE — Digital Services & Top-Up</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,16 +19,12 @@
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Lightweight Ambient Liquid Glow */
+    /* Liquid Glass Ambient Background */
     .ambient-bg {
       position: fixed;
-      top: -5%;
-      left: -5%;
-      width: 110vw;
-      height: 110vh;
+      inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
@@ -161,7 +157,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Hero Slider / Carousel (4 Slides Auto-Geser 10 Detik) */
+    /* Hero Slider / Carousel */
     .hero-carousel {
       display: flex;
       overflow-x: auto;
@@ -198,7 +194,7 @@
       animation: logoRingSpin 12s linear infinite;
     }
 
-    /* Animasi Hilang Timbul (Fade In / Out) untuk Judul Slide 3 */
+    /* Animasi Hilang Timbul untuk Judul Slide 3 */
     @keyframes fadePulseText {
       0%, 100% {
         opacity: 0.25;
@@ -239,7 +235,7 @@
 </head>
 <body class="antialiased selection:bg-sky-300/30 selection:text-white">
 
-  <!-- Lightweight Ambient Background -->
+  <!-- Ambient Background -->
   <div class="ambient-bg">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -251,26 +247,8 @@
     <!-- Top Liquid Header -->
     <header class="liquid-glass rounded-3xl px-4 py-3 mb-4 flex items-center justify-between gap-3">
       <div id="secretLogoTrigger" class="flex items-center gap-3 cursor-pointer select-none" title="RYLIC STORE">
-        <!-- LOGO RESMI RYLIC STORE (Menggantikan huruf R) -->
-        <div id="headerLogoBox" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_4px_14px_rgba(14,165,233,0.28)] overflow-hidden shrink-0">
-          <!-- Default SVG Logo Resmi RYLIC -->
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="rylicGradMain" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38BDF8"/>
-                <stop offset="50%" stop-color="#818CF8"/>
-                <stop offset="100%" stop-color="#2DD4BF"/>
-              </linearGradient>
-              <linearGradient id="rylicGradCore" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="100%" stop-color="#BAE6FD"/>
-              </linearGradient>
-            </defs>
-            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#rylicGradMain)" stroke-width="3.2" fill="rgba(15,23,42,0.55)"/>
-            <path d="M22 45V19H34.5C39.2 19 42.5 21.8 42.5 26.2C42.5 29.8 40.2 32.4 36.6 33.2L43.5 45H37.2L31.1 33.8H27.3V45H22ZM27.3 29.5H33.9C36.3 29.5 37.6 28.2 37.6 26.2C37.6 24.2 36.3 23.1 33.9 23.1H27.3V29.5Z" fill="url(#rylicGradCore)"/>
-            <circle cx="48" cy="16" r="3" fill="#38BDF8"/>
-          </svg>
-        </div>
+        <!-- LOGO RESMI RYLIC STR -->
+        <div id="headerLogoBox" class="w-11 h-11 rounded-2xl bg-slate-950/85 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_4px_14px_rgba(14,165,233,0.28)] overflow-hidden shrink-0 p-1"></div>
         <div>
           <div class="flex items-center gap-1.5">
             <h1 id="storeTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight text-white">RYLIC STORE</h1>
@@ -295,9 +273,7 @@
       </div>
     </header>
 
-    <!-- ========================================== -->
-    <!-- MAINTENANCE SCREEN (FOR VISITORS)          -->
-    <!-- ========================================== -->
+    <!-- MAINTENANCE SCREEN -->
     <section id="maintenanceScreen" class="hidden liquid-glass rounded-3xl p-7 sm:p-9 text-center border border-amber-300/35 mb-6">
       <div class="w-16 h-16 rounded-2xl bg-amber-400/20 border border-amber-300/45 flex items-center justify-center mx-auto mb-4 text-amber-200">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -316,11 +292,9 @@
       </p>
     </section>
 
-    <!-- ========================================== -->
-    <!-- VIEW 1: BERANDA UTAMA (HOME CATALOG VIEW)  -->
-    <!-- ========================================== -->
+    <!-- VIEW 1: BERANDA UTAMA -->
     <div id="homeView">
-      <!-- Hero Banner (Auto Slide 10 Detik + Dynamic Slides) -->
+      <!-- Hero Banner -->
       <section class="liquid-glass rounded-3xl mb-4 relative overflow-hidden"
                onmouseenter="pauseHeroAutoSlide()"
                onmouseleave="resumeHeroAutoSlide()"
@@ -329,15 +303,13 @@
         <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-300/20 blur-2xl pointer-events-none"></div>
         <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-teal-300/15 blur-2xl pointer-events-none"></div>
 
-        <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar">
-          <!-- Slides akan di-render secara dinamis (Default 4 Slides + Custom Slides dari Admin) -->
-        </div>
+        <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar"></div>
 
-        <!-- Indikator Titik Geser Dinamis -->
+        <!-- Indikator Titik Geser -->
         <div id="heroDotsContainer" class="flex items-center justify-center gap-2 pb-2.5"></div>
       </section>
 
-      <!-- Active Timed Promo Banner (Muncul otomatis jika ada promo aktif sesuai jadwal waktu) -->
+      <!-- Active Timed Promo Banner -->
       <div id="activePromoBannerContainer" class="mb-3 space-y-2"></div>
 
       <!-- Search & Category Filter -->
@@ -359,9 +331,7 @@
       </div>
     </div>
 
-    <!-- ================================================= -->
-    <!-- VIEW 2: HALAMAN PAKET / PRICELIST                 -->
-    <!-- ================================================= -->
+    <!-- VIEW 2: HALAMAN PAKET / PRICELIST -->
     <div id="packageDetailView" class="hidden view-animate space-y-4">
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 relative overflow-hidden">
         <img id="pkgHeaderBgBlur" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25 blur-2xl scale-125 pointer-events-none" />
@@ -404,6 +374,9 @@
     const SUPABASE_ROW_ID = 'main';
     const STORAGE_KEY = 'rylic_store_v7_data';
     const ADMIN_PAGE_URL = 'admin.html';
+
+    // Opsional: isi URL/path gambar logo secara langsung jika tidak memakai upload dari admin.html
+    const OFFICIAL_LOGO_URL = '';
 
     function escAttr(str) {
       return String(str || '')
@@ -548,7 +521,6 @@
         ? rawSettings.slides
         : JSON.parse(JSON.stringify(defaultSlides));
 
-      // Migrasi jika masih format lama (heroHeadline / heroSub)
       if (!rawSettings.slides && (rawSettings.heroHeadline || rawSettings.heroSub)) {
         const introIdx = slides.findIndex(s => s.type === 'typewriter');
         if (introIdx !== -1) {
@@ -640,11 +612,12 @@
       }
     }
 
-    /* Official Logo Helper (SVG default atau gambar resmi yang di-upload di admin.html) */
-    function getOfficialLogoHtml(sizeClass = 'w-12 h-12') {
-      const customLogo = (appState.settings.officialLogoDataUrl || '').trim();
-      if (customLogo) {
-        return `<img src="${escAttr(customLogo)}" alt="RYLIC STORE Official Logo" class="${sizeClass} object-contain rounded-2xl" />`;
+    /* Official Logo Helper */
+    function getOfficialLogoHtml(sizeClass = 'w-12 h-12', isHeader = false) {
+      const activeLogoSrc = (OFFICIAL_LOGO_URL || '').trim() || (appState.settings.officialLogoDataUrl || '').trim();
+      if (activeLogoSrc) {
+        const imgFit = isHeader ? 'w-full h-full object-contain rounded-xl' : `${sizeClass} object-contain rounded-2xl`;
+        return `<img src="${escAttr(activeLogoSrc)}" alt="RYLIC STR Logo" class="${imgFit}" />`;
       }
       return `
         <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -746,7 +719,6 @@
       }
     }
 
-    /* Sequential Typewriter untuk Slide Tipe 'typewriter' (Slide 2) */
     let slideSeqTimer = null;
     let slideSeqKey = '';
 
@@ -802,7 +774,6 @@
       runCycle();
     }
 
-    /* Auto-Slide Hero Carousel (10 DETIK = 10000 ms, Dinamis sesuai jumlah slide) */
     let currentHeroIndex = 0;
     let heroAutoTimer = null;
 
@@ -836,7 +807,7 @@
         if (total <= 1) return;
         const nextIdx = (currentHeroIndex + 1) % total;
         goHeroSlide(nextIdx);
-      }, 10000); // 10 Detik sesuai permintaan
+      }, 10000);
     }
 
     function pauseHeroAutoSlide() {
@@ -980,13 +951,12 @@
       carousel.innerHTML = slides.map((sl, idx) => {
         const type = sl.type || 'custom';
 
-        // SLIDE 1: ANIMASI LOGO RESMI + IDENTITAS PROFESIONAL
         if (type === 'logo') {
           return `
             <div class="hero-slide px-4 py-4 sm:px-6 sm:py-5 flex items-center gap-4 min-h-[144px] sm:min-h-[158px]">
-              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-sky-400/20 via-indigo-500/15 to-teal-300/20 border border-white/35 flex items-center justify-center shrink-0 official-logo-float">
+              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-slate-950/85 border border-white/35 flex items-center justify-center shrink-0 official-logo-float p-1.5">
                 <div class="absolute inset-1 rounded-2xl border border-dashed border-sky-300/45 official-logo-ring pointer-events-none"></div>
-                ${getOfficialLogoHtml('w-11 h-11 sm:w-14 sm:h-14')}
+                ${getOfficialLogoHtml('w-12 h-12 sm:w-14 sm:h-14', false)}
               </div>
               <div class="min-w-0 flex-1">
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-[10px] font-bold tracking-wider uppercase text-sky-200 mb-1">
@@ -1003,7 +973,6 @@
           `;
         }
 
-        // SLIDE 2: ANIMASI KETIK BERURUTAN (Pindahan dari Slide 1 sebelumnya)
         if (type === 'typewriter') {
           const tId = `slideTwTitle_${idx}`;
           const sId = `slideTwSub_${idx}`;
@@ -1025,7 +994,6 @@
           `;
         }
 
-        // SLIDE 3: ANIMASI HILANG TIMBUL (Pengganti animasi ketik di slide link)
         if (type === 'social') {
           socialTargetId = `socialContainer_${idx}`;
           return `
@@ -1038,7 +1006,6 @@
           `;
         }
 
-        // SLIDE 4: TABUNG SUPPORT LEBIH KECIL, TULISAN SUPPORT & TERIMA KASIH DIPERBESAR
         if (type === 'support') {
           const href = getSupportHref(sl.btnUrl);
           const hasValidHref = Boolean(href);
@@ -1059,7 +1026,6 @@
           `;
         }
 
-        // SLIDE CUSTOM TAMBAHAN DARI ADMIN
         const hasBtn = Boolean((sl.btnLabel || '').trim() && (sl.btnUrl || '').trim());
         return `
           <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[144px] sm:min-h-[158px]">
@@ -1094,7 +1060,6 @@
       }
     }
 
-    /* Timed Promo Engine (Promo per Waktu) */
     let promoCountdownTimer = null;
 
     function getActivePromos() {
@@ -1181,7 +1146,7 @@
       document.getElementById('yearNow').textContent = new Date().getFullYear();
 
       const headerLogo = document.getElementById('headerLogoBox');
-      if (headerLogo) headerLogo.innerHTML = getOfficialLogoHtml('w-7 h-7');
+      if (headerLogo) headerLogo.innerHTML = getOfficialLogoHtml('w-7 h-7', true);
 
       renderHeroSlides();
       renderActivePromos();
@@ -1439,7 +1404,6 @@
       });
     }
 
-    /* Langsung menuju WhatsApp tanpa modal form perantara */
     function normalizeWaNumber(raw) {
       let digits = String(raw || '').replace(/[^0-9]/g, '');
       if (digits.startsWith('0')) digits = '62' + digits.slice(1);
@@ -1454,7 +1418,6 @@
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
-    /* Akses ke Halaman Khusus Admin (admin.html) */
     function checkHashAccess() {
       if (window.location.hash === '#admin-rylic') {
         window.location.href = ADMIN_PAGE_URL;
@@ -1526,4 +1489,4 @@
     })();
   </script>
 </body>
-</html>
+  </html>
