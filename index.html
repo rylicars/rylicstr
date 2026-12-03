@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -15,14 +15,19 @@
     }
 
     body {
-      background-color: #07090e;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.2) 0%, transparent 52%),
+        linear-gradient(160deg, #060b16 0%, #091326 48%, #070d1b 100%);
+      background-attachment: fixed;
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient Liquid Orbs */
+    /* Lightweight Ambient Liquid Glow (Ringan untuk HP, GPU-friendly) */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -34,56 +39,52 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.52;
-      animation: floatOrb 14s ease-in-out infinite alternate;
+      filter: blur(55px);
+      opacity: 0.45;
+      will-change: transform;
+      animation: floatOrb 18s ease-in-out infinite alternate;
     }
 
     .orb-1 {
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, #38bdf8, #2563eb);
-      top: -80px;
-      left: -60px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.75), rgba(37, 99, 235, 0));
+      top: -60px;
+      left: -50px;
     }
 
     .orb-2 {
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, #06b6d4, #6366f1);
-      bottom: 8%;
-      right: -100px;
-      animation-delay: -5s;
-    }
-
-    .orb-3 {
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, #38bdf8, #0284c7);
-      top: 45%;
-      left: 20%;
-      opacity: 0.3;
-      animation-delay: -9s;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.65), rgba(99, 102, 241, 0));
+      bottom: 6%;
+      right: -80px;
+      animation-delay: -6s;
     }
 
     @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 45px) scale(1.14); }
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, 32px, 0) scale(1.08); }
     }
 
-    /* Liquid Glass Surfaces */
+    /* Fresh & Clear Crystal Liquid Glass Surfaces */
     .liquid-glass {
       position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(56, 189, 248, 0.06) 50%, rgba(255, 255, 255, 0.03) 100%);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-bottom-color: rgba(56, 189, 248, 0.24);
-      border-right-color: rgba(56, 189, 248, 0.24);
+      background: linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(224, 242, 254, 0.08) 45%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-bottom-color: rgba(125, 211, 252, 0.28);
+      border-right-color: rgba(125, 211, 252, 0.28);
       box-shadow:
-        0 20px 42px -10px rgba(0, 0, 0, 0.62),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
-        inset 0 -3px 10px rgba(14, 165, 233, 0.18);
+        0 16px 36px -12px rgba(2, 8, 23, 0.55),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+        inset 0 -2px 10px rgba(56, 189, 248, 0.14);
       overflow: hidden;
     }
 
@@ -91,84 +92,95 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 14%;
-      right: 14%;
+      left: 10%;
+      right: 10%;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
       pointer-events: none;
     }
 
     .liquid-card {
       position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(56, 189, 248, 0.05) 55%, rgba(255, 255, 255, 0.025) 100%);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-bottom-color: rgba(56, 189, 248, 0.22);
-      border-right-color: rgba(56, 189, 248, 0.22);
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(186, 230, 253, 0.07) 52%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-bottom-color: rgba(125, 211, 252, 0.25);
+      border-right-color: rgba(125, 211, 252, 0.25);
       box-shadow:
-        0 14px 34px -10px rgba(0, 0, 0, 0.65),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
-        inset 0 -2px 8px rgba(14, 165, 233, 0.14);
+        0 12px 28px -10px rgba(2, 8, 23, 0.55),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 8px rgba(56, 189, 248, 0.12);
       overflow: hidden;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
     .liquid-card::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 14%;
-      right: 14%;
+      left: 12%;
+      right: 12%;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
       pointer-events: none;
     }
 
     .liquid-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, 0.5);
+      transform: translateY(-3px);
+      border-color: rgba(186, 230, 253, 0.58);
       box-shadow:
-        0 20px 44px -12px rgba(14, 165, 233, 0.32),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52);
+        0 18px 36px -12px rgba(14, 165, 233, 0.3),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65);
+    }
+
+    .liquid-subpanel {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(186, 230, 253, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
 
     .liquid-pill {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 14px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 12px rgba(2, 8, 23, 0.25);
       transition: all 0.2s ease;
     }
 
     .liquid-pill.active {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.72), rgba(14, 165, 233, 0.68));
-      border-color: rgba(186, 230, 253, 0.58);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.78), rgba(45, 212, 191, 0.68));
+      border-color: rgba(224, 242, 254, 0.75);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.36), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
     }
 
     .liquid-input {
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
       color: #f8fafc;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .liquid-input:focus {
       outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border-color: #7dd3fc;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Hero Slider / Carousel (3 Slides) */
+    /* Hero Slider / Carousel (3 Slides Auto-Geser + Swipe) */
     .hero-carousel {
       display: flex;
       overflow-x: auto;
@@ -183,64 +195,46 @@
       box-sizing: border-box;
     }
 
-    /* Animasi Tombol Link Slide 2: Tampil 2 Link Bergantian Atas-Bawah (Keluar-Masuk) */
+    /* Animasi Tombol Link Slide 2 */
     @keyframes socialPairIn {
       0% {
         opacity: 0;
-        transform: translateY(20px) scale(0.96);
-        filter: brightness(0.92);
+        transform: translateY(16px) scale(0.97);
       }
       100% {
         opacity: 1;
         transform: translateY(0px) scale(1);
-        filter: brightness(1);
       }
     }
     @keyframes socialPairOut {
       0% {
         opacity: 1;
         transform: translateY(0px) scale(1);
-        filter: brightness(1);
       }
       100% {
         opacity: 0;
-        transform: translateY(-20px) scale(0.96);
-        filter: brightness(0.92);
+        transform: translateY(-16px) scale(0.97);
       }
-    }
-    @keyframes btnShine {
-      0% { transform: translateX(-140%) skewX(-22deg); }
-      50%, 100% { transform: translateX(260%) skewX(-22deg); }
     }
     .social-link-anim {
       position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      animation: socialPairIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0s) both;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 16px rgba(2, 8, 23, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      animation: socialPairIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0s) both;
     }
     .social-link-anim.is-exiting {
-      animation: socialPairOut 0.42s cubic-bezier(0.4, 0, 0.2, 1) var(--stagger-delay, 0s) forwards;
-    }
-    .social-link-anim::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
-      animation: btnShine 3.2s ease-in-out infinite;
-      pointer-events: none;
+      animation: socialPairOut 0.36s cubic-bezier(0.4, 0, 0.2, 1) var(--stagger-delay, 0s) forwards;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-400/30 selection:text-white">
+<body class="antialiased selection:bg-sky-300/30 selection:text-white">
 
-  <!-- Ambient Background -->
+  <!-- Lightweight Ambient Background -->
   <div class="ambient-bg">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
   </div>
 
   <!-- Main Container -->
@@ -249,38 +243,38 @@
     <!-- Top Liquid Header -->
     <header class="liquid-glass rounded-3xl px-4 py-3.5 mb-6 flex items-center justify-between gap-3">
       <div id="secretLogoTrigger" class="flex items-center gap-3 cursor-pointer select-none" title="RYLIC STORE">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400/30 to-indigo-500/30 border border-white/25 flex items-center justify-center shadow-inner">
-          <span class="font-extrabold text-base tracking-tight bg-gradient-to-br from-white to-sky-200 bg-clip-text text-transparent">R</span>
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-white/25 via-sky-300/25 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)]">
+          <span class="font-extrabold text-base tracking-tight bg-gradient-to-br from-white to-sky-100 bg-clip-text text-transparent">R</span>
         </div>
         <div>
           <div class="flex items-center gap-1.5">
             <h1 id="storeTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight text-white">RYLIC STORE</h1>
-            <span id="storeStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300 flex items-center gap-1">
-              <span id="storeStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="storeStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1">
+              <span id="storeStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
               <span id="storeStatusText">Online</span>
             </span>
           </div>
-          <p id="storeDomainDisplay" class="text-[11px] text-sky-200/75 font-medium">rylicstr.vercel.app</p>
+          <p id="storeDomainDisplay" class="text-[11px] text-sky-100/80 font-medium">rylicstr.vercel.app</p>
         </div>
       </div>
-      <div class="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_12px_rgba(0,0,0,0.25)] shrink-0">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
-        <span class="text-xs text-white/95 leading-none">Visitor : <strong id="publicTotalVisitors" class="font-bold text-white">0</strong></span>
+      <div class="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_12px_rgba(2,8,23,0.2)] shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.95)]"></span>
+        <span class="text-xs text-white leading-none">Visitor : <strong id="publicTotalVisitors" class="font-bold text-white">0</strong></span>
       </div>
 
       <div class="flex items-center gap-2">
         <!-- Home Button when inside Package Detail View -->
-        <button id="homeNavBtn" onclick="closePackageView()" class="hidden p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition" title="Kembali ke Beranda">
+        <button id="homeNavBtn" onclick="closePackageView()" class="hidden p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white transition" title="Kembali ke Beranda">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         </button>
 
         <!-- Admin Badge (Only visible when unlocked) -->
         <div id="adminHeaderControls" class="hidden flex items-center gap-1.5">
-          <button onclick="openAdminModal()" class="px-3 py-2 rounded-2xl bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 text-sky-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <button onclick="openAdminModal()" class="px-3 py-2 rounded-2xl bg-sky-400/25 hover:bg-sky-400/35 border border-sky-200/45 text-white text-xs font-semibold flex items-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
             Edit Web
           </button>
-          <button onclick="lockAdminMode()" title="Kunci Admin" class="p-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 transition">
+          <button onclick="lockAdminMode()" title="Kunci Admin" class="p-2 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/35 text-rose-100 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </button>
         </div>
@@ -290,20 +284,20 @@
     <!-- ========================================== -->
     <!-- MAINTENANCE SCREEN (FOR NON-ADMIN VISITORS) -->
     <!-- ========================================== -->
-    <section id="maintenanceScreen" class="hidden liquid-glass rounded-3xl p-7 sm:p-9 text-center border border-amber-400/30 mb-6">
-      <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mx-auto mb-4 text-amber-300">
+    <section id="maintenanceScreen" class="hidden liquid-glass rounded-3xl p-7 sm:p-9 text-center border border-amber-300/35 mb-6">
+      <div class="w-16 h-16 rounded-2xl bg-amber-400/20 border border-amber-300/45 flex items-center justify-center mx-auto mb-4 text-amber-200">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
         </svg>
       </div>
-      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 border border-amber-400/35 text-amber-300 mb-3">
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-amber-400/20 border border-amber-300/40 text-amber-200 mb-3">
         MAINTENANCE MODE
       </span>
       <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
         Sedang Maintenance / Pembaruan Sistem
       </h2>
-      <p class="text-xs sm:text-sm text-slate-300/85 max-w-md mx-auto leading-relaxed">
+      <p class="text-xs sm:text-sm text-slate-200/85 max-w-md mx-auto leading-relaxed">
         Mohon maaf, layanan katalog sementara dinonaktifkan karena sedang ada pembaruan sistem. Silakan kembali beberapa saat lagi.
       </p>
     </section>
@@ -312,23 +306,27 @@
     <!-- VIEW 1: BERANDA UTAMA (HOME CATALOG VIEW)  -->
     <!-- ========================================== -->
     <div id="homeView">
-      <!-- Hero Banner (Liquid Glass - 3 Slides) -->
-      <section class="liquid-glass rounded-3xl mb-6 relative overflow-hidden">
-        <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
-        <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none"></div>
+      <!-- Hero Banner (Crystal Liquid Glass - Auto Slide 3 Slides) -->
+      <section class="liquid-glass rounded-3xl mb-6 relative overflow-hidden"
+               onmouseenter="pauseHeroAutoSlide()"
+               onmouseleave="resumeHeroAutoSlide()"
+               ontouchstart="pauseHeroAutoSlide()"
+               ontouchend="resumeHeroAutoSlide()">
+        <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-300/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-teal-300/15 blur-2xl pointer-events-none"></div>
 
         <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar">
-          <!-- SLIDE 1: ANIMASI KETIK TANPA GARIS KETIK (TANPA LINK) -->
+          <!-- SLIDE 1: ANIMASI KETIK BERURUTAN (JUDUL DULU BARU KATA KECILNYA) -->
           <div class="hero-slide p-5 sm:p-6 flex flex-col justify-center min-h-[205px]">
             <h2 id="heroHeadlineDisplay" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1.5 leading-snug min-h-[1.75rem]">
-              Kebutuhan Game & Editing Terpercaya
+              Everything You Need, In One Place
             </h2>
-            <p id="heroSubDisplay" class="text-xs sm:text-sm text-slate-200/85 font-medium leading-relaxed min-h-[2.5rem]">
-              Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.
+            <p id="heroSubDisplay" class="text-xs sm:text-sm text-slate-100/85 font-medium leading-relaxed min-h-[2.5rem]">
+              Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.
             </p>
           </div>
 
-          <!-- SLIDE 2: 𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖 + 2 LINK BERGANTIAN ATAS-BAWA -->
+          <!-- SLIDE 2: 𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖 + 2 LINK BERGANTIAN -->
           <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
             <h2 id="tiktokTypingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-3 leading-snug min-h-[1.75rem] text-center w-full">
               𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖
@@ -336,27 +334,25 @@
             <div id="tiktokSlideContainer" class="w-full space-y-2.5 flex flex-col items-center justify-center"></div>
           </div>
 
-          <!-- SLIDE 3: 𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍 (ANIMASI KETIK TANPA GARIS KETIK) -->
+          <!-- SLIDE 3: SUPPORT (TAMPILAN TOMBOL TABUNG PILL + PAKAI CUSTOM LINK YANG SUDAH ADA) -->
           <div class="hero-slide p-5 sm:p-6 flex flex-col items-center justify-center text-center min-h-[205px]">
-            <h2 id="comingSoonTypingTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase min-h-[2.25rem] text-center w-full">
-              𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍
-            </h2>
+            <div id="supportSlideBtnWrapper" class="flex items-center justify-center w-full"></div>
           </div>
         </div>
 
         <!-- Indikator Titik Geser (3 Slides) -->
         <div class="flex items-center justify-center gap-2 pb-3.5">
-          <button type="button" onclick="goHeroSlide(0)" id="heroDot0" aria-label="Slide 1" class="h-1.5 w-6 rounded-full bg-sky-400 transition-all"></button>
-          <button type="button" onclick="goHeroSlide(1)" id="heroDot1" aria-label="Slide 2" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
-          <button type="button" onclick="goHeroSlide(2)" id="heroDot2" aria-label="Slide 3" class="h-1.5 w-2 rounded-full bg-white/30 transition-all"></button>
+          <button type="button" onclick="manualGoHeroSlide(0)" id="heroDot0" aria-label="Slide 1" class="h-1.5 w-6 rounded-full bg-sky-300 transition-all"></button>
+          <button type="button" onclick="manualGoHeroSlide(1)" id="heroDot1" aria-label="Slide 2" class="h-1.5 w-2 rounded-full bg-white/35 transition-all"></button>
+          <button type="button" onclick="manualGoHeroSlide(2)" id="heroDot2" aria-label="Slide 3" class="h-1.5 w-2 rounded-full bg-white/35 transition-all"></button>
         </div>
       </section>
 
       <!-- Search & Category Filter -->
       <div class="mb-5 space-y-3">
         <div class="relative">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="searchInput" type="text" placeholder="Cari layanan" oninput="renderCatalog()" class="w-full liquid-glass rounded-2xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400/50" />
+          <svg class="w-4 h-4 text-sky-100/75 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Cari layanan" oninput="renderCatalog()" class="w-full liquid-glass rounded-2xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-200/70 focus:outline-none focus:border-sky-300/60" />
         </div>
 
         <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -367,25 +363,25 @@
 
       <!-- Empty State -->
       <div id="emptyState" class="hidden liquid-glass rounded-3xl p-8 text-center mt-4">
-        <p class="text-sm text-slate-300 font-medium">Layanan tidak ditemukan.</p>
+        <p class="text-sm text-slate-200 font-medium">Layanan tidak ditemukan.</p>
       </div>
     </div>
 
     <!-- ================================================= -->
-    <!-- VIEW 2: HALAMAN PAKET / PRICELIST (LIKE ADEN PEDIA) -->
+    <!-- VIEW 2: HALAMAN PAKET / PRICELIST (LIQUID GLASS)  -->
     <!-- ================================================= -->
     <div id="packageDetailView" class="hidden space-y-5">
       <!-- Top Service Header Card -->
       <div class="liquid-glass rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3.5 min-w-0">
-          <img id="pkgHeaderCover" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/20 shrink-0" />
+          <img id="pkgHeaderCover" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/30 shadow-md shrink-0" />
           <div class="min-w-0">
-            <span id="pkgHeaderCat" class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Kategori</span>
+            <span id="pkgHeaderCat" class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Kategori</span>
             <h2 id="pkgHeaderTitle" class="text-lg sm:text-xl font-extrabold text-white truncate">Judul Layanan</h2>
-            <p id="pkgHeaderSub" class="text-xs text-slate-300/80 truncate">Subjudul layanan</p>
+            <p id="pkgHeaderSub" class="text-xs text-slate-100/80 truncate">Subjudul layanan</p>
           </div>
         </div>
-        <button onclick="closePackageView()" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white shrink-0">
+        <button onclick="closePackageView()" class="px-3.5 py-2 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] shrink-0 transition">
           ← Kembali
         </button>
       </div>
@@ -393,38 +389,38 @@
       <!-- Tier Filter Pills -->
       <div id="pkgTierPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- Package Cards List -->
+      <!-- Package Cards List (Full Crystal Liquid Glass) -->
       <div id="packageCardsContainer" class="space-y-4"></div>
     </div>
 
     <!-- Footer -->
-    <footer class="mt-10 text-center text-[11px] text-slate-400/80">
+    <footer class="mt-10 text-center text-[11px] text-slate-300/80">
       <p>© <span id="yearNow"></span> <span id="footerStoreName">RYLIC STORE</span> • All Rights Reserved</p>
     </footer>
   </div>
 
   <!-- MODAL 1: ORDER WHATSAPP -->
-  <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-    <div class="liquid-glass w-full max-w-md rounded-3xl p-5 sm:p-6 border border-white/20">
+  <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-md rounded-3xl p-5 sm:p-6 border border-white/30">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div class="flex items-center gap-3">
-          <img id="orderModalImg" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/20" />
+          <img id="orderModalImg" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/25" />
           <div>
-            <span id="orderModalCat" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Layanan</span>
+            <span id="orderModalCat" class="text-[10px] font-bold uppercase tracking-wider text-amber-200">Layanan</span>
             <h3 id="orderModalTitle" class="text-base font-extrabold text-white leading-tight">Judul Paket</h3>
-            <p id="orderModalSub" class="text-xs font-bold text-emerald-300 mt-0.5">Harga</p>
+            <p id="orderModalSub" class="text-xs font-bold text-emerald-200 mt-0.5">Harga</p>
           </div>
         </div>
-        <button onclick="closeOrderModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">✕</button>
+        <button onclick="closeOrderModal()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white">✕</button>
       </div>
 
       <div class="space-y-3 mb-5">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">ID Game / Nama Kamu</label>
+          <label class="block text-xs font-semibold text-slate-200 mb-1">ID Game / Nama Kamu</label>
           <input id="buyerName" type="text" placeholder="Contoh: 123456789 (Nickname)" class="w-full liquid-input rounded-xl px-3.5 py-2.5 text-xs sm:text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Catatan Tambahan (Opsional)</label>
+          <label class="block text-xs font-semibold text-slate-200 mb-1">Catatan Tambahan (Opsional)</label>
           <textarea id="buyerNote" rows="2" placeholder="Contoh: Mohon diproses segera ya kak..." class="w-full liquid-input rounded-xl px-3.5 py-2 text-xs sm:text-sm"></textarea>
         </div>
       </div>
@@ -437,38 +433,38 @@
   </div>
 
   <!-- MODAL 2: PIN LOGIN ADMIN -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="liquid-glass w-full max-w-xs rounded-3xl p-6 text-center border border-white/20">
-      <div class="w-12 h-12 rounded-2xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center mx-auto mb-3 text-sky-300">
+  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-xs rounded-3xl p-6 text-center border border-white/30">
+      <div class="w-12 h-12 rounded-2xl bg-sky-400/25 border border-sky-200/40 flex items-center justify-center mx-auto mb-3 text-sky-200">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
       </div>
       <h3 class="text-base font-extrabold text-white mb-1">Akses Admin Editor</h3>
-      <p class="text-xs text-slate-300/80 mb-4">Masukkan PIN pemilik untuk mengedit web</p>
+      <p class="text-xs text-slate-200/85 mb-4">Masukkan PIN pemilik untuk mengedit web</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full liquid-input rounded-2xl px-4 py-3 text-center text-lg font-bold tracking-widest mb-3" />
-      <p id="pinError" class="hidden text-xs text-rose-400 mb-3">PIN salah! Coba lagi.</p>
+      <p id="pinError" class="hidden text-xs text-rose-300 mb-3">PIN salah! Coba lagi.</p>
       <div class="flex gap-2">
-        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-300">Batal</button>
+        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-xs font-semibold text-slate-200">Batal</button>
         <button onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-bold text-white">Masuk</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL 3: ADMIN EDITOR PANEL -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md">
-    <div class="liquid-glass w-full max-w-xl max-h-[93vh] rounded-t-3xl sm:rounded-3xl flex flex-col border border-white/20 overflow-hidden">
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-xl max-h-[93vh] rounded-t-3xl sm:rounded-3xl flex flex-col border border-white/30 overflow-hidden">
       <!-- Admin Top Bar -->
-      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+      <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-white">Admin Customizer</h3>
-          <p class="text-[11px] text-sky-300">Tersinkronisasi Online ke Supabase (store_config)</p>
+          <p class="text-[11px] text-sky-200">Tersinkronisasi Online ke Supabase (store_config)</p>
         </div>
-        <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs">Tutup ✕</button>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs">Tutup ✕</button>
       </div>
 
       <!-- Tabs -->
-      <div class="px-5 pt-3 flex gap-2 border-b border-white/10 pb-3">
-        <button id="tabBtnItems" onclick="switchAdminTab('items')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-white">1. Layanan & Paket</button>
-        <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-slate-300">2. Pengaturan Toko</button>
+      <div class="px-5 pt-3 flex gap-2 border-b border-white/15 pb-3">
+        <button id="tabBtnItems" onclick="switchAdminTab('items')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/30 border border-sky-300/45 text-white">1. Layanan & Paket</button>
+        <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-white/10 border border-white/15 text-slate-200">2. Pengaturan Toko</button>
       </div>
 
       <!-- Tab Content Scrollable -->
@@ -476,32 +472,32 @@
 
         <!-- TAB 1: ITEMS, COVERS & PACKAGES -->
         <div id="adminTabItems" class="space-y-5">
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-3">
             <div class="flex items-center justify-between">
-              <h4 id="formItemHeading" class="text-xs font-extrabold uppercase tracking-wider text-sky-300">+ Tambah Layanan Utama</h4>
-              <button id="cancelEditItemBtn" onclick="resetItemForm()" class="hidden text-[11px] text-rose-300 underline">Batal Edit</button>
+              <h4 id="formItemHeading" class="text-xs font-extrabold uppercase tracking-wider text-sky-200">+ Tambah Layanan Utama</h4>
+              <button id="cancelEditItemBtn" onclick="resetItemForm()" class="hidden text-[11px] text-rose-200 underline">Batal Edit</button>
             </div>
 
             <input type="hidden" id="editItemId" />
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Judul Kartu Utama</label>
+                <label class="block text-[11px] font-semibold text-slate-200 mb-1">Judul Kartu Utama</label>
                 <input id="itemTitleInput" type="text" placeholder="Contoh: Suntik Like FF" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Subjudul / Tagline Kartu</label>
+                <label class="block text-[11px] font-semibold text-slate-200 mb-1">Subjudul / Tagline Kartu</label>
                 <input id="itemSubInput" type="text" placeholder="Contoh: Aman No Banned • Proses Bertahap" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Kategori</label>
+                <label class="block text-[11px] font-semibold text-slate-200 mb-1">Kategori</label>
                 <input id="itemCatInput" type="text" placeholder="Contoh: Gaming / Editing" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Jika Kartu Utama Diklik</label>
+                <label class="block text-[11px] font-semibold text-slate-200 mb-1">Jika Kartu Utama Diklik</label>
                 <select id="itemActionInput" onchange="toggleActionFields()" class="w-full liquid-input rounded-xl px-3 py-2 text-xs">
                   <option value="packages">Buka Halaman Daftar Paket (Pricelist)</option>
                   <option value="whatsapp">Langsung Pesan ke WhatsApp</option>
@@ -512,23 +508,23 @@
 
             <!-- External URL Field -->
             <div id="externalUrlWrapper" class="hidden">
-              <label class="block text-[11px] font-semibold text-sky-300 mb-1">Alamat URL Tujuan</label>
+              <label class="block text-[11px] font-semibold text-sky-200 mb-1">Alamat URL Tujuan</label>
               <input id="itemUrlInput" type="url" placeholder="https://..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
 
             <!-- Cover Image Generator or Upload -->
             <div class="pt-1">
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1.5">Foto Sampul Kartu Utama (Halaman Depan)</label>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1.5">Foto Sampul Kartu Utama (Halaman Depan)</label>
               <div class="flex flex-col sm:flex-row items-center gap-3">
-                <img id="coverPreviewImg" src="" alt="Preview" class="w-24 h-24 rounded-2xl object-cover border border-white/20 bg-slate-900 shrink-0" />
+                <img id="coverPreviewImg" src="" alt="Preview" class="w-24 h-24 rounded-2xl object-cover border border-white/25 bg-slate-900 shrink-0" />
                 <div class="flex-1 w-full space-y-2">
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="generateLiquidCover('sky')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 border border-sky-400/40 text-[11px] font-semibold text-sky-200">Auto Biru</button>
-                    <button type="button" onclick="generateLiquidCover('indigo')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/25 border border-indigo-400/40 text-[11px] font-semibold text-indigo-200">Auto Ungu</button>
-                    <button type="button" onclick="generateLiquidCover('emerald')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-semibold text-emerald-200">Auto Hijau</button>
-                    <button type="button" onclick="generateLiquidCover('amber')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/25 border border-amber-400/40 text-[11px] font-semibold text-amber-200">Auto Emas</button>
+                    <button type="button" onclick="generateLiquidCover('sky')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 border border-sky-300/40 text-[11px] font-semibold text-sky-100">Auto Biru</button>
+                    <button type="button" onclick="generateLiquidCover('indigo')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/25 border border-indigo-300/40 text-[11px] font-semibold text-indigo-100">Auto Ungu</button>
+                    <button type="button" onclick="generateLiquidCover('emerald')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-300/40 text-[11px] font-semibold text-emerald-100">Auto Hijau</button>
+                    <button type="button" onclick="generateLiquidCover('amber')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/25 border border-amber-300/40 text-[11px] font-semibold text-amber-100">Auto Emas</button>
                   </div>
-                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-white cursor-pointer">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/20 border border-white/20 text-[11px] font-semibold text-white cursor-pointer">
                     <span>📁 Upload Foto Sampul dari Galeri HP</span>
                     <input type="file" accept="image/*" onchange="handleCoverUpload(event)" class="hidden" />
                   </label>
@@ -537,55 +533,52 @@
             </div>
 
             <!-- PACKAGE / PRICELIST BUILDER -->
-            <div id="packagesBuilderWrapper" class="pt-2 border-t border-white/10 space-y-3">
+            <div id="packagesBuilderWrapper" class="pt-2 border-t border-white/15 space-y-3">
               <div>
-                <h5 class="text-xs font-extrabold text-amber-300">📦 Daftar Paket di Dalam Layanan Ini</h5>
-                <p class="text-[10px] text-slate-400">Tinggal ketik / copy-paste judul paket, harga, dan keterangannya</p>
+                <h5 class="text-xs font-extrabold text-amber-200">📦 Daftar Paket di Dalam Layanan Ini</h5>
+                <p class="text-[10px] text-slate-300">Tinggal ketik / copy-paste judul paket, harga, dan keterangannya</p>
               </div>
 
-              <!-- Form to Add/Edit a Package inside this Service -->
-              <div class="p-3 rounded-xl bg-slate-900/75 border border-amber-400/25 space-y-2.5">
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-amber-300/30 space-y-2.5">
                 <input type="hidden" id="editPkgIndex" value="-1" />
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div>
-                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Label Tier (Badge)</label>
+                    <label class="block text-[10px] font-semibold text-slate-200 mb-1">Label Tier (Badge)</label>
                     <input id="pkgBadgeInput" type="text" placeholder="★ PAKET BIASA" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
                   </div>
                   <div>
-                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Judul Paket</label>
+                    <label class="block text-[10px] font-semibold text-slate-200 mb-1">Judul Paket</label>
                     <input id="pkgTitleInput" type="text" placeholder="3.500 LIKE" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
                   </div>
                   <div>
-                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Harga</label>
+                    <label class="block text-[10px] font-semibold text-slate-200 mb-1">Harga</label>
                     <input id="pkgPriceInput" type="text" placeholder="Rp 60.000" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-semibold text-slate-300 mb-1">Keterangan / Poin Rincian (1 baris = 1 poin centang)</label>
+                  <label class="block text-[10px] font-semibold text-slate-200 mb-1">Keterangan / Poin Rincian (1 baris = 1 poin centang)</label>
                   <textarea id="pkgFeaturesInput" rows="4" placeholder="Cek progress pengiriman Like&#10;Pengiriman ± 1.000 Like per Hari&#10;Estimasi proses pengiriman ± 3 Hari&#10;Proses pengiriman cukup menggunakan ID Free Fire" class="w-full liquid-input rounded-lg px-3 py-2 text-xs leading-relaxed"></textarea>
                 </div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="saveDraftPackage()" class="flex-1 py-2 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/40 text-xs font-bold text-amber-200">
+                  <button type="button" onclick="saveDraftPackage()" class="flex-1 py-2 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 border border-amber-300/40 text-xs font-bold text-amber-100">
                     + Simpan Paket ke Daftar
                   </button>
-                  <button type="button" id="cancelDraftPkgBtn" onclick="resetDraftPackageForm()" class="hidden px-3 py-2 rounded-lg bg-white/10 text-xs text-slate-300">
+                  <button type="button" id="cancelDraftPkgBtn" onclick="resetDraftPackageForm()" class="hidden px-3 py-2 rounded-lg bg-white/15 text-xs text-slate-200">
                     Batal
                   </button>
                 </div>
               </div>
 
-              <!-- List of Draft Packages for this Service -->
               <div id="draftPackagesList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
             </div>
 
-            <button type="button" onclick="saveCatalogItem()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-xs font-bold text-white shadow-md">
+            <button type="button" onclick="saveCatalogItem()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-xs font-bold text-white shadow-md">
               Simpan Kartu Layanan Ini
             </button>
           </div>
 
-          <!-- Existing Items List -->
           <div>
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2.5">Daftar Kartu Layanan di Halaman Utama</h4>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-200 mb-2.5">Daftar Kartu Layanan di Halaman Utama</h4>
             <div id="adminItemsList" class="space-y-2"></div>
           </div>
         </div>
@@ -593,25 +586,25 @@
         <!-- TAB 2: STORE SETTINGS, MAINTENANCE, DYNAMIC CUSTOM LINKS & PIN -->
         <div id="adminTabSettings" class="hidden space-y-4">
           <!-- Statistik Pengunjung (Khusus Admin) -->
-          <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-400/30">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-3">📊 Statistik Pengunjung</h4>
+          <div class="p-4 rounded-2xl bg-sky-400/15 border border-sky-300/35">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-3">📊 Statistik Pengunjung</h4>
             <div class="grid grid-cols-2 gap-3 text-center">
-              <div class="p-3 rounded-xl bg-slate-900/70 border border-white/10">
-                <p class="text-[11px] text-slate-400">Hari Ini</p>
+              <div class="p-3 rounded-xl bg-slate-900/55 border border-white/15">
+                <p class="text-[11px] text-slate-300">Hari Ini</p>
                 <p id="statDailyVisitors" class="text-xl font-extrabold text-white mt-0.5">0</p>
               </div>
-              <div class="p-3 rounded-xl bg-slate-900/70 border border-white/10">
-                <p class="text-[11px] text-slate-400">Bulan Ini</p>
-                <p id="statMonthlyVisitors" class="text-xl font-extrabold text-emerald-300 mt-0.5">0</p>
+              <div class="p-3 rounded-xl bg-slate-900/55 border border-white/15">
+                <p class="text-[11px] text-slate-300">Bulan Ini</p>
+                <p id="statMonthlyVisitors" class="text-xl font-extrabold text-emerald-200 mt-0.5">0</p>
               </div>
             </div>
           </div>
 
           <!-- Mode Maintenance Switch -->
-          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-between gap-3">
+          <div class="p-4 rounded-2xl bg-amber-400/15 border border-amber-300/35 flex items-center justify-between gap-3">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Mode Maintenance</h4>
-              <p class="text-[11px] text-slate-300/85 mt-0.5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Mode Maintenance</h4>
+              <p class="text-[11px] text-slate-200/85 mt-0.5">
                 Jika aktif, pengunjung umum melihat layar pemberitahuan pembaruan sistem. Admin tetap bisa masuk via PIN.
               </p>
             </div>
@@ -621,48 +614,47 @@
             </label>
           </div>
 
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Identitas Toko & WhatsApp</h4>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Identitas Toko & Slide 1</h4>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nama Toko</label>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Nama Toko</label>
               <input id="setStoreName" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Teks Domain / Tagline Kecil</label>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Teks Domain / Tagline Kecil</label>
               <input id="setStoreDomain" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Judul Utama Banner</label>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Judul Utama Banner (Slide 1)</label>
               <input id="setHeroHeadline" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Deskripsi Banner</label>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Deskripsi Banner (Slide 1)</label>
               <textarea id="setHeroSub" rows="2" class="w-full liquid-input rounded-xl px-3 py-2 text-xs"></textarea>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-emerald-300 mb-1">Nomor WhatsApp Admin (Awali 628...)</label>
+              <label class="block text-[11px] font-semibold text-emerald-200 mb-1">Nomor WhatsApp Admin (Awali 628...)</label>
               <input id="setWaNumber" type="text" placeholder="6281234567890" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
-
           </div>
 
-          <!-- DYNAMIC CUSTOM LINKS MANAGER -->
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+          <!-- DYNAMIC CUSTOM LINKS MANAGER (UNTUK SLIDE 2 & TOMBOL SUPPORT SLIDE 3) -->
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-3">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Tombol Link Slide 2 (Bebas Tambah Sendiri)</h4>
-              <p class="text-[10px] text-slate-400 mt-0.5">Semua link yang ditambahkan di sini akan tampil dengan animasi di Slide 2 (𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖)</p>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-200">Custom Link (Slide 2 & Support Slide 3)</h4>
+              <p class="text-[10px] text-slate-300 mt-0.5">Link dengan nama "Support" akan otomatis terhubung ke tombol tabung SUPPORT di Slide 3.</p>
             </div>
 
-            <div class="p-3 rounded-xl bg-slate-900/60 border border-white/10 space-y-2.5">
+            <div class="p-3 rounded-xl bg-slate-900/50 border border-white/15 space-y-2.5">
               <div>
-                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Cantumkan Link (URL)</label>
-                <input id="newLinkUrl" type="url" placeholder="https://tiktok.com/@... atau https://youtube.com/..." class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+                <label class="block text-[10px] font-semibold text-slate-200 mb-1">Cantumkan Link (URL)</label>
+                <input id="newLinkUrl" type="url" placeholder="https://tiktok.com/@... atau link support" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
               </div>
               <div>
-                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nama Tombol (Opsional — otomatis terdeteksi jika dikosongkan)</label>
-                <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / YouTube / Saluran WA" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+                <label class="block text-[10px] font-semibold text-slate-200 mb-1">Nama Tombol (Ketik "Support" untuk link Slide 3)</label>
+                <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / Saluran WA / Support" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
               </div>
-              <button type="button" onclick="addCustomLink()" class="w-full py-2 rounded-lg bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/40 text-xs font-bold text-sky-100 transition">
+              <button type="button" onclick="addCustomLink()" class="w-full py-2 rounded-lg bg-sky-500/30 hover:bg-sky-500/40 border border-sky-300/45 text-xs font-bold text-white transition">
                 + Tambah Link Ini
               </button>
             </div>
@@ -670,10 +662,10 @@
             <div id="customLinksAdminList" class="space-y-2"></div>
           </div>
 
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Keamanan Admin</h4>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Keamanan Admin</h4>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">PIN Admin Editor (Default: 2026)</label>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">PIN Admin Editor (Default: 2026)</label>
               <input id="setAdminPin" type="text" maxlength="8" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
             </div>
           </div>
@@ -758,8 +750,8 @@
       settings: {
         storeName: 'RYLIC STORE',
         storeDomain: 'rylicstr.vercel.app',
-        heroHeadline: 'Kebutuhan Game & Editing Terpercaya',
-        heroSub: 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.',
+        heroHeadline: 'Everything You Need, In One Place',
+        heroSub: 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.',
         waNumber: '6281234567890',
         tiktokUrl: '',
         adminPin: '2026',
@@ -1017,63 +1009,66 @@
       }
     }
 
+    /* Clean WhatsApp & Social Icons (Tanpa cacat / path SVG presisi) */
+    const CLEAN_WA_ICON = `<svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>`;
+
     function detectLinkMeta(url, customLabel) {
       const lower = (url || '').toLowerCase();
       const lblLower = (customLabel || '').toLowerCase();
 
       if (lower.includes('whatsapp.com/channel') || lblLower.includes('saluran') || lblLower.includes('channel')) {
         return {
-          label: customLabel || 'Saluran WA',
-          icon: `<svg class="w-4 h-4 text-emerald-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.66 15l-1.2 4.38a.75.75 0 0 0 .92.92l4.38-1.2A10 10 0 1 0 12 2zm0 4.5a5.5 5.5 0 0 1 5.5 5.5h-1.8a3.7 3.7 0 0 0-3.7-3.7V6.5zm0 3a2.5 2.5 0 0 1 2.5 2.5h-1.7a.8.8 0 0 0-.8-.8V9.5zm-1.2 4.3a1.4 1.4 0 1 1 2.4 1l-.9 1.7h-.6l-.9-1.7a1.4 1.4 0 0 1 0-1z"/></svg>`,
-          color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200'
+          label: customLabel || 'Saluran WhatsApp',
+          icon: CLEAN_WA_ICON,
+          color: 'from-emerald-400/25 to-teal-400/20 border-emerald-300/40 text-emerald-100'
         };
       }
 
       if (lower.includes('wa.me') || lower.includes('whatsapp.com') || lblLower.includes('wa') || lblLower.includes('whatsapp')) {
         return {
           label: customLabel || 'WhatsApp',
-          icon: `<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>`,
-          color: 'from-emerald-500/25 to-teal-500/20 border-emerald-400/35 text-emerald-200'
+          icon: CLEAN_WA_ICON,
+          color: 'from-emerald-400/25 to-teal-400/20 border-emerald-300/40 text-emerald-100'
         };
       }
 
       if (lower.includes('tiktok.com') || lblLower.includes('tiktok')) {
         return {
           label: customLabel || 'TikTok',
-          icon: `<svg class="w-4 h-4 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
-          color: 'from-sky-500/25 to-cyan-500/20 border-sky-400/35 text-sky-200'
+          icon: `<svg class="w-4 h-4 text-cyan-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+          color: 'from-sky-400/25 to-cyan-400/20 border-sky-300/40 text-sky-100'
         };
       }
 
       if (lower.includes('youtube.com') || lower.includes('youtu.be') || lblLower.includes('youtube') || lblLower.includes('yt')) {
         return {
           label: customLabel || 'YouTube',
-          icon: `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`,
-          color: 'from-rose-500/25 to-orange-500/20 border-rose-400/35 text-rose-200'
+          icon: `<svg class="w-4 h-4 text-rose-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`,
+          color: 'from-rose-400/25 to-orange-400/20 border-rose-300/40 text-rose-100'
         };
       }
 
       if (lower.includes('instagram.com') || lblLower.includes('instagram') || lblLower.includes('ig')) {
         return {
           label: customLabel || 'Instagram',
-          icon: `<svg class="w-4 h-4 text-pink-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
-          color: 'from-fuchsia-500/25 to-pink-500/20 border-fuchsia-400/35 text-fuchsia-200'
+          icon: `<svg class="w-4 h-4 text-pink-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+          color: 'from-fuchsia-400/25 to-pink-400/20 border-fuchsia-300/40 text-fuchsia-100'
         };
       }
 
       if (lower.includes('discord.gg') || lower.includes('discord.com') || lblLower.includes('discord')) {
         return {
           label: customLabel || 'Discord',
-          icon: `<svg class="w-4 h-4 text-indigo-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.07.07 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.89.07.07 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.04 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.07.07 0 0 1-.01.12c-.6.35-1.22.65-1.87.89a.07.07 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.67-3.54-13.66a.06.06 0 0 0-.03-.03z"/></svg>`,
-          color: 'from-indigo-500/25 to-violet-500/20 border-indigo-400/35 text-indigo-200'
+          icon: `<svg class="w-4 h-4 text-indigo-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.07.07 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.89.07.07 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.04 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.07.07 0 0 1-.01.12c-.6.35-1.22.65-1.87.89a.07.07 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.67-3.54-13.66a.06.06 0 0 0-.03-.03z"/></svg>`,
+          color: 'from-indigo-400/25 to-violet-400/20 border-indigo-300/40 text-indigo-100'
         };
       }
 
       if (lower.includes('t.me') || lower.includes('telegram.') || lblLower.includes('telegram')) {
         return {
           label: customLabel || 'Telegram',
-          icon: `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>`,
-          color: 'from-sky-500/25 to-blue-500/20 border-sky-400/35 text-sky-200'
+          icon: `<svg class="w-4 h-4 text-sky-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>`,
+          color: 'from-sky-400/25 to-blue-400/20 border-sky-300/40 text-sky-100'
         };
       }
 
@@ -1081,8 +1076,8 @@
       try { fallbackHost = new URL(url).hostname.replace('www.', ''); } catch (e) {}
       return {
         label: customLabel || fallbackHost,
-        icon: `<svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
-        color: 'from-white/15 to-white/5 border-white/25 text-white'
+        icon: `<svg class="w-4 h-4 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
+        color: 'from-white/20 to-white/10 border-white/30 text-white'
       };
     }
 
@@ -1096,12 +1091,12 @@
       const pkgView = document.getElementById('packageDetailView');
 
       if (isMaint) {
-        badge.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-bold text-amber-300 flex items-center gap-1';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+        badge.className = 'px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[10px] font-bold text-amber-200 flex items-center gap-1';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse';
         statusText.textContent = 'Maintenance';
       } else {
-        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300 flex items-center gap-1';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse';
         statusText.textContent = 'Online';
       }
 
@@ -1124,9 +1119,65 @@
       }
     }
 
-    // Typewriter Engine (Tanpa garis ketik / tanpa kursor)
+    /* Sequential Typewriter: Slide 1 Judul dulu sampai selesai, baru subjudul di bawahnya */
+    let slide1SeqTimer = null;
+    let slide1SeqKey = '';
+
+    function startSequentialSlide1Typewriter(titleText, subText) {
+      const titleEl = document.getElementById('heroHeadlineDisplay');
+      const subEl = document.getElementById('heroSubDisplay');
+      if (!titleEl || !subEl) return;
+
+      const tStr = String(titleText || '');
+      const sStr = String(subText || '');
+      const key = tStr + '|||' + sStr;
+
+      if (slide1SeqKey === key && slide1SeqTimer) return;
+      slide1SeqKey = key;
+
+      if (slide1SeqTimer) {
+        clearTimeout(slide1SeqTimer);
+        slide1SeqTimer = null;
+      }
+
+      function runCycle() {
+        if (slide1SeqKey !== key) return;
+        let tIdx = 0;
+        let sIdx = 0;
+        titleEl.textContent = '';
+        subEl.textContent = '';
+
+        function typeTitle() {
+          if (slide1SeqKey !== key) return;
+          if (tIdx <= tStr.length) {
+            titleEl.textContent = tStr.slice(0, tIdx);
+            tIdx++;
+            slide1SeqTimer = setTimeout(typeTitle, 38);
+          } else {
+            slide1SeqTimer = setTimeout(typeSub, 180);
+          }
+        }
+
+        function typeSub() {
+          if (slide1SeqKey !== key) return;
+          if (sIdx <= sStr.length) {
+            subEl.textContent = sStr.slice(0, sIdx);
+            sIdx++;
+            slide1SeqTimer = setTimeout(typeSub, 22);
+          } else {
+            slide1SeqTimer = setTimeout(runCycle, 3400);
+          }
+        }
+
+        typeTitle();
+      }
+
+      runCycle();
+    }
+
+    // Typewriter Engine untuk Slide 2
     const typingIntervals = {};
-    function startTypewriterNoCursor(elementId, fullText, speedMs = 42, pauseMs = 2600) {
+    function startTypewriterNoCursor(elementId, fullText, speedMs = 55, pauseMs = 2600) {
       const el = document.getElementById(elementId);
       if (!el) return;
       const target = String(fullText || '');
@@ -1157,12 +1208,49 @@
       step();
     }
 
+    /* Auto-Slide Hero Carousel (Slide 1 -> Slide 2 -> Slide 3 -> loop) */
+    let currentHeroIndex = 0;
+    let heroAutoTimer = null;
+
     function goHeroSlide(index) {
       const carousel = document.getElementById('heroCarousel');
       if (!carousel) return;
       const slideWidth = carousel.clientWidth || 1;
-      carousel.scrollTo({ left: slideWidth * index, behavior: 'smooth' });
-      updateHeroDots(index);
+      currentHeroIndex = ((index % 3) + 3) % 3;
+      carousel.scrollTo({ left: slideWidth * currentHeroIndex, behavior: 'smooth' });
+      updateHeroDots(currentHeroIndex);
+    }
+
+    function manualGoHeroSlide(index) {
+      goHeroSlide(index);
+      restartHeroAutoSlide();
+    }
+
+    function startHeroAutoSlide() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+      heroAutoTimer = setInterval(() => {
+        if (document.hidden) return;
+        const homeView = document.getElementById('homeView');
+        if (homeView && homeView.classList.contains('hidden')) return;
+        const nextIdx = (currentHeroIndex + 1) % 3;
+        goHeroSlide(nextIdx);
+      }, 6200);
+    }
+
+    function pauseHeroAutoSlide() {
+      if (heroAutoTimer) {
+        clearInterval(heroAutoTimer);
+        heroAutoTimer = null;
+      }
+    }
+
+    function resumeHeroAutoSlide() {
+      startHeroAutoSlide();
+    }
+
+    function restartHeroAutoSlide() {
+      pauseHeroAutoSlide();
+      startHeroAutoSlide();
     }
 
     function updateHeroDots(forcedIdx) {
@@ -1172,14 +1260,15 @@
       const activeIdx = typeof forcedIdx === 'number'
         ? forcedIdx
         : Math.round(carousel.scrollLeft / slideWidth);
+      currentHeroIndex = activeIdx;
 
       for (let i = 0; i < 3; i++) {
         const dot = document.getElementById('heroDot' + i);
         if (!dot) continue;
         if (i === activeIdx) {
-          dot.className = 'h-1.5 w-6 rounded-full bg-sky-400 transition-all';
+          dot.className = 'h-1.5 w-6 rounded-full bg-sky-300 transition-all';
         } else {
-          dot.className = 'h-1.5 w-2 rounded-full bg-white/30 transition-all';
+          dot.className = 'h-1.5 w-2 rounded-full bg-white/35 transition-all';
         }
       }
       if (window._lastHeroSlideIdx !== activeIdx) {
@@ -1210,9 +1299,9 @@
 
       if (links.length === 0) {
         container.innerHTML = `
-          <div class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-dashed border-white/25 text-center">
-            <p class="text-xs text-slate-300/85 font-medium">Belum ada custom link</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan link di menu Edit Web → Tombol Link Slide 2</p>
+          <div class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-dashed border-white/30 text-center">
+            <p class="text-xs text-slate-100 font-medium">Belum ada custom link</p>
+            <p class="text-[11px] text-slate-200/75 mt-0.5">Tambahkan link di menu Edit Web → Custom Link</p>
           </div>
         `;
         return;
@@ -1229,7 +1318,7 @@
         const pair = links.slice(start, start + pageSize);
         container.innerHTML = pair.map((item, i) => {
           const meta = detectLinkMeta(item.url, item.label);
-          const staggerDelay = (i * 0.12).toFixed(2) + 's';
+          const staggerDelay = (i * 0.1).toFixed(2) + 's';
           return `
             <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
                style="--stagger-delay:${staggerDelay};"
@@ -1250,15 +1339,48 @@
         slide2PairTimer = setInterval(() => {
           const cards = container.querySelectorAll('.social-link-anim');
           cards.forEach((el, i) => {
-            el.style.setProperty('--stagger-delay', (i * 0.1).toFixed(2) + 's');
+            el.style.setProperty('--stagger-delay', (i * 0.08).toFixed(2) + 's');
             el.classList.add('is-exiting');
           });
           slide2SwapTimeout = setTimeout(() => {
             slide2BatchIdx = (slide2BatchIdx + 1) % totalBatches;
             paintCurrentPair();
-          }, 460);
+          }, 400);
         }, 3200);
       }
+    }
+
+    function renderSupportSlide() {
+      const s = appState.settings;
+      const btnWrap = document.getElementById('supportSlideBtnWrapper');
+      if (!btnWrap) return;
+
+      const links = Array.isArray(s.customLinks) ? s.customLinks : [];
+      // Cari link yang diberi nama "support" dari daftar custom link yang sudah ada,
+      // jika tidak ada ambil link pertama dari customLinks, atau fallback ke WhatsApp admin
+      const supportEntry = links.find(l => (l.label || '').toLowerCase().includes('support')) || links[0];
+
+      let targetHref = '#';
+      let hasValidHref = false;
+
+      if (supportEntry && (supportEntry.url || '').trim()) {
+        targetHref = supportEntry.url.trim();
+        hasValidHref = true;
+      } else {
+        const waFallback = (s.waNumber || '').replace(/[^0-9]/g, '');
+        if (waFallback) {
+          targetHref = `https://wa.me/${waFallback}?text=${encodeURIComponent('Halo Admin ' + (s.storeName || 'RYLIC STORE') + ', saya butuh support.')}`;
+          hasValidHref = true;
+        }
+      }
+
+      btnWrap.innerHTML = `
+        <a href="${escAttr(targetHref)}"
+           ${hasValidHref ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault()"'}
+           class="inline-flex items-center justify-center px-10 py-3.5 rounded-full bg-gradient-to-r from-white/25 via-sky-300/25 to-teal-300/25 hover:brightness-110 active:scale-95 backdrop-blur-md border border-white/40 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.65),0_10px_25px_rgba(2,8,23,0.3)] text-white font-extrabold text-sm sm:text-base tracking-widest uppercase transition">
+          SUPPORT
+        </a>
+      `;
     }
 
     function renderAll() {
@@ -1268,19 +1390,21 @@
       document.getElementById('footerStoreName').textContent = s.storeName;
       document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-      startTypewriterNoCursor('heroHeadlineDisplay', s.heroHeadline || 'Kebutuhan Game & Editing Terpercaya', 42, 3200);
-      startTypewriterNoCursor('heroSubDisplay', s.heroSub || 'Pilih layanan di bawah untuk melihat daftar paket lengkap atau order langsung via WhatsApp.', 24, 3800);
-      startTypewriterNoCursor('tiktokTypingTitle', '𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖', 60, 2600);
-      startTypewriterNoCursor('comingSoonTypingTitle', '𝐂𝐎𝐌𝐈𝐍𝐆 𝐒𝐎𝐎𝐍', 75, 2400);
+      startSequentialSlide1Typewriter(
+        s.heroHeadline || 'Everything You Need, In One Place',
+        s.heroSub || 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.'
+      );
+      startTypewriterNoCursor('tiktokTypingTitle', '𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐅𝐎𝐋𝐋𝐎𝐖', 55, 2600);
 
       renderTiktokSlide();
+      renderSupportSlide();
 
       const categories = ['Semua', ...new Set(appState.items.map(i => i.category).filter(Boolean))];
       if (!categories.includes(activeCategory)) activeCategory = 'Semua';
 
       document.getElementById('categoryPills').innerHTML = categories.map(cat => `
         <button data-cat="${escAttr(cat)}" onclick="setCategory(this.dataset.cat)"
-                class="liquid-pill ${activeCategory === cat ? 'active' : 'text-slate-300'} px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
+                class="liquid-pill ${activeCategory === cat ? 'active' : 'text-slate-100'} px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
           ${cat}
         </button>
       `).join('');
@@ -1317,28 +1441,28 @@
       grid.innerHTML = filtered.map(item => {
         const pkgCount = Array.isArray(item.packages) ? item.packages.length : 0;
         let actionLabel = 'Order WA →';
-        let actionColor = 'text-emerald-300';
+        let actionColor = 'text-emerald-200';
         if (item.action === 'packages') {
           actionLabel = pkgCount > 0 ? `Lihat ${pkgCount} Paket →` : 'Lihat Paket →';
-          actionColor = 'text-amber-300';
+          actionColor = 'text-amber-200';
         } else if (item.action === 'link') {
           actionLabel = 'Buka Link ↗';
-          actionColor = 'text-indigo-300';
+          actionColor = 'text-sky-200';
         }
 
         return `
           <div onclick="handleCardClick('${escAttr(item.id)}')" class="liquid-card rounded-3xl p-2.5 cursor-pointer flex flex-col justify-between group">
             <div>
-              <div class="relative aspect-square rounded-2xl overflow-hidden mb-2.5 bg-slate-900/70 border border-white/10">
+              <div class="relative aspect-square rounded-2xl overflow-hidden mb-2.5 bg-slate-900/50 border border-white/20">
                 <img src="${item.cover}" alt="${escAttr(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/45 backdrop-blur-md border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] text-sky-100">
+                <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/45 backdrop-blur-md border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] text-white">
                   ${item.category || 'Layanan'}
                 </span>
               </div>
               <h3 class="font-bold text-xs sm:text-sm text-white leading-snug px-1 line-clamp-1">${item.title}</h3>
-              <p class="text-[11px] text-slate-300/75 px-1 mt-0.5 line-clamp-1">${item.subtitle || ''}</p>
+              <p class="text-[11px] text-slate-200/80 px-1 mt-0.5 line-clamp-1">${item.subtitle || ''}</p>
             </div>
-            <div class="mt-2.5 pt-2 border-t border-white/10 px-1 flex items-center justify-between text-[11px] font-semibold">
+            <div class="mt-2.5 pt-2 border-t border-white/15 px-1 flex items-center justify-between text-[11px] font-semibold">
               <span class="${actionColor}">${actionLabel}</span>
             </div>
           </div>
@@ -1423,7 +1547,7 @@
         tierBar.classList.remove('hidden');
         tierBar.innerHTML = tiers.map(t => `
           <button data-tier="${escAttr(t)}" onclick="setPkgTier(this.dataset.tier)"
-                  class="liquid-pill ${activePkgTier === t ? 'active' : 'text-slate-300'} px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">
+                  class="liquid-pill ${activePkgTier === t ? 'active' : 'text-slate-100'} px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">
             ${t}
           </button>
         `).join('');
@@ -1435,7 +1559,7 @@
       if (filteredPkgs.length === 0) {
         container.innerHTML = `
           <div class="liquid-glass rounded-3xl p-8 text-center">
-            <p class="text-sm text-slate-300">Belum ada daftar paket di layanan ini. Tambahkan lewat menu Edit Web.</p>
+            <p class="text-sm text-slate-200">Belum ada daftar paket di layanan ini. Tambahkan lewat menu Edit Web.</p>
           </div>
         `;
         return;
@@ -1445,16 +1569,16 @@
         const features = Array.isArray(pkg.features) ? pkg.features : [];
         const isVip = (pkg.badge || '').toUpperCase().includes('VIP');
         const badgeStyle = isVip
-          ? 'bg-sky-500/20 border-sky-400/40 text-sky-300'
-          : 'bg-amber-500/15 border-amber-400/35 text-amber-300';
+          ? 'bg-sky-400/20 border-sky-200/45 text-sky-100'
+          : 'bg-amber-400/20 border-amber-200/45 text-amber-100';
 
         return `
-          <div class="liquid-glass rounded-3xl p-5 sm:p-6 border border-white/15">
+          <div class="liquid-glass rounded-3xl p-5 sm:p-6">
             <div class="flex items-center justify-between gap-3 mb-3">
-              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wide border ${badgeStyle}">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wide border backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] ${badgeStyle}">
                 ${pkg.badge || '★ PAKET'}
               </span>
-              <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-orange-500/25">
+              <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/90 to-orange-500/90 border border-amber-200/45 text-white font-extrabold text-xs sm:text-sm shadow-[0_6px_16px_rgba(245,158,11,0.3),inset_0_1px_0_rgba(255,255,255,0.45)]">
                 ${pkg.price || 'Hubungi Admin'}
               </span>
             </div>
@@ -1463,11 +1587,11 @@
               ${pkg.title}
             </h3>
 
-            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 mb-4 space-y-2.5">
+            <div class="liquid-subpanel rounded-2xl p-4 mb-4 space-y-2.5">
               ${features.map(feat => `
-                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200/90 leading-relaxed">
-                  <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" stroke-opacity="0.45"/>
+                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100/95 leading-relaxed">
+                  <svg class="w-4 h-4 text-sky-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" stroke-opacity="0.5"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
                   </svg>
                   <span>${feat}</span>
@@ -1478,12 +1602,12 @@
             <div class="grid grid-cols-2 gap-3">
               <button data-svc="${escAttr(service.title)}" data-pkg="${escAttr(pkg.title)}" data-prc="${escAttr(pkg.price || '')}"
                       onclick="sharePackage(this.dataset.svc, this.dataset.pkg, this.dataset.prc)"
-                      class="py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                      class="py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                 <span>Bagikan</span>
               </button>
               <button onclick="buyPackageItem('${escAttr(service.id)}', '${escAttr(pkg.id)}')"
-                      class="py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition">
+                      class="py-3 rounded-2xl bg-gradient-to-r from-emerald-500/90 to-teal-500/90 hover:from-emerald-400 hover:to-teal-400 border border-emerald-200/45 text-white font-bold text-xs sm:text-sm shadow-[0_8px_20px_rgba(16,185,129,0.28),inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center gap-2 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 <span>Beli</span>
               </button>
@@ -1616,12 +1740,12 @@
       document.getElementById('adminTabSettings').classList.toggle('hidden', isItems);
 
       document.getElementById('tabBtnItems').className = isItems
-        ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-white'
-        : 'flex-1 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-slate-300';
+        ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/30 border border-sky-300/45 text-white'
+        : 'flex-1 py-2 rounded-xl text-xs font-bold bg-white/10 border border-white/15 text-slate-200';
 
       document.getElementById('tabBtnSettings').className = !isItems
-        ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-white'
-        : 'flex-1 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-slate-300';
+        ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-500/30 border border-sky-300/45 text-white'
+        : 'flex-1 py-2 rounded-xl text-xs font-bold bg-white/10 border border-white/15 text-slate-200';
     }
 
     function toggleActionFields() {
@@ -1724,19 +1848,19 @@
       const container = document.getElementById('draftPackagesList');
       if (!container) return;
       if (draftPackages.length === 0) {
-        container.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">Belum ada paket ditambahkan di layanan ini.</p>`;
+        container.innerHTML = `<p class="text-[11px] text-slate-300 text-center py-2">Belum ada paket ditambahkan di layanan ini.</p>`;
         return;
       }
       container.innerHTML = draftPackages.map((p, idx) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10">
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
           <div class="min-w-0">
-            <p class="text-[10px] font-bold text-amber-300">${p.badge}</p>
-            <p class="text-xs font-extrabold text-white truncate">${p.title} — <span class="text-emerald-300">${p.price}</span></p>
-            <p class="text-[10px] text-slate-400">${(p.features || []).length} poin keterangan</p>
+            <p class="text-[10px] font-bold text-amber-200">${p.badge}</p>
+            <p class="text-xs font-extrabold text-white truncate">${p.title} — <span class="text-emerald-200">${p.price}</span></p>
+            <p class="text-[10px] text-slate-300">${(p.features || []).length} poin keterangan</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="editDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-200 text-[11px] font-semibold">Edit</button>
-            <button type="button" onclick="deleteDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[11px] font-semibold">Hapus</button>
+            <button type="button" onclick="editDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-sky-500/25 text-sky-100 text-[11px] font-semibold">Edit</button>
+            <button type="button" onclick="deleteDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold">Hapus</button>
           </div>
         </div>
       `).join('');
@@ -1832,17 +1956,17 @@
       const container = document.getElementById('adminItemsList');
       if (!container) return;
       container.innerHTML = appState.items.map(item => `
-        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/10 border border-white/15">
           <div class="flex items-center gap-2.5 min-w-0">
             <img src="${item.cover}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
             <div class="min-w-0">
               <p class="text-xs font-bold text-white truncate">${item.title}</p>
-              <p class="text-[10px] text-slate-400 truncate">${item.category} • ${item.action === 'packages' ? ((item.packages||[]).length + ' Paket') : (item.action === 'link' ? 'Link Web' : 'Order WA')}</p>
+              <p class="text-[10px] text-slate-300 truncate">${item.category} • ${item.action === 'packages' ? ((item.packages||[]).length + ' Paket') : (item.action === 'link' ? 'Link Web' : 'Order WA')}</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="editCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-200 text-[11px] font-semibold">Edit</button>
-            <button onclick="deleteCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-[11px] font-semibold">Hapus</button>
+            <button onclick="editCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 text-sky-100 text-[11px] font-semibold">Edit</button>
+            <button onclick="deleteCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold">Hapus</button>
           </div>
         </div>
       `).join('');
@@ -1870,18 +1994,18 @@
       if (!container) return;
       const links = appState.settings.customLinks || [];
       if (links.length === 0) {
-        container.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">Belum ada tombol link yang ditambahkan.</p>`;
+        container.innerHTML = `<p class="text-[11px] text-slate-300 text-center py-2">Belum ada tombol link yang ditambahkan.</p>`;
         return;
       }
       container.innerHTML = links.map(item => {
         const meta = detectLinkMeta(item.url, item.label);
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-white truncate">${meta.icon} ${meta.label}</p>
-              <p class="text-[10px] text-slate-400 truncate">${item.url}</p>
+              <p class="text-xs font-bold text-white truncate flex items-center gap-1.5">${meta.icon} <span>${meta.label}</span></p>
+              <p class="text-[10px] text-slate-300 truncate">${item.url}</p>
             </div>
-            <button type="button" onclick="deleteCustomLink('${escAttr(item.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[11px] font-semibold shrink-0">Hapus</button>
+            <button type="button" onclick="deleteCustomLink('${escAttr(item.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold shrink-0">Hapus</button>
           </div>
         `;
       }).join('');
@@ -1916,6 +2040,7 @@
     }
 
     renderAll();
+    startHeroAutoSlide();
     checkHashAccess();
 
     function getTodayKey() {
@@ -1969,4 +2094,4 @@
     })();
   </script>
 </body>
-  </html>
+              </html>
