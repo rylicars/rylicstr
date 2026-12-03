@@ -14,26 +14,30 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.16) 0%, transparent 44%),
-        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.2) 0%, transparent 52%),
-        linear-gradient(160deg, #060b16 0%, #091326 48%, #070d1b 100%);
-      background-attachment: fixed;
+    html, body {
+      background-color: #060b16;
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Lightweight Ambient Liquid Glow (Ringan untuk HP, GPU-friendly) */
+    /* Lightweight Ambient Liquid Glow (Bebas bug garis tiling di Chrome Android) */
     .ambient-bg {
       position: fixed;
-      inset: 0;
+      top: -5%;
+      left: -5%;
+      width: 110vw;
+      height: 110vh;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.18) 0%, transparent 54%),
+        linear-gradient(160deg, #060b16 0%, #091326 48%, #070d1b 100%);
+      transform: translateZ(0);
     }
 
     .orb {
