@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYLIC STORE — Admin Slide Manager</title>
+  <title>RYLIC STORE — Admin Custom Slide Manager</title>
   <style>
     :root {
       --bg-dark: #070b14;
@@ -16,6 +16,7 @@
       --accent-cyan: #38bdf8;
       --accent-blue: #2563eb;
       --accent-emerald: #10b981;
+      --accent-purple: #a855f7;
       --accent-amber: #f59e0b;
       --accent-rose: #f43f5e;
       --radius-lg: 18px;
@@ -35,7 +36,7 @@
       background-image:
         radial-gradient(circle at 12% 15%, rgba(37, 99, 235, 0.28), transparent 42%),
         radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.22), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.14), transparent 48%);
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 48%);
       color: var(--text-main);
       min-height: 100vh;
       padding: 24px 16px 64px;
@@ -149,6 +150,20 @@
 
     .btn-accent:hover:not(:disabled) {
       background: rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-gallery {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(56, 189, 248, 0.24));
+      border-color: rgba(192, 132, 252, 0.5);
+      color: #f3e8ff;
+      width: 100%;
+      justify-content: center;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-gallery:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.42), rgba(56, 189, 248, 0.36));
     }
 
     .btn-danger {
@@ -300,6 +315,12 @@
       border: 1px solid rgba(168, 85, 247, 0.35);
     }
 
+    .pill-anim {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
     .slide-desc {
       font-size: 0.84rem;
       color: var(--text-muted);
@@ -314,21 +335,21 @@
       word-break: break-all;
     }
 
-    /* Media Preview inside Slide Card */
+    /* Media & Animation Preview inside Slide Card */
     .media-preview-box {
       margin-top: 10px;
       border-radius: var(--radius-sm);
       overflow: hidden;
       border: 1px solid rgba(148, 163, 184, 0.24);
       background: rgba(2, 6, 23, 0.72);
-      max-width: 280px;
+      max-width: 300px;
     }
 
     .media-preview-box img,
     .media-preview-box video {
       display: block;
       width: 100%;
-      max-height: 165px;
+      max-height: 170px;
       object-fit: cover;
     }
 
@@ -340,6 +361,34 @@
       display: flex;
       justify-content: space-between;
       gap: 6px;
+    }
+
+    /* Card Animation Presets */
+    .anim-float {
+      animation: cardFloat 3.2s ease-in-out infinite;
+    }
+
+    .anim-pulse {
+      animation: cardPulse 2.4s ease-in-out infinite;
+    }
+
+    .anim-slide-glow {
+      animation: cardGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes cardPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+
+    @keyframes cardGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+      50% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.28); }
     }
 
     .slide-controls {
@@ -371,12 +420,11 @@
     .field-hint {
       font-size: 0.73rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     input[type="text"],
     input[type="url"],
-    input[type="file"],
     textarea,
     select {
       width: 100%;
@@ -391,11 +439,6 @@
       transition: border-color 0.15s ease;
     }
 
-    input[type="file"] {
-      padding: 7px 9px;
-      font-size: 0.8rem;
-    }
-
     input:focus,
     textarea:focus,
     select:focus {
@@ -407,12 +450,19 @@
       resize: vertical;
     }
 
+    /* Gallery Dropzone & Picker */
     .upload-box {
-      border: 1px dashed rgba(56, 189, 248, 0.42);
-      background: rgba(2, 6, 23, 0.48);
+      border: 1.5px dashed rgba(168, 85, 247, 0.48);
+      background: rgba(2, 6, 23, 0.52);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 14px;
       margin-bottom: 14px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .upload-box.drag-over {
+      border-color: var(--accent-cyan);
+      background: rgba(14, 165, 233, 0.14);
     }
 
     .upload-box-header {
@@ -420,13 +470,42 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .upload-box-title {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: #7dd3fc;
+      color: #e9d5ff;
+    }
+
+    .gallery-grid-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid-btns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .selected-file-chip {
+      margin-top: 8px;
+      font-size: 0.77rem;
+      color: #a5f3fc;
+      background: rgba(14, 116, 144, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 6px;
+      padding: 6px 9px;
+      display: none;
+      word-break: break-all;
+    }
+
+    .selected-file-chip.active {
+      display: block;
     }
 
     .form-media-preview {
@@ -446,7 +525,7 @@
     .form-media-preview video {
       display: block;
       width: 100%;
-      max-height: 190px;
+      max-height: 200px;
       object-fit: contain;
       background: #020617;
     }
@@ -523,15 +602,16 @@
     <header class="topbar glass">
       <div>
         <div class="brand-title">
-          <span>RYLIC STORE — ADMIN SLIDE MANAGER</span>
+          <span>RYLIC STORE — ADMIN CUSTOM SLIDE</span>
           <span class="brand-badge">Support Always Last</span>
         </div>
-        <p class="brand-sub">Setiap slide bisa diedit bebas, upload gambar banner/poster atau video animasi singkat, dan <strong>Support</strong> otomatis di akhir.</p>
+        <p class="brand-sub">Bebas custom semua slide: upload foto/banner/poster atau video animasi langsung dari galeri HP/perangkat, atur kata-kata, dan <strong>Support</strong> otomatis di akhir.</p>
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn-accent" id="btnQuickSendFile">+ Tambah Slide Kirim File Admin</button>
+        <button type="button" class="btn-primary" id="btnNewCustomSlide">+ Custom Slide Baru</button>
         <button type="button" id="btnExportJson">Export JSON</button>
-        <button type="button" class="btn-danger" id="btnResetDefault">Reset Default</button>
+        <button type="button" class="btn-danger" id="btnResetDefault">Kosongkan / Reset</button>
       </div>
     </header>
 
@@ -544,7 +624,7 @@
           <button type="button" class="btn-sm" id="btnEnforceOrder">Paksa Support ke Akhir</button>
         </div>
         <div class="info-banner">
-          Semua slide di bawah ini bisa diklik <strong>Edit</strong> untuk mengubah judul, kata-kata/deskripsi, tombol, maupun upload gambar banner/poster atau video animasi singkat. Slide <strong>Support</strong> selalu diposisikan di urutan paling akhir.
+          Klik <strong>Edit</strong> pada slide mana pun (termasuk Slide #1 &amp; Slide #2) untuk mengganti isinya dengan foto/banner dari galeri, video animasi singkat, efek animasi, atau kata-kata baru. Slide <strong>Support</strong> selalu terkunci di urutan paling akhir.
         </div>
         <div id="slideList" class="slide-list"></div>
       </section>
@@ -552,81 +632,99 @@
       <!-- Right: Custom Slide Editor / Add Form -->
       <section class="panel glass">
         <div class="panel-header">
-          <h2 class="panel-title" id="formTitle">Custom Slide — Tambah / Edit</h2>
+          <h2 class="panel-title" id="formTitle">Custom Slide — Buat / Edit</h2>
           <button type="button" class="btn-sm" id="btnCancelEdit" style="display: none;">Batal Edit</button>
         </div>
 
         <!-- Quick Action for Send File Admin Slide -->
         <div class="quick-add-box">
           <div class="quick-add-title">Slide Kirim File Admin</div>
-          <div class="quick-add-sub">Tambahkan slide kirim file ke admin sebelum slide Support (tetap bisa diedit kapan saja).</div>
+          <div class="quick-add-sub">Tambahkan slide kirim file ke admin tepat sebelum slide Support (tetap bisa diedit &amp; upload dari galeri).</div>
           <button type="button" class="btn-accent btn-sm" id="btnQuickSendFileForm">+ Tambah Slide Kirim File Admin</button>
         </div>
 
         <form id="slideForm">
           <input type="hidden" id="editingId" value="" />
 
+          <!-- Upload dari Galeri (Gambar / Poster / Banner / Video Animasi) -->
+          <div class="upload-box" id="galleryDropZone">
+            <div class="upload-box-header">
+              <span class="upload-box-title">Upload dari Galeri (Foto, Banner, Poster &amp; Video Animasi)</span>
+              <button type="button" class="btn-sm btn-danger" id="btnClearMedia">Hapus</button>
+            </div>
+
+            <!-- Hidden file inputs tailored for mobile gallery & media picker -->
+            <input type="file" id="galleryAllInput" accept="image/*,video/*" style="display: none;" />
+            <input type="file" id="galleryImageInput" accept="image/*" style="display: none;" />
+            <input type="file" id="galleryVideoInput" accept="video/*" style="display: none;" />
+
+            <button type="button" class="btn-gallery" id="btnOpenGalleryAll">
+              Pilih Foto / Video Animasi dari Galeri
+            </button>
+
+            <div class="gallery-grid-btns">
+              <button type="button" class="btn-sm" id="btnOpenGalleryImage" style="justify-content: center;">
+                Galeri Foto / Banner / GIF
+              </button>
+              <button type="button" class="btn-sm" id="btnOpenGalleryVideo" style="justify-content: center;">
+                Galeri Video Singkat
+              </button>
+            </div>
+
+            <div class="field-hint">Tap tombol di atas untuk langsung membuka Galeri HP / File Manager, atau tarik file ke kotak ini.</div>
+
+            <div id="selectedFileChip" class="selected-file-chip"></div>
+
+            <div class="form-group" style="margin-top: 10px; margin-bottom: 0;">
+              <label for="slideMediaUrl">Atau Tempel Link / Path Media (Opsional)</label>
+              <input type="text" id="slideMediaUrl" placeholder="Contoh: poster-promo.jpg atau animasi.mp4" />
+            </div>
+
+            <input type="hidden" id="slideMediaType" value="none" />
+            <div id="formMediaPreview" class="form-media-preview"></div>
+          </div>
+
           <div class="form-group">
-            <label for="slideType">Jenis / Kategori Slide</label>
+            <label for="slideType">Jenis Slide</label>
             <select id="slideType">
-              <option value="custom">Custom Slide (Banner / Poster / Promo / Info)</option>
+              <option value="custom">Custom Slide (Banner / Poster / Video / Animasi / Teks)</option>
               <option value="send_file">Kirim File Admin</option>
               <option value="support">Support (Selalu Paling Akhir)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="slideTitle">Judul Slide / Headline</label>
-            <input type="text" id="slideTitle" placeholder="Contoh: Slide 1 — Promo Spesial RYLIC STORE" required />
+            <label for="slideTitle">Judul Slide</label>
+            <input type="text" id="slideTitle" placeholder="Tulis judul bebas atau kosongkan jika pakai banner/poster saja" />
           </div>
 
           <div class="form-group">
-            <label for="slideSubtitle">Kata-Kata / Isi / Deskripsi Slide</label>
-            <textarea id="slideSubtitle" placeholder="Atur sendiri kata-kata, promo, jam operasional, atau isi slide..."></textarea>
+            <label for="slideSubtitle">Kata-Kata / Keterangan Slide</label>
+            <textarea id="slideSubtitle" placeholder="Tulis kata-kata bebas sesuai keinginanmu..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="slideAnimation">Efek Animasi Slide</label>
+            <select id="slideAnimation">
+              <option value="none">Tanpa Animasi Tambahan</option>
+              <option value="float">Animasi Mengambang (Float)</option>
+              <option value="pulse">Animasi Denyut Halus (Pulse)</option>
+              <option value="glow">Animasi Cahaya Glow</option>
+            </select>
           </div>
 
           <div class="form-group">
             <label for="slideButtonText">Teks Tombol (Opsional)</label>
-            <input type="text" id="slideButtonText" placeholder="Contoh: Order Sekarang / Hubungi Admin" />
+            <input type="text" id="slideButtonText" placeholder="Contoh: Cek Promo / Kirim Sekarang" />
           </div>
 
           <div class="form-group">
             <label for="slideTarget">Link / Tujuan (Opsional)</label>
-            <input type="text" id="slideTarget" placeholder="Contoh: https://wa.me/628xxxx atau #katalog" />
-          </div>
-
-          <!-- Upload Media: Gambar (Banner/Poster) atau Video Animasi Singkat -->
-          <div class="upload-box">
-            <div class="upload-box-header">
-              <span class="upload-box-title">Media Slide (Gambar Banner/Poster atau Video Animasi)</span>
-              <button type="button" class="btn-sm btn-danger" id="btnClearMedia">Hapus Media</button>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 10px;">
-              <label for="slideMediaType">Tipe Media</label>
-              <select id="slideMediaType">
-                <option value="none">Tanpa Media (Hanya Teks)</option>
-                <option value="image">Gambar / Banner / Poster (JPG, PNG, WEBP, GIF)</option>
-                <option value="video">Video Animasi Singkat (MP4, WEBM, MOV)</option>
-              </select>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 10px;">
-              <label for="slideMediaFile">Upload File dari Perangkat</label>
-              <input type="file" id="slideMediaFile" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime" />
-              <div class="field-hint">Pilih gambar banner/poster atau video animasi singkat dari galeri/file kamu.</div>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="slideMediaUrl">Atau Pakai URL / Path Media (Opsional)</label>
-              <input type="text" id="slideMediaUrl" placeholder="Contoh: assets/banner-promo.png atau animasi-intro.mp4" />
-            </div>
-
-            <div id="formMediaPreview" class="form-media-preview"></div>
+            <input type="text" id="slideTarget" placeholder="Contoh: https://wa.me/628xxxx atau #section" />
           </div>
 
           <button type="submit" class="btn-primary" id="btnSubmitForm" style="width: 100%; justify-content: center;">
-            Simpan Custom Slide
+            Simpan ke Custom Slide
           </button>
         </form>
       </section>
@@ -646,28 +744,15 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "rylic_store_custom_slides_v2";
+      const STORAGE_KEY = "rylic_store_custom_slides_v4";
 
-      // Semua slide awal bisa diedit bebas (judul, kata-kata, tombol, link, dan media gambar/video).
-      // Slide Support otomatis selalu berada di urutan paling akhir.
-      const DEFAULT_SLIDES = [
+      const INITIAL_CUSTOM_SLIDES = [
         {
-          id: "custom-slide-1",
+          id: "custom-slot-1",
           type: "custom",
-          title: "Slide 1 — RYLIC STORE",
-          subtitle: "Atur kata-kata utama, promo banner, atau poster layanan di sini.",
-          buttonText: "Lihat Layanan",
-          target: "#layanan",
-          mediaType: "none",
-          mediaSrc: "",
-          mediaName: "",
-          lockedLast: false
-        },
-        {
-          id: "custom-slide-2",
-          type: "custom",
-          title: "Slide 2 — Info & Promo",
-          subtitle: "Tambahkan kata-kata promo, animasi video singkat, atau poster terbaru.",
+          title: "Custom Slide 1",
+          subtitle: "",
+          animation: "none",
           buttonText: "",
           target: "",
           mediaType: "none",
@@ -676,12 +761,26 @@
           lockedLast: false
         },
         {
-          id: "custom-slide-support",
+          id: "custom-slot-2",
+          type: "custom",
+          title: "Custom Slide 2",
+          subtitle: "",
+          animation: "none",
+          buttonText: "",
+          target: "",
+          mediaType: "none",
+          mediaSrc: "",
+          mediaName: "",
+          lockedLast: false
+        },
+        {
+          id: "custom-slot-support",
           type: "support",
           title: "Support",
-          subtitle: "Butuh bantuan atau ada kendala? Hubungi admin/support di slide terakhir ini.",
-          buttonText: "Hubungi Support",
-          target: "https://wa.me/6280000000000",
+          subtitle: "",
+          animation: "none",
+          buttonText: "",
+          target: "",
           mediaType: "none",
           mediaSrc: "",
           mediaName: "",
@@ -691,7 +790,6 @@
 
       let slides = [];
 
-      // Draft media state for the currently open form (add or edit)
       let draftMedia = {
         mediaType: "none",
         mediaSrc: "",
@@ -708,11 +806,16 @@
       const slideTypeEl = document.getElementById("slideType");
       const slideTitleEl = document.getElementById("slideTitle");
       const slideSubtitleEl = document.getElementById("slideSubtitle");
+      const slideAnimationEl = document.getElementById("slideAnimation");
       const slideButtonTextEl = document.getElementById("slideButtonText");
       const slideTargetEl = document.getElementById("slideTarget");
       const slideMediaTypeEl = document.getElementById("slideMediaType");
-      const slideMediaFileEl = document.getElementById("slideMediaFile");
       const slideMediaUrlEl = document.getElementById("slideMediaUrl");
+      const galleryDropZoneEl = document.getElementById("galleryDropZone");
+      const galleryAllInputEl = document.getElementById("galleryAllInput");
+      const galleryImageInputEl = document.getElementById("galleryImageInput");
+      const galleryVideoInputEl = document.getElementById("galleryVideoInput");
+      const selectedFileChipEl = document.getElementById("selectedFileChip");
       const formMediaPreviewEl = document.getElementById("formMediaPreview");
       const btnClearMediaEl = document.getElementById("btnClearMedia");
       const btnSubmitFormEl = document.getElementById("btnSubmitForm");
@@ -729,9 +832,6 @@
         }, 2600);
       }
 
-      /**
-       * Mengecek apakah sebuah slide adalah slide Support.
-       */
       function isSupportSlide(slide) {
         if (!slide || typeof slide !== "object") return false;
         const typeNorm = String(slide.type || "").trim().toLowerCase();
@@ -747,8 +847,7 @@
       }
 
       /**
-       * Memastikan seluruh slide Support selalu berada di posisi paling akhir
-       * sambil menjaga urutan slide lain.
+       * Memastikan slide Support selalu berada di urutan paling akhir.
        */
       function enforceSupportLast(list) {
         const arr = Array.isArray(list) ? list : [];
@@ -758,7 +857,11 @@
         for (const item of arr) {
           const normalized = {
             ...item,
+            title: item.title || "",
+            subtitle: item.subtitle || "",
+            animation: item.animation || "none",
             buttonText: item.buttonText || "",
+            target: item.target || "",
             mediaType: item.mediaType || "none",
             mediaSrc: item.mediaSrc || "",
             mediaName: item.mediaName || ""
@@ -768,6 +871,7 @@
             supportSlides.push({
               ...normalized,
               type: "support",
+              title: normalized.title || "Support",
               lockedLast: true
             });
           } else {
@@ -780,12 +884,13 @@
 
         if (supportSlides.length === 0) {
           supportSlides.push({
-            id: "custom-slide-support",
+            id: "custom-slot-support",
             type: "support",
             title: "Support",
-            subtitle: "Pusat bantuan & layanan pelanggan RYLIC STORE.",
-            buttonText: "Hubungi Support",
-            target: "#support",
+            subtitle: "",
+            animation: "none",
+            buttonText: "",
+            target: "",
             mediaType: "none",
             mediaSrc: "",
             mediaName: "",
@@ -801,8 +906,8 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(slides));
         } catch (err) {
-          console.warn("Gagal menyimpan ke localStorage (ukuran file media mungkin besar):", err);
-          showToast("Peringatan: Ukuran media besar, data tampil di sesi aktif.");
+          console.warn("Gagal menyimpan ke localStorage:", err);
+          showToast("File galeri besar: tampil di sesi aktif (gunakan Export JSON untuk simpan permanen).");
         }
       }
 
@@ -819,7 +924,7 @@
         } catch (err) {
           console.warn("Gagal membaca localStorage:", err);
         }
-        slides = enforceSupportLast(DEFAULT_SLIDES);
+        slides = enforceSupportLast(INITIAL_CUSTOM_SLIDES);
       }
 
       function escapeHtml(str) {
@@ -831,6 +936,20 @@
           .replace(/'/g, "&#039;");
       }
 
+      function getAnimClass(anim) {
+        if (anim === "float") return "anim-float";
+        if (anim === "pulse") return "anim-pulse";
+        if (anim === "glow") return "anim-slide-glow";
+        return "";
+      }
+
+      function getAnimLabel(anim) {
+        if (anim === "float") return "Animasi: Float";
+        if (anim === "pulse") return "Animasi: Pulse";
+        if (anim === "glow") return "Animasi: Glow";
+        return "";
+      }
+
       function renderFormMediaPreview() {
         const type = draftMedia.mediaType;
         const src = draftMedia.mediaSrc;
@@ -838,24 +957,31 @@
         if (!src || type === "none") {
           formMediaPreviewEl.classList.remove("active");
           formMediaPreviewEl.innerHTML = "";
+          selectedFileChipEl.classList.remove("active");
+          selectedFileChipEl.textContent = "";
           return;
+        }
+
+        if (draftMedia.mediaName) {
+          selectedFileChipEl.classList.add("active");
+          selectedFileChipEl.textContent = `Terpilih dari Galeri: ${draftMedia.mediaName}`;
         }
 
         formMediaPreviewEl.classList.add("active");
         const labelText = draftMedia.mediaName
-          ? `${type === "video" ? "Video Animasi" : "Gambar/Banner"}: ${draftMedia.mediaName}`
+          ? `${type === "video" ? "Video Animasi" : "Foto / Banner"}: ${draftMedia.mediaName}`
           : type === "video"
           ? "Preview Video Animasi"
-          : "Preview Gambar / Banner";
+          : "Preview Foto / Banner";
 
         if (type === "video") {
           formMediaPreviewEl.innerHTML = `
-            <video src="${escapeHtml(src)}" controls muted loop playsinline></video>
+            <video src="${escapeHtml(src)}" controls autoplay muted loop playsinline></video>
             <div class="media-caption"><span>${escapeHtml(labelText)}</span></div>
           `;
         } else {
           formMediaPreviewEl.innerHTML = `
-            <img src="${escapeHtml(src)}" alt="Preview media slide" />
+            <img src="${escapeHtml(src)}" alt="Preview media galeri" />
             <div class="media-caption"><span>${escapeHtml(labelText)}</span></div>
           `;
         }
@@ -865,10 +991,10 @@
         if (!slide.mediaSrc || slide.mediaType === "none") return "";
 
         const captionLabel = slide.mediaName
-          ? `${slide.mediaType === "video" ? "Video Animasi" : "Banner/Gambar"}: ${slide.mediaName}`
+          ? `${slide.mediaType === "video" ? "Video Animasi" : "Foto / Banner"}: ${slide.mediaName}`
           : slide.mediaType === "video"
           ? "Video Animasi"
-          : "Banner / Gambar";
+          : "Foto / Banner";
 
         if (slide.mediaType === "video") {
           return `
@@ -881,7 +1007,7 @@
 
         return `
           <div class="media-preview-box">
-            <img src="${escapeHtml(slide.mediaSrc)}" alt="${escapeHtml(slide.title)}" />
+            <img src="${escapeHtml(slide.mediaSrc)}" alt="${escapeHtml(slide.title || "Media Slide")}" />
             <div class="media-caption"><span>${escapeHtml(captionLabel)}</span></div>
           </div>
         `;
@@ -905,6 +1031,8 @@
           .map((slide, index) => {
             const support = isSupportSlide(slide);
             const isSendFile = slide.type === "send_file";
+            const animClass = getAnimClass(slide.animation);
+            const animLabel = getAnimLabel(slide.animation);
 
             let badgeHtml = `<span class="pill pill-custom">Custom Slide</span>`;
             if (support) {
@@ -913,29 +1041,41 @@
               badgeHtml = `<span class="pill pill-send-file">Kirim File Admin</span>`;
             }
 
-            const cardClass = support
-              ? "slide-card is-support"
-              : isSendFile
-              ? "slide-card is-send-file"
-              : "slide-card";
+            const animBadgeHtml = animLabel
+              ? `<span class="pill pill-anim">${escapeHtml(animLabel)}</span>`
+              : "";
+
+            const cardClass = [
+              "slide-card",
+              support ? "is-support" : isSendFile ? "is-send-file" : "",
+              animClass
+            ]
+              .filter(Boolean)
+              .join(" ");
 
             const canMoveUp = !support && index > 0;
             const canMoveDown = !support && index < maxRegularIndex;
             const canDelete = !support;
 
+            const displayTitle = slide.title || `Custom Slide #${index + 1}`;
             const extraLines = [];
             if (slide.buttonText) extraLines.push(`Tombol: "${slide.buttonText}"`);
-            if (slide.target) extraLines.push(`Link/Target: ${slide.target}`);
+            if (slide.target) extraLines.push(`Link: ${slide.target}`);
 
             return `
               <article class="${cardClass}" data-id="${escapeHtml(slide.id)}">
                 <div class="slide-meta">
                   <div class="slide-top-row">
-                    <span class="slide-order">#${index + 1}</span>
-                    <span class="slide-name">${escapeHtml(slide.title)}</span>
+                    <span class="slide-order">Slide #${index + 1}</span>
+                    <span class="slide-name">${escapeHtml(displayTitle)}</span>
                     ${badgeHtml}
+                    ${animBadgeHtml}
                   </div>
-                  <p class="slide-desc">${escapeHtml(slide.subtitle || "Belum ada kata-kata / isi slide.")}</p>
+                  ${
+                    slide.subtitle
+                      ? `<p class="slide-desc">${escapeHtml(slide.subtitle)}</p>`
+                      : `<p class="slide-desc" style="font-style: italic;">Klik Edit untuk upload dari galeri atau isi kata-kata slide ini.</p>`
+                  }
                   ${
                     extraLines.length > 0
                       ? `<div class="slide-extra">${escapeHtml(extraLines.join(" · "))}</div>`
@@ -965,16 +1105,23 @@
           .join("");
       }
 
+      function clearGalleryInputs() {
+        galleryAllInputEl.value = "";
+        galleryImageInputEl.value = "";
+        galleryVideoInputEl.value = "";
+      }
+
       function resetForm() {
         editingIdEl.value = "";
         slideTypeEl.value = "custom";
         slideTitleEl.value = "";
         slideSubtitleEl.value = "";
+        slideAnimationEl.value = "none";
         slideButtonTextEl.value = "";
         slideTargetEl.value = "";
-        slideMediaFileEl.value = "";
         slideMediaUrlEl.value = "";
         slideMediaTypeEl.value = "none";
+        clearGalleryInputs();
 
         draftMedia = {
           mediaType: "none",
@@ -983,42 +1130,19 @@
         };
         renderFormMediaPreview();
 
-        formTitleEl.textContent = "Custom Slide — Tambah / Edit";
-        btnSubmitFormEl.textContent = "Simpan Custom Slide";
+        formTitleEl.textContent = "Custom Slide — Buat / Edit";
+        btnSubmitFormEl.textContent = "Simpan ke Custom Slide";
         btnCancelEditEl.style.display = "none";
       }
 
-      function addSendFileAdminSlide() {
-        const newSlide = {
-          id: `custom-kirim-file-admin-${Date.now()}`,
-          type: "send_file",
-          title: "Kirim File Admin",
-          subtitle: "Kirim atau unggah file mentahan / dokumen pesanan langsung ke admin.",
-          buttonText: "Kirim File",
-          target: "#kirim-file-admin",
-          mediaType: "none",
-          mediaSrc: "",
-          mediaName: "",
-          lockedLast: false
-        };
-
-        slides = enforceSupportLast([...slides, newSlide]);
-        saveSlides();
-        renderSlides();
-        showToast('Slide "Kirim File Admin" ditambahkan & Support tetap di akhir.');
-      }
-
-      // Handle file upload (Image banner/poster atau Video animasi singkat)
-      slideMediaFileEl.addEventListener("change", function () {
-        const file = slideMediaFileEl.files && slideMediaFileEl.files[0];
+      function handleGalleryFile(file) {
         if (!file) return;
 
-        const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|ogg|mov)$/i.test(file.name);
-        const isImage = file.type.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name);
+        const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|ogg|mov|mkv|3gp)$/i.test(file.name);
+        const isImage = file.type.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|bmp|svg|heic)$/i.test(file.name);
 
         if (!isVideo && !isImage) {
-          showToast("Format file harus berupa gambar atau video.");
-          slideMediaFileEl.value = "";
+          showToast("Format file dari galeri harus berupa foto/gambar atau video.");
           return;
         }
 
@@ -1035,20 +1159,66 @@
           slideMediaTypeEl.value = detectedType;
           slideMediaUrlEl.value = "";
           renderFormMediaPreview();
-          showToast(`${detectedType === "video" ? "Video animasi" : "Gambar/banner"} "${file.name}" siap dipakai.`);
+          showToast(`${detectedType === "video" ? "Video" : "Foto/Banner"} "${file.name}" dipilih dari galeri.`);
         };
 
         reader.readAsDataURL(file);
+      }
+
+      // Gallery button triggers
+      document.getElementById("btnOpenGalleryAll").addEventListener("click", function () {
+        galleryAllInputEl.click();
+      });
+      document.getElementById("btnOpenGalleryImage").addEventListener("click", function () {
+        galleryImageInputEl.click();
+      });
+      document.getElementById("btnOpenGalleryVideo").addEventListener("click", function () {
+        galleryVideoInputEl.click();
       });
 
-      // Handle manual URL/path input
+      galleryAllInputEl.addEventListener("change", function () {
+        if (galleryAllInputEl.files && galleryAllInputEl.files[0]) {
+          handleGalleryFile(galleryAllInputEl.files[0]);
+        }
+      });
+
+      galleryImageInputEl.addEventListener("change", function () {
+        if (galleryImageInputEl.files && galleryImageInputEl.files[0]) {
+          handleGalleryFile(galleryImageInputEl.files[0]);
+        }
+      });
+
+      galleryVideoInputEl.addEventListener("change", function () {
+        if (galleryVideoInputEl.files && galleryVideoInputEl.files[0]) {
+          handleGalleryFile(galleryVideoInputEl.files[0]);
+        }
+      });
+
+      // Drag & Drop support on gallery box
+      galleryDropZoneEl.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        galleryDropZoneEl.classList.add("drag-over");
+      });
+
+      galleryDropZoneEl.addEventListener("dragleave", function () {
+        galleryDropZoneEl.classList.remove("drag-over");
+      });
+
+      galleryDropZoneEl.addEventListener("drop", function (e) {
+        e.preventDefault();
+        galleryDropZoneEl.classList.remove("drag-over");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleGalleryFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // URL / path media manual
       slideMediaUrlEl.addEventListener("input", function () {
         const urlVal = slideMediaUrlEl.value.trim();
         if (!urlVal) return;
 
         const isVideoUrl = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(urlVal);
-        const chosenType =
-          slideMediaTypeEl.value === "video" || isVideoUrl ? "video" : "image";
+        const chosenType = isVideoUrl ? "video" : "image";
 
         draftMedia = {
           mediaType: chosenType,
@@ -1059,46 +1229,74 @@
         renderFormMediaPreview();
       });
 
-      slideMediaTypeEl.addEventListener("change", function () {
-        const nextType = slideMediaTypeEl.value;
-        if (nextType === "none") {
-          draftMedia = { mediaType: "none", mediaSrc: "", mediaName: "" };
-          slideMediaFileEl.value = "";
-          slideMediaUrlEl.value = "";
-        } else {
-          draftMedia.mediaType = nextType;
-        }
-        renderFormMediaPreview();
-      });
-
       btnClearMediaEl.addEventListener("click", function () {
         draftMedia = { mediaType: "none", mediaSrc: "", mediaName: "" };
         slideMediaTypeEl.value = "none";
-        slideMediaFileEl.value = "";
         slideMediaUrlEl.value = "";
+        clearGalleryInputs();
         renderFormMediaPreview();
-        showToast("Media pada form dihapus.");
+        showToast("Media dihapus dari form.");
       });
 
-      // Form Submit (Tambah / Edit Custom Slide)
+      function addSendFileAdminSlide() {
+        const newSlide = {
+          id: `custom-kirim-file-admin-${Date.now()}`,
+          type: "send_file",
+          title: "Kirim File Admin",
+          subtitle: "",
+          animation: "none",
+          buttonText: "",
+          target: "",
+          mediaType: "none",
+          mediaSrc: "",
+          mediaName: "",
+          lockedLast: false
+        };
+
+        slides = enforceSupportLast([...slides, newSlide]);
+        saveSlides();
+        renderSlides();
+        showToast('Slide "Kirim File Admin" ditambahkan & Support tetap di akhir.');
+      }
+
+      function addBlankCustomSlide() {
+        const nextNum = slides.filter((s) => !isSupportSlide(s)).length + 1;
+        const newSlide = {
+          id: `custom-slide-${Date.now()}`,
+          type: "custom",
+          title: `Custom Slide ${nextNum}`,
+          subtitle: "",
+          animation: "none",
+          buttonText: "",
+          target: "",
+          mediaType: "none",
+          mediaSrc: "",
+          mediaName: "",
+          lockedLast: false
+        };
+
+        slides = enforceSupportLast([...slides, newSlide]);
+        saveSlides();
+        renderSlides();
+        showToast(`Custom Slide ${nextNum} ditambahkan. Support tetap di paling akhir.`);
+      }
+
+      // Submit form (Tambah / Edit Custom Slide)
       slideFormEl.addEventListener("submit", function (e) {
         e.preventDefault();
 
         const idVal = editingIdEl.value.trim();
         const typeVal = slideTypeEl.value;
-        const titleVal = slideTitleEl.value.trim() || (typeVal === "support" ? "Support" : "Custom Slide");
+        const rawTitle = slideTitleEl.value.trim();
+        const titleVal = rawTitle || (typeVal === "support" ? "Support" : "Custom Slide");
         const subtitleVal = slideSubtitleEl.value.trim();
+        const animationVal = slideAnimationEl.value;
         const buttonTextVal = slideButtonTextEl.value.trim();
         const targetVal = slideTargetEl.value.trim();
 
-        const finalMediaType = slideMediaTypeEl.value;
+        const finalMediaType = draftMedia.mediaSrc ? draftMedia.mediaType : "none";
         const finalMediaSrc = finalMediaType === "none" ? "" : draftMedia.mediaSrc;
         const finalMediaName = finalMediaType === "none" ? "" : draftMedia.mediaName;
-
-        if (!titleVal) {
-          showToast("Judul slide wajib diisi.");
-          return;
-        }
 
         if (idVal) {
           slides = slides.map((item) => {
@@ -1108,6 +1306,7 @@
                 type: typeVal,
                 title: titleVal,
                 subtitle: subtitleVal,
+                animation: animationVal,
                 buttonText: buttonTextVal,
                 target: targetVal,
                 mediaType: finalMediaType,
@@ -1122,16 +1321,17 @@
           saveSlides();
           renderSlides();
           resetForm();
-          showToast("Slide berhasil diedit. Support tetap di urutan paling akhir.");
+          showToast("Perubahan custom slide disimpan. Support tetap di urutan akhir.");
         } else {
           const newSlide = {
             id:
               typeVal === "support"
-                ? `custom-slide-support-${Date.now()}`
+                ? `custom-slot-support-${Date.now()}`
                 : `custom-slide-${Date.now()}`,
             type: typeVal,
             title: titleVal,
             subtitle: subtitleVal,
+            animation: animationVal,
             buttonText: buttonTextVal,
             target: targetVal,
             mediaType: finalMediaType,
@@ -1144,13 +1344,13 @@
           saveSlides();
           renderSlides();
           resetForm();
-          showToast(`Slide "${titleVal}" ditambahkan. Support tetap di urutan paling akhir.`);
+          showToast(`Custom slide "${titleVal}" ditambahkan. Support tetap di urutan akhir.`);
         }
       });
 
       btnCancelEditEl.addEventListener("click", resetForm);
 
-      // Delegasi Aksi Kartu Slide
+      // Aksi di daftar slide
       slideListEl.addEventListener("click", function (e) {
         const btn = e.target.closest("button[data-action]");
         if (!btn) return;
@@ -1182,9 +1382,10 @@
           slideTypeEl.value = isSupportSlide(targetSlide) ? "support" : targetSlide.type || "custom";
           slideTitleEl.value = targetSlide.title || "";
           slideSubtitleEl.value = targetSlide.subtitle || "";
+          slideAnimationEl.value = targetSlide.animation || "none";
           slideButtonTextEl.value = targetSlide.buttonText || "";
           slideTargetEl.value = targetSlide.target || "";
-          slideMediaFileEl.value = "";
+          clearGalleryInputs();
 
           const mType = targetSlide.mediaSrc ? targetSlide.mediaType || "image" : "none";
           slideMediaTypeEl.value = mType;
@@ -1200,31 +1401,30 @@
           };
           renderFormMediaPreview();
 
-          formTitleEl.textContent = `Edit Custom Slide: ${targetSlide.title}`;
-          btnSubmitFormEl.textContent = "Update Custom Slide";
+          formTitleEl.textContent = `Edit: ${targetSlide.title || "Custom Slide"}`;
+          btnSubmitFormEl.textContent = "Simpan Perubahan Slide";
           btnCancelEditEl.style.display = "inline-flex";
-          slideTitleEl.focus();
-          showToast(`Mode edit aktif untuk "${targetSlide.title}".`);
+          slideFormEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast(`Mengedit "${targetSlide.title || "Custom Slide"}".`);
         } else if (action === "delete") {
           if (isSupportSlide(slides[idx])) {
-            showToast("Slide Support tidak dapat dihapus.");
+            showToast("Slide Support selalu dipertahankan di posisi akhir.");
             return;
           }
-          const removedTitle = slides[idx].title;
+          const removedTitle = slides[idx].title || "Custom Slide";
           slides = slides.filter((s) => s.id !== id);
           slides = enforceSupportLast(slides);
           saveSlides();
           renderSlides();
           if (editingIdEl.value === id) resetForm();
-          showToast(`Slide "${removedTitle}" dihapus.`);
+          showToast(`"${removedTitle}" dihapus.`);
         }
       });
 
-      // Tombol Cepat Tambah Slide Kirim File Admin
       document.getElementById("btnQuickSendFile").addEventListener("click", addSendFileAdminSlide);
       document.getElementById("btnQuickSendFileForm").addEventListener("click", addSendFileAdminSlide);
+      document.getElementById("btnNewCustomSlide").addEventListener("click", addBlankCustomSlide);
 
-      // Paksa Support ke Akhir
       document.getElementById("btnEnforceOrder").addEventListener("click", function () {
         slides = enforceSupportLast(slides);
         saveSlides();
@@ -1232,16 +1432,14 @@
         showToast("Slide Support dipastikan berada di urutan paling akhir.");
       });
 
-      // Reset Default
       document.getElementById("btnResetDefault").addEventListener("click", function () {
-        slides = enforceSupportLast(DEFAULT_SLIDES);
+        slides = enforceSupportLast(INITIAL_CUSTOM_SLIDES);
         saveSlides();
         resetForm();
         renderSlides();
-        showToast("Daftar custom slide direset ke awal.");
+        showToast("Custom slide dikosongkan ke slot awal.");
       });
 
-      // Export JSON
       document.getElementById("btnExportJson").addEventListener("click", function () {
         const ordered = enforceSupportLast(slides);
         const blob = new Blob([JSON.stringify(ordered, null, 2)], { type: "application/json" });
@@ -1256,7 +1454,6 @@
         showToast("File JSON slide berhasil diunduh.");
       });
 
-      // Salin JSON
       document.getElementById("btnCopyJson").addEventListener("click", function () {
         const text = jsonOutputEl.textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1269,7 +1466,6 @@
         }
       });
 
-      // Inisialisasi
       loadSlides();
       saveSlides();
       renderSlides();
