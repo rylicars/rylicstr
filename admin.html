@@ -3,1216 +3,1541 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYLIC STR — Pengaturan Slide, Link Sosmed & Keamanan Admin</title>
+  <title>Admin Studio — RYLIC STORE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-base: #07131f;
-      --bg-grad-1: #0b2436;
-      --bg-grad-2: #081826;
-      --card-glass: rgba(14, 34, 52, 0.72);
-      --item-glass: rgba(9, 23, 37, 0.85);
-      --input-bg: rgba(7, 18, 30, 0.9);
-      --border-glass: rgba(94, 179, 214, 0.24);
-      --border-focus: #38bdf8;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --btn-edit-bg: rgba(14, 165, 233, 0.2);
-      --btn-edit-border: rgba(56, 189, 248, 0.45);
-      --btn-del-bg: rgba(244, 63, 94, 0.18);
-      --btn-del-border: rgba(244, 63, 94, 0.42);
-    }
-
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, var(--bg-grad-1), var(--bg-grad-2) 55%, var(--bg-base));
-      color: var(--text-main);
+    html, body {
+      background-color: #060b16;
+      color: #f8fafc;
       min-height: 100vh;
-      padding: 18px 14px 52px;
-      line-height: 1.45;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .wrapper {
-      max-width: 540px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .glass-card {
-      background: var(--card-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-glass);
-      border-radius: 18px;
-      padding: 18px 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .section-heading {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #e2e8f0;
-      margin-bottom: 4px;
-    }
-
-    .section-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .label-row label {
-      margin-bottom: 0;
-    }
-
-    .char-counter {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #38bdf8;
-    }
-
-    .char-counter.limit-near {
-      color: #fbbf24;
-    }
-
-    .char-counter.limit-max {
-      color: #f87171;
-    }
-
-    input[type="text"],
-    input[type="url"],
-    input[type="password"],
-    textarea,
-    select {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 12px;
-      padding: 11px 13px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.86rem;
-      outline: none;
-      transition: border-color 0.18s ease;
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: #64748b;
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
-      border-color: var(--border-focus);
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .gallery-upload-box {
-      background: rgba(6, 17, 28, 0.75);
-      border: 1.5px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 13px;
-    }
-
-    .gallery-btn-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn-gallery-pick {
-      flex: 1;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(20, 184, 166, 0.28));
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #e0f2fe;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: opacity 0.18s ease;
-    }
-
-    .btn-gallery-pick:hover {
-      opacity: 0.9;
-    }
-
-    .btn-clear-media {
-      background: var(--btn-del-bg);
-      border: 1px solid var(--btn-del-border);
-      color: #fda4af;
-      border-radius: 10px;
-      padding: 10px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-    }
-
-    .btn-clear-media.visible {
-      display: inline-block;
-    }
-
-    .gallery-hint {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .media-preview-wrap {
-      margin-top: 10px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: #040b14;
-      display: none;
-    }
-
-    .media-preview-wrap.active {
-      display: block;
-    }
-
-    .media-preview-wrap img,
-    .media-preview-wrap video {
-      width: 100%;
-      max-height: 185px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .media-preview-name {
-      font-size: 0.72rem;
-      color: #7dd3fc;
-      padding: 6px 10px;
-      background: rgba(10, 25, 41, 0.92);
-      word-break: break-all;
-    }
-
-    .slide-target-selector {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 6px;
-    }
-
-    .slide-pill-btn {
-      background: rgba(9, 23, 37, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      color: #cbd5e1;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .slide-pill-btn.active {
-      background: rgba(14, 165, 233, 0.26);
-      border-color: #38bdf8;
-      color: #e0f2fe;
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
-    }
-
-    .btn-secondary-bar {
-      width: 100%;
-      background: rgba(20, 75, 102, 0.55);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: #e0f2fe;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.16s ease;
-    }
-
-    .btn-secondary-bar:hover {
-      background: rgba(25, 92, 124, 0.72);
-    }
-
-    .btn-cancel-edit {
-      width: 100%;
-      margin-top: 8px;
-      background: rgba(148, 163, 184, 0.14);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 12px;
-      padding: 10px 14px;
-      color: #cbd5e1;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
-    }
-
-    .btn-cancel-edit.visible {
-      display: block;
-    }
-
-    .slide-list,
-    .link-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .link-list {
-      margin-top: 14px;
-    }
-
-    .slide-item-card,
-    .link-item-card {
-      background: var(--item-glass);
-      border: 1px solid rgba(94, 179, 214, 0.22);
-      border-radius: 14px;
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 11px;
-    }
-
-    .slide-item-card.support-locked {
-      opacity: 0.72;
-      border-style: dashed;
-    }
-
-    .slide-thumb {
-      width: 52px;
-      height: 52px;
-      border-radius: 11px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #0f2942, #164e63);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: #7dd3fc;
-      text-align: center;
-    }
-
-    .slide-thumb img,
-    .slide-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .slide-info,
-    .link-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .slide-item-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #f8fafc;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .slide-item-bio {
-      font-size: 0.77rem;
-      color: #cbd5e1;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-top: 2px;
-    }
-
-    .slide-item-meta {
-      font-size: 0.7rem;
-      color: #38bdf8;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .support-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #94a3b8;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 9px;
-      padding: 6px 10px;
-      flex-shrink: 0;
-    }
-
-    .link-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-
-    .link-icon-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      font-size: 0.74rem;
-      flex-shrink: 0;
-    }
-
-    .link-slide-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #38bdf8;
-      background: rgba(14, 165, 233, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 999px;
-      padding: 2px 8px;
-    }
-
-    .link-url-text {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .slide-item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-row-edit {
-      background: var(--btn-edit-bg);
-      border: 1px solid var(--btn-edit-border);
-      color: #7dd3fc;
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-row-del {
-      background: var(--btn-del-bg);
-      border: 1px solid var(--btn-del-border);
-      color: #fda4af;
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-save-all {
-      width: 100%;
-      background: linear-gradient(90deg, #10b981, #22c55e);
-      border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      color: #042117;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.3);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-save-all:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
-    }
-
-    .toast {
+    .ambient-bg {
       position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      background: rgba(8, 24, 38, 0.96);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      opacity: 0;
+      top: -5%;
+      left: -5%;
+      width: 110vw;
+      height: 110vh;
+      z-index: 0;
+      overflow: hidden;
       pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 999;
-      text-align: center;
-      max-width: 90vw;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.18) 0%, transparent 54%),
+        linear-gradient(160deg, #060b16 0%, #091326 48%, #070d1b 100%);
+      transform: translateZ(0);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.36;
+      transform: translateZ(0);
     }
 
-    footer {
-      text-align: center;
-      font-size: 0.75rem;
-      color: #64748b;
-      margin-top: 4px;
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.72), rgba(37, 99, 235, 0));
+      top: -50px;
+      left: -45px;
+    }
+
+    .orb-2 {
+      width: 310px;
+      height: 310px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.62), rgba(99, 102, 241, 0));
+      bottom: 6%;
+      right: -70px;
+    }
+
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(186, 230, 253, 0.06) 50%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+      backdrop-filter: blur(12px) saturate(130%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 10px 24px -10px rgba(2, 8, 23, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42);
+      transform: translateZ(0);
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      pointer-events: none;
+    }
+
+    .liquid-card {
+      position: relative;
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(186, 230, 253, 0.05) 55%,
+        rgba(255, 255, 255, 0.025) 100%
+      );
+      backdrop-filter: blur(10px) saturate(125%);
+      -webkit-backdrop-filter: blur(10px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top-color: rgba(255, 255, 255, 0.38);
+      box-shadow:
+        0 8px 20px -10px rgba(2, 8, 23, 0.42),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.38);
+      transform: translateZ(0);
+      overflow: hidden;
+    }
+
+    .liquid-input {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .liquid-input:focus {
+      outline: none;
+      border-color: #7dd3fc;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .view-animate {
+      animation: viewReveal 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body>
-  <div class="wrapper">
-    <!-- SECTION 1: DAFTAR PENGATURAN SLIDE (Semua Slide Kecuali Slide Support) -->
-    <section class="glass-card">
-      <div class="section-heading">PENGATURAN SLIDE DI HALAMAN UTAMA</div>
-      <p class="section-sub">Atur semua slide yang ada (kecuali <strong>Slide Support</strong>). Klik <strong>Edit</strong> untuk mengubah bio (maks. 250 huruf), judul opsional, atau upload animasi/video/foto banner dari galeri.</p>
+<body class="antialiased selection:bg-sky-300/30 selection:text-white">
 
-      <div class="slide-list" id="slideListContainer"></div>
-    </section>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
 
-    <!-- SECTION 2: FORM CUSTOM SLIDE (Upload Galeri Animasi/Video/Foto, Judul Opsional & Bio Max 250 Huruf) -->
-    <section class="glass-card" id="editorSection">
-      <div class="section-heading" id="formHeading">CUSTOM SLIDE (TAMBAH / EDIT)</div>
-      <p class="section-sub">Judul bersifat opsional. Isi bio/kalimat di slide dibatasi maksimal <strong>250 huruf</strong>. Bisa upload animasi logo, video singkat, atau foto banner dari galeri.</p>
+  <!-- LOGIN GATE ADMIN -->
+  <div id="adminLoginGate" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="liquid-glass w-full max-w-xs rounded-3xl p-6 text-center border border-white/30">
+      <div class="w-12 h-12 rounded-2xl bg-sky-400/25 border border-sky-200/40 flex items-center justify-center mx-auto mb-3 text-sky-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h1 class="text-base font-extrabold text-white mb-1">Akses Admin Studio</h1>
+      <p class="text-xs text-slate-200/85 mb-4">Masukkan PIN khusus untuk membuka panel admin</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="10" placeholder="••••••"
+             onkeydown="if(event.key==='Enter') verifyPin()"
+             class="w-full liquid-input rounded-2xl px-4 py-3 text-center text-lg font-bold tracking-widest mb-3" />
+      <p id="pinError" class="hidden text-xs text-rose-300 mb-3">PIN salah! Coba lagi.</p>
+      <div class="flex gap-2">
+        <a href="index.html" class="flex-1 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-xs font-semibold text-slate-200 flex items-center justify-center">← Ke Web</a>
+        <button type="button" onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-bold text-white">Masuk</button>
+      </div>
+    </div>
+  </div>
 
-      <form id="customSlideForm">
-        <input type="hidden" id="editSlideId" value="" />
+  <!-- MAIN ADMIN PANEL -->
+  <div id="adminMainWrapper" class="hidden relative z-10 max-w-2xl mx-auto px-4 pt-5 pb-16">
 
-        <!-- Upload dari Galeri -->
-        <div class="gallery-upload-box">
-          <div class="label-row" style="margin-bottom: 7px;">
-            <label>Upload dari Galeri (Animasi / Video Singkat / Foto Banner)</label>
+    <!-- Top Header -->
+    <header class="liquid-glass rounded-3xl px-4 py-3 mb-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-white/25 via-sky-300/25 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] overflow-hidden shrink-0">
+          <span id="brandLogoFallback" class="font-extrabold text-base tracking-tight bg-gradient-to-br from-white to-sky-100 bg-clip-text text-transparent">R</span>
+          <img id="brandLogoImg" src="" alt="Logo R" class="hidden w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="storeTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight text-white truncate">RYLIC STORE</h1>
+            <span id="syncStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 shrink-0">
+              Admin Mode
+            </span>
           </div>
-          <input type="file" id="galleryInput" accept="image/*,video/*" style="display: none;" />
-          <div class="gallery-btn-row">
-            <button type="button" class="btn-gallery-pick" id="btnPickGallery">
-              Pilih Media dari Galeri (Animasi / Video / Foto)
+          <p id="storeDomainDisplay" class="text-[11px] text-sky-100/80 font-medium truncate">rylicstr.vercel.app</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition">
+          Lihat Web ↗
+        </a>
+        <button onclick="logoutAdmin()" class="px-3 py-2 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/35 text-rose-100 text-xs font-bold transition">
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <section class="view-animate space-y-4">
+      <div class="liquid-glass rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3 border border-sky-300/35">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-400/20 border border-sky-200/40 text-sky-200 mb-1">
+            Admin Studio Terpisah
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">Custom Panel RYLIC STORE</h2>
+          <p class="text-[11px] text-sky-100/80">Terpisah dari index.html agar web pengunjung super ringan</p>
+        </div>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="liquid-glass rounded-2xl p-1.5 flex gap-2">
+        <button id="tabBtnItems" onclick="switchAdminTab('items')" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-sky-500/35 border border-sky-300/50 text-white transition">
+          1. Layanan &amp; Paket
+        </button>
+        <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 transition">
+          2. Slide, Promo &amp; Pengaturan
+        </button>
+      </div>
+
+      <!-- TAB 1: LAYANAN & PAKET -->
+      <div id="adminTabItems" class="space-y-4">
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 id="formItemHeading" class="text-xs font-extrabold uppercase tracking-wider text-sky-200">+ Tambah Layanan Utama</h3>
+            <button id="cancelEditItemBtn" type="button" onclick="resetItemForm()" class="hidden text-[11px] font-semibold text-rose-200 underline">Batal Edit</button>
+          </div>
+
+          <input type="hidden" id="editItemId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Judul Kartu Utama</label>
+              <input id="itemTitleInput" type="text" placeholder="Contoh: Suntik Like FF" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Subjudul / Tagline Kartu</label>
+              <input id="itemSubInput" type="text" placeholder="Contoh: Aman No Banned • Proses Bertahap" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Kategori</label>
+              <input id="itemCatInput" type="text" placeholder="Contoh: Gaming / Editing" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Jika Kartu Utama Diklik</label>
+              <select id="itemActionInput" onchange="toggleActionFields()" class="w-full liquid-input rounded-xl px-3 py-2 text-xs">
+                <option value="packages">Buka Halaman Daftar Paket (Pricelist)</option>
+                <option value="whatsapp">Langsung Pesan ke WhatsApp</option>
+                <option value="link">Buka Link Web / YT Lain</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="externalUrlWrapper" class="hidden">
+            <label class="block text-[11px] font-semibold text-sky-200 mb-1">Alamat URL Tujuan</label>
+            <input id="itemUrlInput" type="url" placeholder="https://..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+
+          <!-- Foto Sampul Kartu: Hanya dari Galeri -->
+          <div class="pt-1">
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1.5">Foto Sampul Kartu Utama (Khusus Galeri)</label>
+            <div class="flex items-center gap-3">
+              <img id="coverPreviewImg" src="" alt="Preview" class="w-24 h-24 rounded-2xl object-cover border border-white/25 bg-slate-900 shrink-0" />
+              <div class="flex-1 w-full space-y-1.5">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-300/40 text-xs font-bold text-white cursor-pointer transition">
+                  <span>Pilih Foto dari Galeri</span>
+                  <input type="file" accept="image/*" onchange="handleCoverUpload(event)" class="hidden" />
+                </label>
+                <p class="text-[10px] text-slate-300">Pilih langsung foto sampul dari galeri perangkat.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Builder -->
+          <div id="packagesBuilderWrapper" class="pt-3 border-t border-white/15 space-y-3">
+            <div>
+              <h4 class="text-xs font-extrabold text-amber-200">Daftar Paket di Dalam Layanan Ini</h4>
+              <p class="text-[10px] text-slate-300">Ketik badge, judul paket, harga, dan rincian (1 baris = 1 poin)</p>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-900/55 border border-amber-300/30 space-y-2.5">
+              <input type="hidden" id="editPkgIndex" value="-1" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-200 mb-1">Label Tier (Badge)</label>
+                  <input id="pkgBadgeInput" type="text" placeholder="★ PAKET BIASA" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-200 mb-1">Judul Paket</label>
+                  <input id="pkgTitleInput" type="text" placeholder="3.500 LIKE" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-200 mb-1">Harga</label>
+                  <input id="pkgPriceInput" type="text" placeholder="Rp 60.000" class="w-full liquid-input rounded-lg px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-200 mb-1">Keterangan / Poin Rincian</label>
+                <textarea id="pkgFeaturesInput" rows="4" placeholder="Estimasi proses pengiriman ± 3 Hari&#10;Aman No Banned • Proses Bertahap" class="w-full liquid-input rounded-lg px-3 py-2 text-xs leading-relaxed"></textarea>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="saveDraftPackage()" class="flex-1 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-300/40 text-xs font-bold text-amber-100 transition">
+                  + Simpan Paket ke Daftar
+                </button>
+                <button type="button" id="cancelDraftPkgBtn" onclick="resetDraftPackageForm()" class="hidden px-3 py-2 rounded-xl bg-white/15 text-xs text-slate-200">
+                  Batal
+                </button>
+              </div>
+            </div>
+
+            <div id="draftPackagesList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+
+          <button type="button" onclick="saveCatalogItem()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-xs font-extrabold text-white shadow-lg transition">
+            Simpan Kartu Layanan Ini
+          </button>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-200 mb-3">Daftar Kartu Layanan di Halaman Utama</h3>
+          <div id="adminItemsList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SLIDE, PROMO, LOGO R & PENGATURAN -->
+      <div id="adminTabSettings" class="hidden space-y-4">
+        <!-- Promo Per Waktu -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 border border-amber-300/40">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Promo Per Waktu</h3>
+              <p class="text-[11px] text-slate-200/85 mt-0.5">
+                Muncul otomatis saat waktu sekarang berada di antara Mulai &amp; Berakhir.
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="setPromoEnabled" type="checkbox" class="sr-only peer" />
+              <div class="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Badge Promo</label>
+              <input id="setPromoBadge" type="text" placeholder="Contoh: FLASH SALE" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-200 mb-1">Judul Promo</label>
+              <input id="setPromoTitle" type="text" placeholder="Contoh: Promo Spesial Hari Ini" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Keterangan Promo</label>
+            <input id="setPromoDesc" type="text" placeholder="Contoh: Berlaku untuk paket layanan pilihan" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-200 mb-1">Waktu Mulai</label>
+              <input id="setPromoStartAt" type="datetime-local" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-rose-200 mb-1">Waktu Berakhir</label>
+              <input id="setPromoEndAt" type="datetime-local" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PENGATURAN SLIDE DI HALAMAN UTAMA -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 border border-sky-300/35">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Pengaturan Slide di Halaman Utama</h3>
+            <p class="text-[11px] text-slate-200/85 mt-0.5">
+              Atur semua slide yang ada maupun slide baru ke depannya (kecuali <strong>Slide Support</strong>). Klik <strong>Edit</strong> untuk mengubah bio (maks. 250 huruf), judul opsional, atau upload media dari galeri.
+            </p>
+          </div>
+          <div id="slideListContainer" class="space-y-2.5"></div>
+        </div>
+
+        <!-- FORM CUSTOM SLIDE -->
+        <div id="slideEditorSection" class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 border border-teal-300/35">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="slideFormHeading" class="text-xs font-extrabold uppercase tracking-wider text-teal-200">+ Custom Slide (Tambah / Edit)</h3>
+              <p class="text-[10px] text-slate-300 mt-0.5">Judul opsional, isi bio maksimal 250 huruf, dan bisa upload foto/animasi GIF/video singkat dari galeri.</p>
+            </div>
+            <button id="cancelSlideEditBtn" type="button" onclick="resetSlideEditorForm()" class="hidden text-[11px] font-semibold text-rose-200 underline shrink-0">Batal Edit</button>
+          </div>
+
+          <input type="hidden" id="editSlideId" value="" />
+
+          <div class="p-3 rounded-2xl bg-slate-900/55 border border-dashed border-sky-300/45 space-y-2">
+            <label class="block text-[11px] font-semibold text-sky-200">Upload dari Galeri (Animasi / Video Singkat / Foto Banner)</label>
+            <input type="file" id="slideGalleryInput" accept="image/*,video/*" onchange="handleSlideGalleryUpload(event)" class="hidden" />
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="document.getElementById('slideGalleryInput').click()" class="flex-1 py-2 px-3 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-300/45 text-xs font-bold text-white transition">
+                Pilih Media dari Galeri
+              </button>
+              <button type="button" id="clearSlideMediaBtn" onclick="clearSlideMedia()" class="hidden py-2 px-3 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-300/45 text-xs font-bold text-rose-200 transition">
+                Hapus
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-300">Mendukung animasi GIF, video singkat (MP4/WEBM), dan foto banner dari galeri perangkat.</p>
+            <div id="slideMediaPreviewWrap" class="hidden rounded-xl overflow-hidden border border-white/20 bg-slate-950"></div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Judul Slide (Opsional / Tidak Wajib)</label>
+            <input id="slideEditorTitleInput" type="text" placeholder="Boleh dikosongkan jika tidak ingin memakai judul" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-semibold text-slate-200">Isi Bio / Kalimat di Slide</label>
+              <span id="slideBioCounter" class="text-[11px] font-extrabold text-sky-300">0 / 250</span>
+            </div>
+            <textarea id="slideEditorBioInput" rows="3" maxlength="250" oninput="updateSlideBioCounter()" placeholder="Tulis kalimat / bio slide di sini (maksimal 250 huruf)..." class="w-full liquid-input rounded-xl px-3 py-2 text-xs leading-relaxed"></textarea>
+          </div>
+
+          <button type="button" id="submitSlideEditorBtn" onclick="saveSlideFromEditor()" class="w-full py-2.5 rounded-xl bg-teal-500/30 hover:bg-teal-500/40 border border-teal-300/45 text-xs font-extrabold text-white transition">
+            + Tambah Custom Slide Baru
+          </button>
+        </div>
+
+        <!-- Custom Upload Foto Galeri untuk Logo R -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 border border-sky-300/35">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Custom Foto Galeri untuk Logo "R"</h3>
+            <p class="text-[11px] text-slate-200/85 mt-0.5">
+              Upload foto dari galeri untuk mengganti kotak logo <strong>R</strong> di header web utama, atau kembalikan ke huruf <strong>R</strong>.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-900/55 border border-white/15">
+            <div id="logoRPreviewBox" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-white/25 via-sky-300/25 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] overflow-hidden shrink-0">
+              <span id="logoRFallbackText" class="font-extrabold text-2xl tracking-tight bg-gradient-to-br from-white to-sky-100 bg-clip-text text-transparent">R</span>
+              <img id="logoRUploadedImg" src="" alt="Logo R" class="hidden w-full h-full object-cover" />
+            </div>
+
+            <div class="flex-1 space-y-2 min-w-0">
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 border border-sky-300/45 text-xs font-bold text-white cursor-pointer transition">
+                  <span>Pilih Foto Galeri</span>
+                  <input id="logoRGalleryInput" type="file" accept="image/*" onchange="handleLogoRUpload(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="resetLogoRToDefault()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-slate-200 transition">
+                  Pakai Huruf R
+                </button>
+              </div>
+              <p id="logoRStatusHint" class="text-[10px] text-slate-300">Status: Menggunakan emblem huruf R default</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistik Pengunjung -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 border border-sky-300/30">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-3">Statistik Pengunjung</h3>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="liquid-card rounded-2xl p-3">
+              <p class="text-[11px] text-slate-300">Hari Ini</p>
+              <p id="statDailyVisitors" class="text-xl font-extrabold text-white mt-0.5">0</p>
+            </div>
+            <div class="liquid-card rounded-2xl p-3">
+              <p class="text-[11px] text-slate-300">Bulan Ini</p>
+              <p id="statMonthlyVisitors" class="text-xl font-extrabold text-emerald-200 mt-0.5">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Maintenance -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 border border-amber-300/35 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Mode Maintenance</h3>
+            <p class="text-[11px] text-slate-200/85 mt-0.5">
+              Aktifkan untuk menampilkan layar pembaruan sistem kepada pengunjung web utama.
+            </p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="setMaintenanceMode" type="checkbox" class="sr-only peer" />
+            <div class="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+          </label>
+        </div>
+
+        <!-- Identitas Toko & WA -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-200">Identitas Toko &amp; WhatsApp</h3>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Nama Toko</label>
+            <input id="setStoreName" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">Teks Domain / Tagline Kecil</label>
+            <input id="setStoreDomain" type="text" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-emerald-200 mb-1">Nomor WhatsApp Admin (Awali 628...)</label>
+            <input id="setWaNumber" type="text" placeholder="6281234567890" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <!-- Custom Link Sosmed -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3 border border-emerald-300/35">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-200">Custom Link Sosmed (Semua Slide)</h3>
+            <p class="text-[10px] text-slate-300 mt-0.5">Pilih mau ditaruh di slide mana atau slide keberapa. Link bernama "Support" juga otomatis dipakai tombol SUPPORT di Slide Support.</p>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-900/50 border border-white/15 space-y-2.5">
+            <div>
+              <label class="block text-[10px] font-semibold text-sky-200 mb-1.5">Mau Ditaruh di Slide Mana / Slide Keberapa?</label>
+              <div id="linkSlideTargetPills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-200 mb-1">Alamat Link (URL)</label>
+              <input id="newLinkUrl" type="url" placeholder="https://tiktok.com/@..." class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-200 mb-1">Nama Tombol</label>
+              <input id="newLinkLabel" type="text" placeholder="Contoh: TikTok / Saluran WA / Support" class="w-full liquid-input rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <button type="button" onclick="addCustomLink()" class="w-full py-2 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 border border-sky-300/45 text-xs font-bold text-white transition">
+              + Tambah Link Ini
             </button>
-            <button type="button" class="btn-clear-media" id="btnClearMedia">Hapus</button>
           </div>
-          <div class="gallery-hint">Mendukung animasi GIF, video singkat (MP4/WEBM), dan foto banner dari galeri perangkat.</div>
-          <div class="media-preview-wrap" id="mediaPreviewWrap"></div>
+
+          <div id="customLinksAdminList" class="space-y-2"></div>
         </div>
 
-        <!-- Judul Slide (Tidak Wajib / Opsional) -->
-        <div class="form-group">
-          <label for="slideTitle">Judul Slide (Opsional / Tidak Wajib)</label>
-          <input
-            type="text"
-            id="slideTitle"
-            placeholder="Boleh dikosongkan jika tidak ingin memakai judul"
-          />
-        </div>
-
-        <!-- Ruang Ketik Bio / Kalimat di Slide (Max 250 Huruf) -->
-        <div class="form-group">
-          <div class="label-row">
-            <label for="slideBio">Isi Bio / Kalimat di Slide</label>
-            <span class="char-counter" id="bioCounter">0 / 250</span>
+        <!-- PIN Admin -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Keamanan PIN Admin</h3>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-200 mb-1">PIN Admin (Default: 021982)</label>
+            <input id="setAdminPin" type="text" maxlength="10" class="w-full liquid-input rounded-xl px-3 py-2 text-xs" />
           </div>
-          <textarea
-            id="slideBio"
-            maxlength="250"
-            placeholder="Tulis kalimat / bio slide di sini (maksimal 250 huruf)..."
-          ></textarea>
         </div>
 
-        <button type="submit" class="btn-secondary-bar" id="btnSubmitSlide">
-          + Tambah Custom Slide Baru
+        <button type="button" onclick="saveStoreSettings()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-xs font-extrabold text-white shadow-lg transition">
+          Simpan Pengaturan, Slide &amp; Promo
         </button>
-        <button type="button" class="btn-cancel-edit" id="btnCancelEdit">
-          Batal Edit
-        </button>
-      </form>
-    </section>
-
-    <!-- SECTION 3: CUSTOM LINK SOSMED (Pilih Target Slide Mana Saja) -->
-    <section class="glass-card">
-      <div class="section-heading">CUSTOM LINK SOSMED &amp; SUPPORT</div>
-      <p class="section-sub">Pilih di slide mana link sosmed ingin ditempatkan (mendukung semua slide yang ada maupun slide baru, serta otomatis dipakai tombol SUPPORT).</p>
-
-      <form id="customLinkForm">
-        <div class="form-group">
-          <label>Pilih Target Slide untuk Link Sosmed Ini</label>
-          <div class="slide-target-selector" id="slideTargetSelector"></div>
-          <select id="linkTargetSlideSelect" style="display: none;"></select>
-        </div>
-
-        <div class="form-group">
-          <label for="linkUrlInput">Alamat Link (URL)</label>
-          <input
-            type="text"
-            id="linkUrlInput"
-            placeholder="https://tiktok.com/@..."
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="linkLabelInput">Nama Tombol</label>
-          <input
-            type="text"
-            id="linkLabelInput"
-            placeholder="Contoh: TikTok / Saluran WA / Support"
-            required
-          />
-        </div>
-
-        <button type="submit" class="btn-secondary-bar">
-          + Tambah Link Ini
-        </button>
-      </form>
-
-      <div class="link-list" id="linkListContainer"></div>
-    </section>
-
-    <!-- SECTION 4: KEAMANAN PIN ADMIN -->
-    <section class="glass-card">
-      <div class="section-heading">KEAMANAN PIN ADMIN</div>
-      <div class="form-group" style="margin-top: 10px; margin-bottom: 0;">
-        <label for="adminPinInput">PIN Admin (Default: 021982)</label>
-        <input
-          type="text"
-          id="adminPinInput"
-          value="021982"
-          placeholder="Masukkan PIN Admin"
-        />
       </div>
     </section>
 
-    <!-- TOMBOL SIMPAN UTAMA -->
-    <button type="button" class="btn-save-all" id="btnSaveAllSettings">
-      Simpan Pengaturan, Slide &amp; Promo
-    </button>
-
-    <footer>&copy; 2026 RYLIC STR &bull; All Rights Reserved</footer>
+    <footer class="mt-10 text-center text-[11px] text-slate-300/80">
+      <p>© <span id="yearNow"></span> <span id="footerStoreName">RYLIC STORE</span> • Admin Panel</p>
+    </footer>
   </div>
 
-  <div class="toast" id="toast"></div>
-
   <script>
-    (function () {
-      const STORAGE_SLIDES_KEY = "rylic_str_slides_v4";
-      const STORAGE_LINKS_KEY = "rylic_str_links_v4";
-      const STORAGE_PIN_KEY = "rylic_str_admin_pin_v4";
-      const MAX_BIO_CHARS = 250;
+    const SUPABASE_URL = 'https://wsihnsojnhbdkxmyoylr.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_muqXDC0jyMxjfWztGV3Rhw_wF_LNg0l';
+    const SUPABASE_TABLE = 'store_config';
+    const SUPABASE_ROW_ID = 'main';
+    const STORAGE_KEY = 'rylic_store_v6_data';
+    const ADMIN_AUTH_SESSION_KEY = 'rylic_admin_authenticated';
+    const DEFAULT_PIN = '021982';
+    const MAX_SLIDE_BIO = 250;
 
-      const DEFAULT_SLIDES = [
-        {
-          id: "slide-1",
-          title: "RYLIC STR",
-          bio: "Everything You Need, In One Place. Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya.",
-          mediaType: "none",
-          mediaSrc: "",
-          mediaName: "",
-          isSupport: false
-        },
-        {
-          id: "slide-2",
-          title: "",
-          bio: "Jangan lupa follow sosial media resmi RYLIC STR untuk info promo & update terbaru.",
-          mediaType: "none",
-          mediaSrc: "",
-          mediaName: "",
-          isSupport: false
-        },
-        {
-          id: "slide-support",
-          title: "SUPPORT",
-          bio: "Terima kasih sudah menjadi bagian dari RYLIC STR",
-          mediaType: "none",
-          mediaSrc: "",
-          mediaName: "",
-          isSupport: true
-        }
-      ];
+    function escAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/'/g, '&#39;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
-      const DEFAULT_LINKS = [
-        {
-          id: "link-1",
-          name: "TIKTOK",
-          url: "https://tiktok.com/@rylic_ars",
-          targetSlideId: "slide-2"
-        },
-        {
-          id: "link-2",
-          name: "TIKTOK PARTNER",
-          url: "https://www.tiktok.com/@zall6018",
-          targetSlideId: "slide-2"
-        },
-        {
-          id: "link-3",
-          name: "YOUTUBE",
-          url: "https://youtube.com/@rylicars?si=Oox-OS30xM60c3UJ",
-          targetSlideId: "slide-2"
-        },
-        {
-          id: "link-4",
-          name: "DISCORD",
-          url: "https://discord.gg/FJpdxStjUZ",
-          targetSlideId: "slide-2"
-        },
-        {
-          id: "link-5",
-          name: "SALURAN WA",
-          url: "https://whatsapp.com/channel/0029Vb9J10OLtOjlWKF7t834",
-          targetSlideId: "slide-2"
-        },
-        {
-          id: "link-6",
-          name: "sociabuzz.com",
-          url: "https://sociabuzz.com/rylic_ars/tribe",
-          targetSlideId: "slide-2"
-        }
-      ];
+    function createGalleryPlaceholder(labelText = 'RYLIC STORE') {
+      const safe = String(labelText || 'RYLIC STORE').slice(0, 20);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="500" fill="url(#g)"/>
+        <rect x="30" y="30" width="440" height="440" rx="36" fill="rgba(255,255,255,0.03)" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
+        <text x="250" y="255" font-family="sans-serif" font-size="24" font-weight="800" fill="#e2e8f0" text-anchor="middle">${safe}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
 
-      let slides = [];
-      let links = [];
-      let selectedTargetSlideId = "slide-2";
-      let currentMedia = {
-        mediaType: "none",
-        mediaSrc: "",
-        mediaName: ""
-      };
-
-      const editorSectionEl = document.getElementById("editorSection");
-      const formHeadingEl = document.getElementById("formHeading");
-      const customSlideFormEl = document.getElementById("customSlideForm");
-      const editSlideIdEl = document.getElementById("editSlideId");
-      const galleryInputEl = document.getElementById("galleryInput");
-      const btnPickGalleryEl = document.getElementById("btnPickGallery");
-      const btnClearMediaEl = document.getElementById("btnClearMedia");
-      const mediaPreviewWrapEl = document.getElementById("mediaPreviewWrap");
-      const slideTitleEl = document.getElementById("slideTitle");
-      const slideBioEl = document.getElementById("slideBio");
-      const bioCounterEl = document.getElementById("bioCounter");
-      const btnSubmitSlideEl = document.getElementById("btnSubmitSlide");
-      const btnCancelEditEl = document.getElementById("btnCancelEdit");
-      const slideListContainerEl = document.getElementById("slideListContainer");
-
-      const slideTargetSelectorEl = document.getElementById("slideTargetSelector");
-      const linkTargetSlideSelectEl = document.getElementById("linkTargetSlideSelect");
-      const customLinkFormEl = document.getElementById("customLinkForm");
-      const linkUrlInputEl = document.getElementById("linkUrlInput");
-      const linkLabelInputEl = document.getElementById("linkLabelInput");
-      const linkListContainerEl = document.getElementById("linkListContainer");
-
-      const adminPinInputEl = document.getElementById("adminPinInput");
-      const btnSaveAllSettingsEl = document.getElementById("btnSaveAllSettings");
-      const toastEl = document.getElementById("toast");
-
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove("show");
-        }, 2500);
+    const DEFAULT_HERO_SLIDES = [
+      {
+        id: 'slide-1',
+        title: 'Everything You Need, In One Place',
+        bio: 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.',
+        mediaType: 'none',
+        mediaSrc: '',
+        mediaName: '',
+        isSupport: false
+      },
+      {
+        id: 'slide-2',
+        title: '',
+        bio: 'Jangan lupa follow',
+        mediaType: 'none',
+        mediaSrc: '',
+        mediaName: '',
+        isSupport: false
+      },
+      {
+        id: 'slide-support',
+        title: 'SUPPORT',
+        bio: 'Terima kasih sudah menjadi bagian dari RYLIC STR',
+        mediaType: 'none',
+        mediaSrc: '',
+        mediaName: '',
+        isSupport: true
       }
+    ];
 
-      function enforceSupportLast(list) {
-        const regular = [];
-        const support = [];
-        for (const item of list) {
-          if (item.isSupport || String(item.id).toLowerCase().includes("support")) {
-            support.push({ ...item, isSupport: true });
-          } else {
-            regular.push({ ...item, isSupport: false });
-          }
-        }
-        return [...regular, ...support];
-      }
-
-      function persistAll() {
-        slides = enforceSupportLast(slides);
-        try {
-          localStorage.setItem(STORAGE_SLIDES_KEY, JSON.stringify(slides));
-          localStorage.setItem(STORAGE_LINKS_KEY, JSON.stringify(links));
-          localStorage.setItem(STORAGE_PIN_KEY, adminPinInputEl.value.trim() || "021982");
-        } catch (e) {
-          showToast("Ukuran media galeri besar, tersimpan untuk sesi aktif ini.");
-        }
-      }
-
-      function loadAll() {
-        try {
-          const rawSlides = localStorage.getItem(STORAGE_SLIDES_KEY);
-          if (rawSlides) {
-            const parsed = JSON.parse(rawSlides);
-            slides = Array.isArray(parsed) && parsed.length > 0
-              ? enforceSupportLast(parsed)
-              : enforceSupportLast(DEFAULT_SLIDES);
-          } else {
-            slides = enforceSupportLast(DEFAULT_SLIDES);
-          }
-
-          const rawLinks = localStorage.getItem(STORAGE_LINKS_KEY);
-          if (rawLinks) {
-            const parsedLinks = JSON.parse(rawLinks);
-            links = Array.isArray(parsedLinks) ? parsedLinks : [...DEFAULT_LINKS];
-          } else {
-            links = [...DEFAULT_LINKS];
-          }
-
-          const savedPin = localStorage.getItem(STORAGE_PIN_KEY);
-          if (savedPin) {
-            adminPinInputEl.value = savedPin;
-          }
-        } catch (e) {
-          slides = enforceSupportLast(DEFAULT_SLIDES);
-          links = [...DEFAULT_LINKS];
-        }
-      }
-
-      function escapeHtml(text) {
-        return String(text || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
-      }
-
-      function getLinkBadgeIcon(name, url) {
-        const lower = (name + " " + url).toLowerCase();
-        if (lower.includes("tiktok")) return "♪";
-        if (lower.includes("youtube") || lower.includes("youtu.be")) return "▶";
-        if (lower.includes("whatsapp") || lower.includes("wa")) return "✆";
-        if (lower.includes("discord")) return "◈";
-        return "🔗";
-      }
-
-      function getSlideLabelById(targetId) {
-        const idx = slides.findIndex((s) => s.id === targetId);
-        if (idx === -1) return "Slide 2";
-        const s = slides[idx];
-        if (s.isSupport) return `Slide ${idx + 1} (Support)`;
-        return s.title ? `Slide ${idx + 1} • ${s.title}` : `Slide ${idx + 1}`;
-      }
-
-      function updateBioCounter() {
-        const len = slideBioEl.value.length;
-        bioCounterEl.textContent = `${len} / ${MAX_BIO_CHARS}`;
-        bioCounterEl.classList.remove("limit-near", "limit-max");
-        if (len >= MAX_BIO_CHARS) {
-          bioCounterEl.classList.add("limit-max");
-        } else if (len >= 210) {
-          bioCounterEl.classList.add("limit-near");
-        }
-      }
-
-      slideBioEl.addEventListener("input", updateBioCounter);
-
-      function renderMediaPreview() {
-        if (!currentMedia.mediaSrc || currentMedia.mediaType === "none") {
-          mediaPreviewWrapEl.classList.remove("active");
-          mediaPreviewWrapEl.innerHTML = "";
-          btnClearMediaEl.classList.remove("visible");
-          return;
-        }
-
-        btnClearMediaEl.classList.add("visible");
-        mediaPreviewWrapEl.classList.add("active");
-
-        const label = escapeHtml(currentMedia.mediaName || "Media dari Galeri");
-        if (currentMedia.mediaType === "video") {
-          mediaPreviewWrapEl.innerHTML = `
-            <video src="${escapeHtml(currentMedia.mediaSrc)}" autoplay muted loop playsinline controls></video>
-            <div class="media-preview-name">Video Singkat / Animasi: ${label}</div>
-          `;
+    function enforceSupportLastSlides(list) {
+      const regular = [];
+      const support = [];
+      for (const item of (Array.isArray(list) ? list : [])) {
+        if (!item) continue;
+        if (item.isSupport || String(item.id || '').toLowerCase().includes('support')) {
+          support.push({
+            id: item.id || 'slide-support',
+            title: item.title || 'SUPPORT',
+            bio: (item.bio || item.subtitle || 'Terima kasih sudah menjadi bagian dari RYLIC STR').slice(0, MAX_SLIDE_BIO),
+            mediaType: item.mediaType || 'none',
+            mediaSrc: item.mediaSrc || '',
+            mediaName: item.mediaName || '',
+            isSupport: true
+          });
         } else {
-          mediaPreviewWrapEl.innerHTML = `
-            <img src="${escapeHtml(currentMedia.mediaSrc)}" alt="Preview Galeri" />
-            <div class="media-preview-name">Foto Banner / Animasi: ${label}</div>
-          `;
+          regular.push({
+            id: item.id || ('slide-' + Date.now() + '-' + Math.floor(Math.random() * 999)),
+            title: item.title || '',
+            bio: (item.bio || item.subtitle || '').slice(0, MAX_SLIDE_BIO),
+            mediaType: item.mediaType || 'none',
+            mediaSrc: item.mediaSrc || '',
+            mediaName: item.mediaName || '',
+            isSupport: false
+          });
+        }
+      }
+      if (support.length === 0) {
+        support.push(JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES[2])));
+      }
+      return [...regular, ...support];
+    }
+
+    const defaultState = {
+      settings: {
+        storeName: 'RYLIC STORE',
+        storeDomain: 'rylicstr.vercel.app',
+        slide1IdentityText: 'RYLIC STORE • rylicstr.vercel.app',
+        waNumber: '6281234567890',
+        adminPin: DEFAULT_PIN,
+        maintenanceMode: false,
+        customLinks: [],
+        heroSlides: JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES)),
+        logoRDataUrl: '',
+        promo: {
+          enabled: false,
+          badge: 'PROMO TERBATAS',
+          title: '',
+          description: '',
+          startAt: '',
+          endAt: ''
+        }
+      },
+      items: []
+    };
+
+    function normalizeState(parsed) {
+      if (!parsed || typeof parsed !== 'object') {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+      const rawSettings = parsed.settings || {};
+      const storeName = rawSettings.storeName || defaultState.settings.storeName;
+      const storeDomain = rawSettings.storeDomain || defaultState.settings.storeDomain;
+
+      const migratedSlides = Array.isArray(rawSettings.heroSlides) && rawSettings.heroSlides.length > 0
+        ? enforceSupportLastSlides(rawSettings.heroSlides)
+        : enforceSupportLastSlides(DEFAULT_HERO_SLIDES);
+
+      const rawLinks = Array.isArray(rawSettings.customLinks) ? rawSettings.customLinks : [];
+      const normalizedLinks = rawLinks.map(l => ({
+        id: l.id || ('lnk-' + Date.now() + '-' + Math.floor(Math.random() * 999)),
+        url: l.url || '',
+        label: l.label || l.name || '',
+        targetSlideId: l.targetSlideId || 'slide-2'
+      }));
+
+      return {
+        settings: {
+          ...defaultState.settings,
+          ...rawSettings,
+          storeName,
+          storeDomain,
+          slide1IdentityText: typeof rawSettings.slide1IdentityText === 'string' && rawSettings.slide1IdentityText.trim()
+            ? rawSettings.slide1IdentityText
+            : `${storeName} • ${storeDomain}`,
+          maintenanceMode: Boolean(rawSettings.maintenanceMode),
+          customLinks: normalizedLinks,
+          heroSlides: migratedSlides,
+          logoRDataUrl: typeof rawSettings.logoRDataUrl === 'string' ? rawSettings.logoRDataUrl : '',
+          promo: {
+            ...defaultState.settings.promo,
+            ...(rawSettings.promo || {})
+          }
+        },
+        items: Array.isArray(parsed.items) ? parsed.items : [],
+        stats: parsed.stats || undefined
+      };
+    }
+
+    let appState = loadLocalState();
+    let currentDraftCover = createGalleryPlaceholder('Pilih Foto Galeri');
+    let draftPackages = [];
+    let currentSlideMedia = { mediaType: 'none', mediaSrc: '', mediaName: '' };
+    let selectedLinkTargetSlideId = 'slide-2';
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveLocalState(stateObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {}
+    }
+
+    function supabaseHeaders(extra = {}) {
+      return {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        ...extra
+      };
+    }
+
+    async function fetchStateFromSupabase() {
+      const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=id,data`;
+      const res = await fetch(endpoint, {
+        method: 'GET',
+        headers: supabaseHeaders({ 'Cache-Control': 'no-cache' })
+      });
+      if (!res.ok) throw new Error(`Supabase GET gagal (${res.status})`);
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+        return normalizeState(rows[0].data);
+      }
+      return null;
+    }
+
+    async function saveStateToSupabase(stateObj) {
+      const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`;
+      const payload = [{ id: SUPABASE_ROW_ID, data: stateObj }];
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: supabaseHeaders({
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        }),
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`Supabase simpan gagal (${res.status}): ${errText}`);
+      }
+    }
+
+    async function persistState(showCloudError = true) {
+      appState.settings.heroSlides = enforceSupportLastSlides(appState.settings.heroSlides);
+      saveLocalState(appState);
+      renderAdminUI();
+      try {
+        await saveStateToSupabase(appState);
+        return true;
+      } catch (err) {
+        console.error(err);
+        if (showCloudError) {
+          alert('Perubahan tersimpan di perangkat ini, namun gagal sinkron ke Supabase:\n' + err.message);
+        }
+        return false;
+      }
+    }
+
+    function verifyPin() {
+      const entered = (document.getElementById('pinInput').value || '').trim();
+      const actual = (appState.settings.adminPin || DEFAULT_PIN).trim();
+      if (entered === actual || entered === DEFAULT_PIN) {
+        sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, '1');
+        unlockAdminView();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function unlockAdminView() {
+      document.getElementById('adminLoginGate').classList.add('hidden');
+      document.getElementById('adminMainWrapper').classList.remove('hidden');
+      populateSettingsForm();
+      resetItemForm();
+      resetSlideEditorForm();
+      renderAdminUI();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
+      document.getElementById('adminMainWrapper').classList.add('hidden');
+      document.getElementById('adminLoginGate').classList.remove('hidden');
+      document.getElementById('pinInput').value = '';
+    }
+
+    function renderBrandLogo() {
+      const dataUrl = (appState.settings.logoRDataUrl || '').trim();
+      const logoImg = document.getElementById('brandLogoImg');
+      const logoFallback = document.getElementById('brandLogoFallback');
+      const uploadedPreview = document.getElementById('logoRUploadedImg');
+      const fallbackPreview = document.getElementById('logoRFallbackText');
+      const hint = document.getElementById('logoRStatusHint');
+
+      if (logoImg && logoFallback) {
+        if (dataUrl) {
+          logoImg.src = dataUrl;
+          logoImg.classList.remove('hidden');
+          logoFallback.classList.add('hidden');
+        } else {
+          logoImg.src = '';
+          logoImg.classList.add('hidden');
+          logoFallback.classList.remove('hidden');
         }
       }
 
-      btnPickGalleryEl.addEventListener("click", function () {
-        galleryInputEl.click();
-      });
-
-      galleryInputEl.addEventListener("change", function () {
-        const file = galleryInputEl.files && galleryInputEl.files[0];
-        if (!file) return;
-
-        const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|ogg|mov|mkv)$/i.test(file.name);
-        const isImage = file.type.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp|svg|heic)$/i.test(file.name);
-
-        if (!isVideo && !isImage) {
-          showToast("Pilih file animasi GIF, video singkat, atau foto banner dari galeri.");
-          return;
+      if (uploadedPreview && fallbackPreview) {
+        if (dataUrl) {
+          uploadedPreview.src = dataUrl;
+          uploadedPreview.classList.remove('hidden');
+          fallbackPreview.classList.add('hidden');
+          if (hint) hint.textContent = 'Status: Foto galeri aktif untuk logo R';
+        } else {
+          uploadedPreview.src = '';
+          uploadedPreview.classList.add('hidden');
+          fallbackPreview.classList.remove('hidden');
+          if (hint) hint.textContent = 'Status: Menggunakan emblem huruf R default';
         }
+      }
+    }
 
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          currentMedia = {
-            mediaType: isVideo ? "video" : "image",
-            mediaSrc: String(ev.target.result || ""),
+    function handleLogoRUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSize = 256;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          appState.settings.logoRDataUrl = canvas.toDataURL('image/png');
+          saveLocalState(appState);
+          renderBrandLogo();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogoRToDefault() {
+      appState.settings.logoRDataUrl = '';
+      const inputEl = document.getElementById('logoRGalleryInput');
+      if (inputEl) inputEl.value = '';
+      saveLocalState(appState);
+      renderBrandLogo();
+    }
+
+    function switchAdminTab(tab) {
+      const isItems = tab === 'items';
+      document.getElementById('adminTabItems').classList.toggle('hidden', !isItems);
+      document.getElementById('adminTabSettings').classList.toggle('hidden', isItems);
+      document.getElementById('tabBtnItems').className = isItems
+        ? 'flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-sky-500/35 border border-sky-300/50 text-white transition'
+        : 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 transition';
+      document.getElementById('tabBtnSettings').className = !isItems
+        ? 'flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-sky-500/35 border border-sky-300/50 text-white transition'
+        : 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 transition';
+    }
+
+    function toggleActionFields() {
+      const act = document.getElementById('itemActionInput').value;
+      document.getElementById('externalUrlWrapper').classList.toggle('hidden', act !== 'link');
+      document.getElementById('packagesBuilderWrapper').classList.toggle('hidden', act !== 'packages');
+    }
+
+    function handleCoverUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSize = 480;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          currentDraftCover = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('coverPreviewImg').src = currentDraftCover;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDraftPackageForm() {
+      document.getElementById('editPkgIndex').value = '-1';
+      document.getElementById('pkgBadgeInput').value = '';
+      document.getElementById('pkgTitleInput').value = '';
+      document.getElementById('pkgPriceInput').value = '';
+      document.getElementById('pkgFeaturesInput').value = '';
+      document.getElementById('cancelDraftPkgBtn').classList.add('hidden');
+    }
+
+    function saveDraftPackage() {
+      const idx = parseInt(document.getElementById('editPkgIndex').value, 10);
+      const badge = document.getElementById('pkgBadgeInput').value.trim() || '★ PAKET';
+      const title = document.getElementById('pkgTitleInput').value.trim();
+      const price = document.getElementById('pkgPriceInput').value.trim();
+      const rawFeatures = document.getElementById('pkgFeaturesInput').value;
+      if (!title || !price) { alert('Judul Paket dan Harga wajib diisi!'); return; }
+      const features = rawFeatures.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      const pkgObj = {
+        id: idx >= 0 && draftPackages[idx] ? draftPackages[idx].id : 'pkg-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        badge, title, price, features
+      };
+      if (idx >= 0) draftPackages[idx] = pkgObj;
+      else draftPackages.push(pkgObj);
+      resetDraftPackageForm();
+      renderDraftPackagesList();
+    }
+
+    function editDraftPackage(idx) {
+      const pkg = draftPackages[idx];
+      if (!pkg) return;
+      document.getElementById('editPkgIndex').value = idx;
+      document.getElementById('pkgBadgeInput').value = pkg.badge || '';
+      document.getElementById('pkgTitleInput').value = pkg.title || '';
+      document.getElementById('pkgPriceInput').value = pkg.price || '';
+      document.getElementById('pkgFeaturesInput').value = (pkg.features || []).join('\n');
+      document.getElementById('cancelDraftPkgBtn').classList.remove('hidden');
+    }
+
+    function deleteDraftPackage(idx) {
+      draftPackages.splice(idx, 1);
+      renderDraftPackagesList();
+    }
+
+    function renderDraftPackagesList() {
+      const container = document.getElementById('draftPackagesList');
+      if (!container) return;
+      if (draftPackages.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-300 text-center py-2">Belum ada paket ditambahkan di layanan ini.</p>`;
+        return;
+      }
+      container.innerHTML = draftPackages.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold text-amber-200">${escAttr(p.badge)}</p>
+            <p class="text-xs font-extrabold text-white truncate">${escAttr(p.title)} — <span class="text-emerald-200">${escAttr(p.price)}</span></p>
+            <p class="text-[10px] text-slate-300">${(p.features || []).length} poin keterangan</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-sky-500/25 text-sky-100 text-[11px] font-semibold">Edit</button>
+            <button type="button" onclick="deleteDraftPackage(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function resetItemForm() {
+      document.getElementById('editItemId').value = '';
+      document.getElementById('formItemHeading').textContent = '+ Tambah Layanan Utama';
+      document.getElementById('cancelEditItemBtn').classList.add('hidden');
+      document.getElementById('itemTitleInput').value = '';
+      document.getElementById('itemSubInput').value = '';
+      document.getElementById('itemCatInput').value = '';
+      document.getElementById('itemActionInput').value = 'packages';
+      document.getElementById('itemUrlInput').value = '';
+      draftPackages = [];
+      resetDraftPackageForm();
+      renderDraftPackagesList();
+      toggleActionFields();
+      currentDraftCover = createGalleryPlaceholder('Pilih Foto Galeri');
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+    }
+
+    async function saveCatalogItem() {
+      const id = document.getElementById('editItemId').value;
+      const title = document.getElementById('itemTitleInput').value.trim();
+      if (!title) { alert('Judul kartu utama wajib diisi!'); return; }
+      const subtitle = document.getElementById('itemSubInput').value.trim();
+      const category = document.getElementById('itemCatInput').value.trim() || 'Layanan';
+      const action = document.getElementById('itemActionInput').value;
+      const url = document.getElementById('itemUrlInput').value.trim();
+
+      if (id) {
+        const idx = appState.items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          appState.items[idx] = { ...appState.items[idx], title, subtitle, category, action, url, cover: currentDraftCover, packages: JSON.parse(JSON.stringify(draftPackages)) };
+        }
+      } else {
+        appState.items.unshift({ id: 'item-' + Date.now(), title, subtitle, category, action, url, cover: currentDraftCover, packages: JSON.parse(JSON.stringify(draftPackages)) });
+      }
+      const synced = await persistState(true);
+      resetItemForm();
+      alert(synced ? 'Layanan berhasil disimpan ke Supabase!' : 'Layanan disimpan secara lokal.');
+    }
+
+    function editCatalogItem(id) {
+      const item = appState.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('formItemHeading').textContent = 'Edit Layanan: ' + item.title;
+      document.getElementById('cancelEditItemBtn').classList.remove('hidden');
+      document.getElementById('itemTitleInput').value = item.title;
+      document.getElementById('itemSubInput').value = item.subtitle || '';
+      document.getElementById('itemCatInput').value = item.category || '';
+      document.getElementById('itemActionInput').value = item.action || 'whatsapp';
+      document.getElementById('itemUrlInput').value = item.url || '';
+      draftPackages = Array.isArray(item.packages) ? JSON.parse(JSON.stringify(item.packages)) : [];
+      resetDraftPackageForm();
+      renderDraftPackagesList();
+      toggleActionFields();
+      currentDraftCover = item.cover || createGalleryPlaceholder(item.title);
+      document.getElementById('coverPreviewImg').src = currentDraftCover;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteCatalogItem(id) {
+      if (!confirm('Hapus layanan ini dari katalog?')) return;
+      appState.items = appState.items.filter(i => i.id !== id);
+      await persistState(true);
+    }
+
+    function renderAdminItemsList() {
+      const container = document.getElementById('adminItemsList');
+      if (!container) return;
+      container.innerHTML = appState.items.map(item => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/10 border border-white/15">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${escAttr(item.cover || createGalleryPlaceholder(item.title))}" alt="" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${escAttr(item.title)}</p>
+              <p class="text-[10px] text-slate-300 truncate">${escAttr(item.category)} • ${item.action === 'packages' ? ((item.packages || []).length + ' Paket') : (item.action === 'link' ? 'Link Web' : 'Order WA')}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 text-sky-100 text-[11px] font-semibold">Edit</button>
+            <button type="button" onclick="deleteCatalogItem('${escAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function updateSlideBioCounter() {
+      const bioEl = document.getElementById('slideEditorBioInput');
+      const counterEl = document.getElementById('slideBioCounter');
+      if (!bioEl || !counterEl) return;
+      const len = bioEl.value.length;
+      counterEl.textContent = `${len} / ${MAX_SLIDE_BIO}`;
+      if (len >= MAX_SLIDE_BIO) {
+        counterEl.className = 'text-[11px] font-extrabold text-rose-300';
+      } else if (len >= 210) {
+        counterEl.className = 'text-[11px] font-extrabold text-amber-300';
+      } else {
+        counterEl.className = 'text-[11px] font-extrabold text-sky-300';
+      }
+    }
+
+    function renderSlideMediaPreview() {
+      const wrap = document.getElementById('slideMediaPreviewWrap');
+      const clearBtn = document.getElementById('clearSlideMediaBtn');
+      if (!wrap || !clearBtn) return;
+
+      if (!currentSlideMedia.mediaSrc || currentSlideMedia.mediaType === 'none') {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      wrap.classList.remove('hidden');
+      const nameLabel = escAttr(currentSlideMedia.mediaName || 'Media dari Galeri');
+      if (currentSlideMedia.mediaType === 'video') {
+        wrap.innerHTML = `
+          <video src="${escAttr(currentSlideMedia.mediaSrc)}" autoplay muted loop playsinline controls class="w-full max-h-44 object-contain block"></video>
+          <p class="text-[10px] text-sky-200 px-3 py-1.5 bg-slate-900/90 truncate">Video / Animasi: ${nameLabel}</p>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <img src="${escAttr(currentSlideMedia.mediaSrc)}" alt="Preview" class="w-full max-h-44 object-contain block" />
+          <p class="text-[10px] text-sky-200 px-3 py-1.5 bg-slate-900/90 truncate">Foto / Animasi: ${nameLabel}</p>
+        `;
+      }
+    }
+
+    function handleSlideGalleryUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|ogg|mov|mkv)$/i.test(file.name);
+      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|svg|heic)$/i.test(file.name);
+
+      if (!isVideo && !isImage) {
+        alert('Pilih file animasi GIF, video singkat, atau foto banner dari galeri.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const resultData = String(ev.target.result || '');
+        if (isImage && !/\.gif$/i.test(file.name) && file.type !== 'image/gif') {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const maxW = 900;
+            let w = img.width, h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            currentSlideMedia = {
+              mediaType: 'image',
+              mediaSrc: canvas.toDataURL('image/jpeg', 0.84),
+              mediaName: file.name
+            };
+            renderSlideMediaPreview();
+          };
+          img.src = resultData;
+        } else {
+          currentSlideMedia = {
+            mediaType: isVideo ? 'video' : 'image',
+            mediaSrc: resultData,
             mediaName: file.name
           };
-          renderMediaPreview();
-          showToast(`Berhasil memuat "${file.name}" dari galeri.`);
-        };
-        reader.readAsDataURL(file);
-      });
+          renderSlideMediaPreview();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
 
-      btnClearMediaEl.addEventListener("click", function () {
-        currentMedia = { mediaType: "none", mediaSrc: "", mediaName: "" };
-        galleryInputEl.value = "";
-        renderMediaPreview();
-        showToast("Media galeri dihapus.");
-      });
+    function clearSlideMedia() {
+      currentSlideMedia = { mediaType: 'none', mediaSrc: '', mediaName: '' };
+      const inp = document.getElementById('slideGalleryInput');
+      if (inp) inp.value = '';
+      renderSlideMediaPreview();
+    }
 
-      function resetSlideForm() {
-        editSlideIdEl.value = "";
-        slideTitleEl.value = "";
-        slideBioEl.value = "";
-        galleryInputEl.value = "";
-        currentMedia = { mediaType: "none", mediaSrc: "", mediaName: "" };
-        renderMediaPreview();
-        updateBioCounter();
+    function resetSlideEditorForm() {
+      const editIdEl = document.getElementById('editSlideId');
+      if (!editIdEl) return;
+      editIdEl.value = '';
+      document.getElementById('slideEditorTitleInput').value = '';
+      document.getElementById('slideEditorBioInput').value = '';
+      clearSlideMedia();
+      updateSlideBioCounter();
+      document.getElementById('slideFormHeading').textContent = '+ Custom Slide (Tambah / Edit)';
+      document.getElementById('submitSlideEditorBtn').textContent = '+ Tambah Custom Slide Baru';
+      document.getElementById('cancelSlideEditBtn').classList.add('hidden');
+    }
 
-        formHeadingEl.textContent = "CUSTOM SLIDE (TAMBAH / EDIT)";
-        btnSubmitSlideEl.textContent = "+ Tambah Custom Slide Baru";
-        btnCancelEditEl.classList.remove("visible");
+    function editHeroSlideItem(id) {
+      const slides = appState.settings.heroSlides || [];
+      const idx = slides.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      const target = slides[idx];
+      if (target.isSupport) {
+        alert('Slide Support dikecualikan dari pengaturan edit/hapus.');
+        return;
       }
 
-      btnCancelEditEl.addEventListener("click", resetSlideForm);
+      document.getElementById('editSlideId').value = target.id;
+      document.getElementById('slideEditorTitleInput').value = target.title || '';
+      document.getElementById('slideEditorBioInput').value = (target.bio || '').slice(0, MAX_SLIDE_BIO);
+      currentSlideMedia = {
+        mediaType: target.mediaType || 'none',
+        mediaSrc: target.mediaSrc || '',
+        mediaName: target.mediaName || ''
+      };
+      renderSlideMediaPreview();
+      updateSlideBioCounter();
 
-      function renderSlideTargetSelector() {
-        slides = enforceSupportLast(slides);
-        const validIds = slides.map((s) => s.id);
-        if (!validIds.includes(selectedTargetSlideId)) {
-          selectedTargetSlideId = slides.find((s) => s.id === "slide-2")?.id || slides[0]?.id || "";
-        }
+      document.getElementById('slideFormHeading').textContent = `Edit Slide #${idx + 1}${target.title ? ' (' + target.title + ')' : ''}`;
+      document.getElementById('submitSlideEditorBtn').textContent = 'Simpan Perubahan Slide';
+      document.getElementById('cancelSlideEditBtn').classList.remove('hidden');
 
-        linkTargetSlideSelectEl.innerHTML = slides
-          .map((s, idx) => {
-            const label = s.isSupport
-              ? `Slide ${idx + 1} (Support)`
-              : s.title
-              ? `Slide ${idx + 1} • ${s.title}`
-              : `Slide ${idx + 1}`;
-            return `<option value="${escapeHtml(s.id)}">${escapeHtml(label)}</option>`;
-          })
-          .join("");
-        linkTargetSlideSelectEl.value = selectedTargetSlideId;
+      const editorEl = document.getElementById('slideEditorSection');
+      if (editorEl) editorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
-        slideTargetSelectorEl.innerHTML = slides
-          .map((s, idx) => {
-            const activeClass = s.id === selectedTargetSlideId ? "active" : "";
-            const shortLabel = s.isSupport
-              ? `Slide ${idx + 1} (Support)`
-              : s.title
-              ? `Slide ${idx + 1}: ${s.title}`
-              : `Slide ${idx + 1}`;
-            return `
-              <button
-                type="button"
-                class="slide-pill-btn ${activeClass}"
-                data-select-slide-id="${escapeHtml(s.id)}"
-              >
-                ${escapeHtml(shortLabel)}
-              </button>
-            `;
-          })
-          .join("");
+    async function deleteHeroSlideItem(id) {
+      const slides = appState.settings.heroSlides || [];
+      const target = slides.find(s => s.id === id);
+      if (!target) return;
+      if (target.isSupport) {
+        alert('Slide Support tidak bisa dihapus.');
+        return;
       }
+      if (!confirm('Hapus slide ini?')) return;
 
-      slideTargetSelectorEl.addEventListener("click", function (e) {
-        const pill = e.target.closest("button[data-select-slide-id]");
-        if (!pill) return;
-        selectedTargetSlideId = pill.getAttribute("data-select-slide-id");
-        linkTargetSlideSelectEl.value = selectedTargetSlideId;
-        renderSlideTargetSelector();
-        showToast(`Link sosmed diarahkan ke ${getSlideLabelById(selectedTargetSlideId)}`);
-      });
+      appState.settings.heroSlides = enforceSupportLastSlides(slides.filter(s => s.id !== id));
+      const fallbackSlideId = (appState.settings.heroSlides.find(s => !s.isSupport) || {}).id || 'slide-support';
+      appState.settings.customLinks = (appState.settings.customLinks || []).map(l =>
+        l.targetSlideId === id ? { ...l, targetSlideId: fallbackSlideId } : l
+      );
 
-      function renderSlideList() {
-        slides = enforceSupportLast(slides);
-        slideListContainerEl.innerHTML = slides
-          .map((slide, index) => {
-            let thumbHtml = `<span>SLIDE<br>#${index + 1}</span>`;
-            if (slide.mediaSrc && slide.mediaType === "video") {
-              thumbHtml = `<video src="${escapeHtml(slide.mediaSrc)}" muted loop autoplay playsinline></video>`;
-            } else if (slide.mediaSrc && slide.mediaType === "image") {
-              thumbHtml = `<img src="${escapeHtml(slide.mediaSrc)}" alt="Slide ${index + 1}" />`;
-            }
-
-            const slideLinksCount = links.filter((l) => l.targetSlideId === slide.id).length;
-
-            if (slide.isSupport) {
-              return `
-                <div class="slide-item-card support-locked">
-                  <div class="slide-thumb">${thumbHtml}</div>
-                  <div class="slide-info">
-                    <div class="slide-item-title">${escapeHtml(slide.title || "SUPPORT")}</div>
-                    <div class="slide-item-bio">${escapeHtml(slide.bio || "Terima kasih sudah menjadi bagian dari RYLIC STR")}</div>
-                    <div class="slide-item-meta">SLIDE ${index + 1} &bull; Dikunci (Slide Support)</div>
-                  </div>
-                  <span class="support-badge">Support</span>
-                </div>
-              `;
-            }
-
-            const titleText = slide.title
-              ? slide.title
-              : `Slide #${index + 1} (Judul Opsional Kosong)`;
-
-            const bioText = slide.bio
-              ? slide.bio
-              : "Belum ada teks bio/kalimat (klik Edit untuk mengisi, maks. 250 huruf).";
-
-            const metaParts = [`SLIDE ${index + 1}`];
-            if (slide.mediaType !== "none") {
-              metaParts.push(slide.mediaType === "video" ? "Video/Animasi" : "Foto/Animasi");
-            }
-            if (slideLinksCount > 0) {
-              metaParts.push(`${slideLinksCount} Link Sosmed`);
-            }
-
-            return `
-              <div class="slide-item-card">
-                <div class="slide-thumb">${thumbHtml}</div>
-                <div class="slide-info">
-                  <div class="slide-item-title">${escapeHtml(titleText)}</div>
-                  <div class="slide-item-bio">${escapeHtml(bioText)}</div>
-                  <div class="slide-item-meta">${escapeHtml(metaParts.join(" • "))}</div>
-                </div>
-                <div class="slide-item-actions">
-                  <button type="button" class="btn-row-edit" data-action="edit" data-id="${escapeHtml(slide.id)}">Edit</button>
-                  <button type="button" class="btn-row-del" data-action="delete" data-id="${escapeHtml(slide.id)}">Hapus</button>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
+      if (document.getElementById('editSlideId').value === id) {
+        resetSlideEditorForm();
       }
+      await persistState(true);
+    }
 
-      function renderLinkList() {
-        if (links.length === 0) {
-          linkListContainerEl.innerHTML = `<p class="section-sub" style="margin-bottom:0;">Belum ada custom link ditambahkan.</p>`;
-          return;
-        }
+    async function saveSlideFromEditor() {
+      const editingId = document.getElementById('editSlideId').value.trim();
+      const titleVal = document.getElementById('slideEditorTitleInput').value.trim();
+      const bioVal = document.getElementById('slideEditorBioInput').value.slice(0, MAX_SLIDE_BIO).trim();
 
-        linkListContainerEl.innerHTML = links
-          .map((item) => {
-            const icon = getLinkBadgeIcon(item.name, item.url);
-            const targetName = getSlideLabelById(item.targetSlideId || "slide-2");
-            return `
-              <div class="link-item-card">
-                <div class="link-info">
-                  <div class="link-title-row">
-                    <span class="link-icon-badge">${icon}</span>
-                    <span>${escapeHtml(item.name)}</span>
-                    <span class="link-slide-tag">${escapeHtml(targetName)}</span>
-                  </div>
-                  <div class="link-url-text">${escapeHtml(item.url)}</div>
-                </div>
-                <div class="slide-item-actions">
-                  <button type="button" class="btn-row-del" data-link-id="${escapeHtml(item.id)}">Hapus</button>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-      }
+      let slides = enforceSupportLastSlides(appState.settings.heroSlides);
 
-      customSlideFormEl.addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        const editingId = editSlideIdEl.value.trim();
-        const titleVal = slideTitleEl.value.trim();
-        const bioVal = slideBioEl.value.slice(0, MAX_BIO_CHARS).trim();
-
-        if (editingId) {
-          slides = slides.map((item) => {
-            if (item.id === editingId) {
-              return {
-                ...item,
-                title: titleVal,
-                bio: bioVal,
-                mediaType: currentMedia.mediaType,
-                mediaSrc: currentMedia.mediaSrc,
-                mediaName: currentMedia.mediaName
-              };
-            }
-            return item;
-          });
-          persistAll();
-          renderSlideList();
-          renderSlideTargetSelector();
-          renderLinkList();
-          resetSlideForm();
-          showToast("Perubahan slide berhasil disimpan!");
-        } else {
-          const newId = "slide-" + Date.now();
-          const newSlide = {
-            id: newId,
-            title: titleVal,
-            bio: bioVal,
-            mediaType: currentMedia.mediaType,
-            mediaSrc: currentMedia.mediaSrc,
-            mediaName: currentMedia.mediaName,
-            isSupport: false
-          };
-          slides = enforceSupportLast([...slides, newSlide]);
-          selectedTargetSlideId = newId;
-          persistAll();
-          renderSlideList();
-          renderSlideTargetSelector();
-          renderLinkList();
-          resetSlideForm();
-          showToast("Slide baru berhasil ditambahkan!");
-        }
-      });
-
-      slideListContainerEl.addEventListener("click", function (e) {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-
-        const action = btn.getAttribute("data-action");
-        const id = btn.getAttribute("data-id");
-        const idx = slides.findIndex((s) => s.id === id);
-        if (idx === -1) return;
-
-        if (slides[idx].isSupport) {
-          showToast("Slide Support dikecualikan dari pengaturan edit/hapus.");
-          return;
-        }
-
-        if (action === "edit") {
-          const target = slides[idx];
-          editSlideIdEl.value = target.id;
-          slideTitleEl.value = target.title || "";
-          slideBioEl.value = (target.bio || "").slice(0, MAX_BIO_CHARS);
-          galleryInputEl.value = "";
-
-          currentMedia = {
-            mediaType: target.mediaType || "none",
-            mediaSrc: target.mediaSrc || "",
-            mediaName: target.mediaName || ""
-          };
-          renderMediaPreview();
-          updateBioCounter();
-
-          formHeadingEl.textContent = `EDIT SLIDE #${idx + 1}${target.title ? " (" + target.title + ")" : ""}`;
-          btnSubmitSlideEl.textContent = "Simpan Perubahan Slide";
-          btnCancelEditEl.classList.add("visible");
-
-          editorSectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          showToast(`Mengedit Slide #${idx + 1}`);
-        } else if (action === "delete") {
-          slides = slides.filter((s) => s.id !== id);
-          links = links.map((l) =>
-            l.targetSlideId === id
-              ? { ...l, targetSlideId: slides.find((s) => !s.isSupport)?.id || "slide-support" }
-              : l
-          );
-          persistAll();
-          renderSlideList();
-          renderSlideTargetSelector();
-          renderLinkList();
-          if (editSlideIdEl.value === id) resetSlideForm();
-          showToast("Slide dihapus.");
-        }
-      });
-
-      customLinkFormEl.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const urlVal = linkUrlInputEl.value.trim();
-        const nameVal = linkLabelInputEl.value.trim();
-        if (!urlVal || !nameVal) return;
-
-        const targetId = selectedTargetSlideId || linkTargetSlideSelectEl.value || "slide-2";
-        links.push({
-          id: "link-" + Date.now(),
-          name: nameVal,
-          url: urlVal,
-          targetSlideId: targetId
+      if (editingId) {
+        slides = slides.map(sl => {
+          if (sl.id === editingId && !sl.isSupport) {
+            return {
+              ...sl,
+              title: titleVal,
+              bio: bioVal,
+              mediaType: currentSlideMedia.mediaType,
+              mediaSrc: currentSlideMedia.mediaSrc,
+              mediaName: currentSlideMedia.mediaName
+            };
+          }
+          return sl;
         });
+      } else {
+        const newId = 'slide-' + Date.now();
+        slides.push({
+          id: newId,
+          title: titleVal,
+          bio: bioVal,
+          mediaType: currentSlideMedia.mediaType,
+          mediaSrc: currentSlideMedia.mediaSrc,
+          mediaName: currentSlideMedia.mediaName,
+          isSupport: false
+        });
+        selectedLinkTargetSlideId = newId;
+      }
 
-        linkUrlInputEl.value = "";
-        linkLabelInputEl.value = "";
-        persistAll();
-        renderLinkList();
-        renderSlideList();
-        showToast(`Link "${nameVal}" ditambahkan ke ${getSlideLabelById(targetId)}.`);
+      appState.settings.heroSlides = enforceSupportLastSlides(slides);
+      const synced = await persistState(true);
+      resetSlideEditorForm();
+      alert(synced ? 'Slide berhasil disimpan ke Supabase!' : 'Slide berhasil disimpan secara lokal.');
+    }
+
+    function renderAdminSlideList() {
+      const container = document.getElementById('slideListContainer');
+      if (!container) return;
+      appState.settings.heroSlides = enforceSupportLastSlides(appState.settings.heroSlides);
+      const slides = appState.settings.heroSlides;
+      const links = appState.settings.customLinks || [];
+
+      container.innerHTML = slides.map((sl, index) => {
+        let thumbHtml = `<span class="text-[10px] font-extrabold text-sky-200 leading-tight text-center">SLIDE<br>#${index + 1}</span>`;
+        if (sl.mediaSrc && sl.mediaType === 'video') {
+          thumbHtml = `<video src="${escAttr(sl.mediaSrc)}" muted loop autoplay playsinline class="w-full h-full object-cover"></video>`;
+        } else if (sl.mediaSrc && sl.mediaType === 'image') {
+          thumbHtml = `<img src="${escAttr(sl.mediaSrc)}" alt="Slide ${index + 1}" class="w-full h-full object-cover" />`;
+        }
+
+        const linkCount = links.filter(l => (l.targetSlideId || 'slide-2') === sl.id).length;
+
+        if (sl.isSupport) {
+          return `
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-dashed border-white/20 opacity-75">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-slate-900/80 border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+                  ${thumbHtml}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-white truncate">${escAttr(sl.title || 'SUPPORT')}</p>
+                  <p class="text-[10px] text-slate-300 truncate">${escAttr(sl.bio || 'Terima kasih sudah menjadi bagian dari RYLIC STR')}</p>
+                  <p class="text-[9px] text-slate-400 mt-0.5">SLIDE ${index + 1} • Dikecualikan (Slide Support)</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] font-bold text-slate-300 shrink-0">Support</span>
+            </div>`;
+        }
+
+        const titleLabel = sl.title ? sl.title : `Slide #${index + 1} (Judul Opsional Kosong)`;
+        const bioLabel = sl.bio ? sl.bio : 'Belum ada isi bio (klik Edit untuk mengisi, maks. 250 huruf)';
+        const metaParts = [`SLIDE ${index + 1}`];
+        if (sl.mediaType !== 'none') metaParts.push(sl.mediaType === 'video' ? 'Video/Animasi' : 'Foto/Animasi');
+        if (linkCount > 0) metaParts.push(`${linkCount} Link Sosmed`);
+
+        return `
+          <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/10 border border-white/15">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-slate-900/80 border border-sky-300/30 flex items-center justify-center overflow-hidden shrink-0">
+                ${thumbHtml}
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white truncate">${escAttr(titleLabel)}</p>
+                <p class="text-[10px] text-slate-200/85 line-clamp-1">${escAttr(bioLabel)}</p>
+                <p class="text-[9px] font-bold text-sky-300 mt-0.5 truncate">${escAttr(metaParts.join(' • '))}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editHeroSlideItem('${escAttr(sl.id)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 text-sky-100 text-[11px] font-semibold">Edit</button>
+              <button type="button" onclick="deleteHeroSlideItem('${escAttr(sl.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold">Hapus</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function getSlideShortLabel(slideId) {
+      const slides = appState.settings.heroSlides || [];
+      const idx = slides.findIndex(s => s.id === slideId);
+      if (idx === -1) return 'Slide 2';
+      const s = slides[idx];
+      if (s.isSupport) return `Slide ${idx + 1} (Support)`;
+      return s.title ? `Slide ${idx + 1}: ${s.title}` : `Slide ${idx + 1}`;
+    }
+
+    function selectLinkTargetSlide(slideId) {
+      selectedLinkTargetSlideId = slideId;
+      renderLinkSlideTargetPills();
+    }
+
+    function renderLinkSlideTargetPills() {
+      const container = document.getElementById('linkSlideTargetPills');
+      if (!container) return;
+      const slides = enforceSupportLastSlides(appState.settings.heroSlides);
+      if (!slides.some(s => s.id === selectedLinkTargetSlideId)) {
+        selectedLinkTargetSlideId = (slides.find(s => s.id === 'slide-2') || slides[0] || {}).id || 'slide-2';
+      }
+
+      container.innerHTML = slides.map((s, idx) => {
+        const active = s.id === selectedLinkTargetSlideId;
+        const label = s.isSupport
+          ? `Slide ${idx + 1} (Support)`
+          : s.title
+            ? `Slide ${idx + 1} • ${s.title}`
+            : `Slide ${idx + 1}`;
+        return `
+          <button type="button" onclick="selectLinkTargetSlide('${escAttr(s.id)}')"
+                  class="px-3 py-1.5 rounded-full text-[11px] font-bold border transition ${active ? 'bg-sky-500/35 border-sky-300 text-white shadow' : 'bg-white/10 border-white/20 text-slate-200 hover:bg-white/15'}">
+            ${escAttr(label)}
+          </button>`;
+      }).join('');
+    }
+
+    const CLEAN_WA_ICON = `<svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>`;
+
+    function detectLinkMeta(url, customLabel) {
+      const lower = (url || '').toLowerCase();
+      const lblLower = (customLabel || '').toLowerCase();
+      if (lower.includes('whatsapp.com/channel') || lblLower.includes('saluran') || lblLower.includes('channel')) {
+        return { label: customLabel || 'Saluran WhatsApp', icon: CLEAN_WA_ICON };
+      }
+      if (lower.includes('wa.me') || lower.includes('whatsapp.com') || lblLower.includes('wa') || lblLower.includes('whatsapp')) {
+        return { label: customLabel || 'WhatsApp', icon: CLEAN_WA_ICON };
+      }
+      if (lower.includes('tiktok.com') || lblLower.includes('tiktok')) {
+        return { label: customLabel || 'TikTok', icon: `<svg class="w-4 h-4 text-cyan-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>` };
+      }
+      if (lower.includes('youtube.com') || lower.includes('youtu.be') || lblLower.includes('youtube') || lblLower.includes('yt')) {
+        return { label: customLabel || 'YouTube', icon: `<svg class="w-4 h-4 text-rose-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>` };
+      }
+      let fallbackHost = 'Kunjungi Link';
+      try { fallbackHost = new URL(url).hostname.replace('www.', ''); } catch (e) {}
+      return { label: customLabel || fallbackHost, icon: `<svg class="w-4 h-4 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>` };
+    }
+
+    async function addCustomLink() {
+      let url = document.getElementById('newLinkUrl').value.trim();
+      const label = document.getElementById('newLinkLabel').value.trim();
+      if (!url) { alert('Cantumkan alamat link terlebih dahulu!'); return; }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      if (!Array.isArray(appState.settings.customLinks)) appState.settings.customLinks = [];
+      appState.settings.customLinks.push({
+        id: 'lnk-' + Date.now(),
+        url,
+        label,
+        targetSlideId: selectedLinkTargetSlideId || 'slide-2'
       });
+      document.getElementById('newLinkUrl').value = '';
+      document.getElementById('newLinkLabel').value = '';
+      await persistState(true);
+    }
 
-      linkListContainerEl.addEventListener("click", function (e) {
-        const btn = e.target.closest("button[data-link-id]");
-        if (!btn) return;
-        const linkId = btn.getAttribute("data-link-id");
-        links = links.filter((item) => item.id !== linkId);
-        persistAll();
-        renderLinkList();
-        renderSlideList();
-        showToast("Link dihapus.");
-      });
+    async function deleteCustomLink(id) {
+      appState.settings.customLinks = (appState.settings.customLinks || []).filter(l => l.id !== id);
+      await persistState(true);
+    }
 
-      btnSaveAllSettingsEl.addEventListener("click", function () {
-        persistAll();
-        showToast("Semua pengaturan slide, link sosmed & PIN admin tersimpan!");
-      });
+    function renderCustomLinksAdminList() {
+      const container = document.getElementById('customLinksAdminList');
+      if (!container) return;
+      const links = appState.settings.customLinks || [];
+      if (links.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-300 text-center py-2">Belum ada tombol link yang ditambahkan.</p>`;
+        return;
+      }
+      container.innerHTML = links.map(item => {
+        const meta = detectLinkMeta(item.url, item.label);
+        const slideTag = getSlideShortLabel(item.targetSlideId || 'slide-2');
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
+            <div class="min-w-0">
+              <div class="flex items-center flex-wrap gap-1.5">
+                <p class="text-xs font-bold text-white truncate flex items-center gap-1.5">${meta.icon} <span>${escAttr(meta.label)}</span></p>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-sky-500/20 border border-sky-300/35 text-sky-200">${escAttr(slideTag)}</span>
+              </div>
+              <p class="text-[10px] text-slate-300 truncate mt-0.5">${escAttr(item.url)}</p>
+            </div>
+            <button type="button" onclick="deleteCustomLink('${escAttr(item.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-100 text-[11px] font-semibold shrink-0">Hapus</button>
+          </div>`;
+      }).join('');
+    }
 
-      loadAll();
-      persistAll();
-      updateBioCounter();
-      renderSlideList();
-      renderSlideTargetSelector();
-      renderLinkList();
+    function populateSettingsForm() {
+      const s = appState.settings;
+      const promo = s.promo || {};
+      document.getElementById('setPromoEnabled').checked = Boolean(promo.enabled);
+      document.getElementById('setPromoBadge').value = promo.badge || 'PROMO TERBATAS';
+      document.getElementById('setPromoTitle').value = promo.title || '';
+      document.getElementById('setPromoDesc').value = promo.description || '';
+      document.getElementById('setPromoStartAt').value = promo.startAt || '';
+      document.getElementById('setPromoEndAt').value = promo.endAt || '';
+
+      document.getElementById('setMaintenanceMode').checked = Boolean(s.maintenanceMode);
+      document.getElementById('setStoreName').value = s.storeName || '';
+      document.getElementById('setStoreDomain').value = s.storeDomain || '';
+      document.getElementById('setWaNumber').value = s.waNumber || '';
+      document.getElementById('setAdminPin').value = s.adminPin || DEFAULT_PIN;
+      renderBrandLogo();
+      renderAdminSlideList();
+      renderLinkSlideTargetPills();
+      renderCustomLinksAdminList();
+      updateVisitorStatsDisplay();
+    }
+
+    async function saveStoreSettings() {
+      const newStoreName = document.getElementById('setStoreName').value.trim() || 'RYLIC STORE';
+      const newStoreDomain = document.getElementById('setStoreDomain').value.trim() || 'rylicstr.vercel.app';
+      appState.settings = {
+        ...appState.settings,
+        maintenanceMode: Boolean(document.getElementById('setMaintenanceMode').checked),
+        storeName: newStoreName,
+        storeDomain: newStoreDomain,
+        slide1IdentityText: `${newStoreName} • ${newStoreDomain}`,
+        waNumber: document.getElementById('setWaNumber').value.trim(),
+        adminPin: document.getElementById('setAdminPin').value.trim() || DEFAULT_PIN,
+        logoRDataUrl: appState.settings.logoRDataUrl || '',
+        heroSlides: enforceSupportLastSlides(appState.settings.heroSlides),
+        promo: {
+          enabled: Boolean(document.getElementById('setPromoEnabled').checked),
+          badge: document.getElementById('setPromoBadge').value.trim() || 'PROMO',
+          title: document.getElementById('setPromoTitle').value.trim(),
+          description: document.getElementById('setPromoDesc').value.trim(),
+          startAt: document.getElementById('setPromoStartAt').value || '',
+          endAt: document.getElementById('setPromoEndAt').value || ''
+        }
+      };
+      const synced = await persistState(true);
+      alert(synced ? 'Pengaturan, slide & promo berhasil disimpan ke Supabase!' : 'Pengaturan, slide & promo disimpan secara lokal.');
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function updateVisitorStatsDisplay() {
+      const stats = appState.stats || { dayKey: getTodayKey(), daily: 0, monthKey: getMonthKey(), monthly: 0 };
+      const dailyCount = stats.dayKey === getTodayKey() ? (stats.daily || 0) : 0;
+      const monthlyCount = stats.monthKey === getMonthKey() ? (stats.monthly || 0) : 0;
+      const elDaily = document.getElementById('statDailyVisitors');
+      const elMonthly = document.getElementById('statMonthlyVisitors');
+      if (elDaily) elDaily.textContent = dailyCount.toLocaleString('id-ID');
+      if (elMonthly) elMonthly.textContent = monthlyCount.toLocaleString('id-ID');
+    }
+
+    function renderAdminUI() {
+      const s = appState.settings;
+      document.getElementById('storeTitleDisplay').textContent = s.storeName;
+      document.getElementById('storeDomainDisplay').textContent = s.storeDomain;
+      document.getElementById('footerStoreName').textContent = s.storeName;
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      renderBrandLogo();
+      renderAdminItemsList();
+      renderAdminSlideList();
+      renderLinkSlideTargetPills();
+      renderCustomLinksAdminList();
+      updateVisitorStatsDisplay();
+    }
+
+    (async function bootAdmin() {
+      try {
+        const cloudState = await fetchStateFromSupabase();
+        if (cloudState) {
+          appState = cloudState;
+          saveLocalState(appState);
+        }
+      } catch (err) {
+        console.warn('Menggunakan cache lokal / default:', err.message);
+      }
+
+      if (sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === '1') {
+        unlockAdminView();
+      } else {
+        setTimeout(() => document.getElementById('pinInput').focus(), 100);
+      }
     })();
   </script>
 </body>
- </html>
+</html>
