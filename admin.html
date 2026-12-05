@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYLIC STR — Pengaturan Slide, Link & Keamanan Admin</title>
+  <title>RYLIC STR — Pengaturan Slide, Link Sosmed & Keamanan Admin</title>
   <style>
     :root {
       --bg-base: #07131f;
@@ -70,7 +70,6 @@
       margin-bottom: 14px;
     }
 
-    /* Form Fields */
     .form-group {
       margin-bottom: 12px;
     }
@@ -137,11 +136,10 @@
     }
 
     textarea {
-      min-height: 86px;
+      min-height: 92px;
       resize: vertical;
     }
 
-    /* Upload dari Galeri Box */
     .gallery-upload-box {
       background: rgba(6, 17, 28, 0.75);
       border: 1.5px dashed rgba(56, 189, 248, 0.45);
@@ -215,7 +213,7 @@
     .media-preview-wrap img,
     .media-preview-wrap video {
       width: 100%;
-      max-height: 180px;
+      max-height: 185px;
       object-fit: contain;
       display: block;
     }
@@ -228,7 +226,32 @@
       word-break: break-all;
     }
 
-    /* Buttons */
+    .slide-target-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .slide-pill-btn {
+      background: rgba(9, 23, 37, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .slide-pill-btn.active {
+      background: rgba(14, 165, 233, 0.26);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
     .btn-secondary-bar {
       width: 100%;
       background: rgba(20, 75, 102, 0.55);
@@ -264,7 +287,6 @@
       display: block;
     }
 
-    /* Daftar Slide List (Tombol Edit & Hapus per Slide) */
     .slide-list,
     .link-list {
       display: flex;
@@ -288,6 +310,11 @@
       gap: 11px;
     }
 
+    .slide-item-card.support-locked {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
     .slide-thumb {
       width: 52px;
       height: 52px;
@@ -299,7 +326,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: #7dd3fc;
       text-align: center;
@@ -347,9 +374,21 @@
       text-overflow: ellipsis;
     }
 
+    .support-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 9px;
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+
     .link-title-row {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       font-size: 0.85rem;
       font-weight: 800;
@@ -367,6 +406,16 @@
       color: #7dd3fc;
       font-size: 0.74rem;
       flex-shrink: 0;
+    }
+
+    .link-slide-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
     }
 
     .link-url-text {
@@ -407,12 +456,6 @@
       cursor: pointer;
     }
 
-    .btn-row-del:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    /* Main Save Button (Green Emerald Bar like Screenshot) */
     .btn-save-all {
       width: 100%;
       background: linear-gradient(90deg, #10b981, #22c55e);
@@ -432,7 +475,6 @@
       transform: translateY(-1px);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -468,55 +510,63 @@
 </head>
 <body>
   <div class="wrapper">
-    <!-- SECTION 1: EDITOR CUSTOM SLIDE (Bio Max 200 Huruf, Judul Opsional & Upload dari Galeri) -->
+    <!-- SECTION 1: DAFTAR PENGATURAN SLIDE (Semua Slide Kecuali Slide Support) -->
+    <section class="glass-card">
+      <div class="section-heading">PENGATURAN SLIDE DI HALAMAN UTAMA</div>
+      <p class="section-sub">Atur semua slide yang ada (kecuali <strong>Slide Support</strong>). Klik <strong>Edit</strong> untuk mengubah bio (maks. 250 huruf), judul opsional, atau upload animasi/video/foto banner dari galeri.</p>
+
+      <div class="slide-list" id="slideListContainer"></div>
+    </section>
+
+    <!-- SECTION 2: FORM CUSTOM SLIDE (Upload Galeri Animasi/Video/Foto, Judul Opsional & Bio Max 250 Huruf) -->
     <section class="glass-card" id="editorSection">
-      <div class="section-heading" id="formHeading">EDIT &amp; TAMBAH CUSTOM SLIDE</div>
-      <p class="section-sub">Klik <strong>Edit</strong> pada daftar slide di bawah untuk mengubah isi bio (maks. 200 huruf), judul (opsional), atau upload animasi logo dari galeri.</p>
+      <div class="section-heading" id="formHeading">CUSTOM SLIDE (TAMBAH / EDIT)</div>
+      <p class="section-sub">Judul bersifat opsional. Isi bio/kalimat di slide dibatasi maksimal <strong>250 huruf</strong>. Bisa upload animasi logo, video singkat, atau foto banner dari galeri.</p>
 
       <form id="customSlideForm">
         <input type="hidden" id="editSlideId" value="" />
 
-        <!-- Upload dari Galeri (Animasi Logo / Foto / Banner / Video) -->
+        <!-- Upload dari Galeri -->
         <div class="gallery-upload-box">
           <div class="label-row" style="margin-bottom: 7px;">
-            <label>Media Slide / Animasi Logo (Dari Galeri)</label>
+            <label>Upload dari Galeri (Animasi / Video Singkat / Foto Banner)</label>
           </div>
           <input type="file" id="galleryInput" accept="image/*,video/*" style="display: none;" />
           <div class="gallery-btn-row">
             <button type="button" class="btn-gallery-pick" id="btnPickGallery">
-              Upload dari Galeri (Foto / GIF / Video Logo)
+              Pilih Media dari Galeri (Animasi / Video / Foto)
             </button>
             <button type="button" class="btn-clear-media" id="btnClearMedia">Hapus</button>
           </div>
-          <div class="gallery-hint">Mendukung animasi logo (GIF / MP4 / WEBM) maupun gambar banner dari galeri perangkat.</div>
+          <div class="gallery-hint">Mendukung animasi GIF, video singkat (MP4/WEBM), dan foto banner dari galeri perangkat.</div>
           <div class="media-preview-wrap" id="mediaPreviewWrap"></div>
         </div>
 
-        <!-- Judul Slide (Opsional) -->
+        <!-- Judul Slide (Tidak Wajib / Opsional) -->
         <div class="form-group">
-          <label for="slideTitle">Judul Slide (Opsional)</label>
+          <label for="slideTitle">Judul Slide (Opsional / Tidak Wajib)</label>
           <input
             type="text"
             id="slideTitle"
-            placeholder="Kosongkan jika tidak ingin pakai judul"
+            placeholder="Boleh dikosongkan jika tidak ingin memakai judul"
           />
         </div>
 
-        <!-- Ruang Ketik Bio / Isi Slide (Max 200 Huruf) -->
+        <!-- Ruang Ketik Bio / Kalimat di Slide (Max 250 Huruf) -->
         <div class="form-group">
           <div class="label-row">
-            <label for="slideBio">Isi Slide / Bio</label>
-            <span class="char-counter" id="bioCounter">0 / 200</span>
+            <label for="slideBio">Isi Bio / Kalimat di Slide</label>
+            <span class="char-counter" id="bioCounter">0 / 250</span>
           </div>
           <textarea
             id="slideBio"
-            maxlength="200"
-            placeholder="Tulis isi slide atau bio singkat di sini (maksimal 200 huruf)..."
+            maxlength="250"
+            placeholder="Tulis kalimat / bio slide di sini (maksimal 250 huruf)..."
           ></textarea>
         </div>
 
         <button type="submit" class="btn-secondary-bar" id="btnSubmitSlide">
-          + Tambah Slide Baru
+          + Tambah Custom Slide Baru
         </button>
         <button type="button" class="btn-cancel-edit" id="btnCancelEdit">
           Batal Edit
@@ -524,20 +574,18 @@
       </form>
     </section>
 
-    <!-- SECTION 2: DAFTAR SLIDE YANG SUDAH ADA (Dengan Tombol Edit & Hapus) -->
+    <!-- SECTION 3: CUSTOM LINK SOSMED (Pilih Target Slide Mana Saja) -->
     <section class="glass-card">
-      <div class="section-heading">DAFTAR SLIDE DI HALAMAN UTAMA</div>
-      <p class="section-sub">Semua slide yang sudah ada bisa langsung kamu klik <strong>Edit</strong> untuk diubah isinya atau diganti dengan animasi logo dari galeri.</p>
-
-      <div class="slide-list" id="slideListContainer"></div>
-    </section>
-
-    <!-- SECTION 3: CUSTOM LINK (SLIDE 2 & SUPPORT SLIDE 3) — Tetap Ada Seperti Gambar -->
-    <section class="glass-card">
-      <div class="section-heading">CUSTOM LINK (SLIDE 2 &amp; SUPPORT SLIDE 3)</div>
-      <p class="section-sub">Beri nama "Support" agar otomatis dipakai oleh tombol SUPPORT di Slide 3.</p>
+      <div class="section-heading">CUSTOM LINK SOSMED &amp; SUPPORT</div>
+      <p class="section-sub">Pilih di slide mana link sosmed ingin ditempatkan (mendukung semua slide yang ada maupun slide baru, serta otomatis dipakai tombol SUPPORT).</p>
 
       <form id="customLinkForm">
+        <div class="form-group">
+          <label>Pilih Target Slide untuk Link Sosmed Ini</label>
+          <div class="slide-target-selector" id="slideTargetSelector"></div>
+          <select id="linkTargetSlideSelect" style="display: none;"></select>
+        </div>
+
         <div class="form-group">
           <label for="linkUrlInput">Alamat Link (URL)</label>
           <input
@@ -592,10 +640,10 @@
 
   <script>
     (function () {
-      const STORAGE_SLIDES_KEY = "rylic_str_slides_v2";
-      const STORAGE_LINKS_KEY = "rylic_str_links_v2";
-      const STORAGE_PIN_KEY = "rylic_str_admin_pin_v2";
-      const MAX_BIO_CHARS = 200;
+      const STORAGE_SLIDES_KEY = "rylic_str_slides_v4";
+      const STORAGE_LINKS_KEY = "rylic_str_links_v4";
+      const STORAGE_PIN_KEY = "rylic_str_admin_pin_v4";
+      const MAX_BIO_CHARS = 250;
 
       const DEFAULT_SLIDES = [
         {
@@ -610,7 +658,7 @@
         {
           id: "slide-2",
           title: "",
-          bio: "Jangan lupa follow",
+          bio: "Jangan lupa follow sosial media resmi RYLIC STR untuk info promo & update terbaru.",
           mediaType: "none",
           mediaSrc: "",
           mediaName: "",
@@ -631,44 +679,50 @@
         {
           id: "link-1",
           name: "TIKTOK",
-          url: "https://tiktok.com/@rylic_ars"
+          url: "https://tiktok.com/@rylic_ars",
+          targetSlideId: "slide-2"
         },
         {
           id: "link-2",
           name: "TIKTOK PARTNER",
-          url: "https://www.tiktok.com/@zall6018"
+          url: "https://www.tiktok.com/@zall6018",
+          targetSlideId: "slide-2"
         },
         {
           id: "link-3",
           name: "YOUTUBE",
-          url: "https://youtube.com/@rylicars?si=Oox-OS30xM60c3UJ"
+          url: "https://youtube.com/@rylicars?si=Oox-OS30xM60c3UJ",
+          targetSlideId: "slide-2"
         },
         {
           id: "link-4",
           name: "DISCORD",
-          url: "https://discord.gg/FJpdxStjUZ"
+          url: "https://discord.gg/FJpdxStjUZ",
+          targetSlideId: "slide-2"
         },
         {
           id: "link-5",
           name: "SALURAN WA",
-          url: "https://whatsapp.com/channel/0029Vb9J10OLtOjlWKF7t834"
+          url: "https://whatsapp.com/channel/0029Vb9J10OLtOjlWKF7t834",
+          targetSlideId: "slide-2"
         },
         {
           id: "link-6",
           name: "sociabuzz.com",
-          url: "https://sociabuzz.com/rylic_ars/tribe"
+          url: "https://sociabuzz.com/rylic_ars/tribe",
+          targetSlideId: "slide-2"
         }
       ];
 
       let slides = [];
       let links = [];
+      let selectedTargetSlideId = "slide-2";
       let currentMedia = {
         mediaType: "none",
         mediaSrc: "",
         mediaName: ""
       };
 
-      // DOM Elements
       const editorSectionEl = document.getElementById("editorSection");
       const formHeadingEl = document.getElementById("formHeading");
       const customSlideFormEl = document.getElementById("customSlideForm");
@@ -684,6 +738,8 @@
       const btnCancelEditEl = document.getElementById("btnCancelEdit");
       const slideListContainerEl = document.getElementById("slideListContainer");
 
+      const slideTargetSelectorEl = document.getElementById("slideTargetSelector");
+      const linkTargetSlideSelectEl = document.getElementById("linkTargetSlideSelect");
       const customLinkFormEl = document.getElementById("customLinkForm");
       const linkUrlInputEl = document.getElementById("linkUrlInput");
       const linkLabelInputEl = document.getElementById("linkLabelInput");
@@ -732,11 +788,9 @@
           const rawSlides = localStorage.getItem(STORAGE_SLIDES_KEY);
           if (rawSlides) {
             const parsed = JSON.parse(rawSlides);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              slides = enforceSupportLast(parsed);
-            } else {
-              slides = enforceSupportLast(DEFAULT_SLIDES);
-            }
+            slides = Array.isArray(parsed) && parsed.length > 0
+              ? enforceSupportLast(parsed)
+              : enforceSupportLast(DEFAULT_SLIDES);
           } else {
             slides = enforceSupportLast(DEFAULT_SLIDES);
           }
@@ -777,13 +831,21 @@
         return "🔗";
       }
 
+      function getSlideLabelById(targetId) {
+        const idx = slides.findIndex((s) => s.id === targetId);
+        if (idx === -1) return "Slide 2";
+        const s = slides[idx];
+        if (s.isSupport) return `Slide ${idx + 1} (Support)`;
+        return s.title ? `Slide ${idx + 1} • ${s.title}` : `Slide ${idx + 1}`;
+      }
+
       function updateBioCounter() {
         const len = slideBioEl.value.length;
         bioCounterEl.textContent = `${len} / ${MAX_BIO_CHARS}`;
         bioCounterEl.classList.remove("limit-near", "limit-max");
         if (len >= MAX_BIO_CHARS) {
           bioCounterEl.classList.add("limit-max");
-        } else if (len >= 170) {
+        } else if (len >= 210) {
           bioCounterEl.classList.add("limit-near");
         }
       }
@@ -805,12 +867,12 @@
         if (currentMedia.mediaType === "video") {
           mediaPreviewWrapEl.innerHTML = `
             <video src="${escapeHtml(currentMedia.mediaSrc)}" autoplay muted loop playsinline controls></video>
-            <div class="media-preview-name">Video/Animasi Logo: ${label}</div>
+            <div class="media-preview-name">Video Singkat / Animasi: ${label}</div>
           `;
         } else {
           mediaPreviewWrapEl.innerHTML = `
             <img src="${escapeHtml(currentMedia.mediaSrc)}" alt="Preview Galeri" />
-            <div class="media-preview-name">Gambar/GIF Logo: ${label}</div>
+            <div class="media-preview-name">Foto Banner / Animasi: ${label}</div>
           `;
         }
       }
@@ -827,7 +889,7 @@
         const isImage = file.type.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp|svg|heic)$/i.test(file.name);
 
         if (!isVideo && !isImage) {
-          showToast("Pilih file foto, GIF animasi logo, atau video dari galeri.");
+          showToast("Pilih file animasi GIF, video singkat, atau foto banner dari galeri.");
           return;
         }
 
@@ -860,12 +922,61 @@
         renderMediaPreview();
         updateBioCounter();
 
-        formHeadingEl.textContent = "EDIT & TAMBAH CUSTOM SLIDE";
-        btnSubmitSlideEl.textContent = "+ Tambah Slide Baru";
+        formHeadingEl.textContent = "CUSTOM SLIDE (TAMBAH / EDIT)";
+        btnSubmitSlideEl.textContent = "+ Tambah Custom Slide Baru";
         btnCancelEditEl.classList.remove("visible");
       }
 
       btnCancelEditEl.addEventListener("click", resetSlideForm);
+
+      function renderSlideTargetSelector() {
+        slides = enforceSupportLast(slides);
+        const validIds = slides.map((s) => s.id);
+        if (!validIds.includes(selectedTargetSlideId)) {
+          selectedTargetSlideId = slides.find((s) => s.id === "slide-2")?.id || slides[0]?.id || "";
+        }
+
+        linkTargetSlideSelectEl.innerHTML = slides
+          .map((s, idx) => {
+            const label = s.isSupport
+              ? `Slide ${idx + 1} (Support)`
+              : s.title
+              ? `Slide ${idx + 1} • ${s.title}`
+              : `Slide ${idx + 1}`;
+            return `<option value="${escapeHtml(s.id)}">${escapeHtml(label)}</option>`;
+          })
+          .join("");
+        linkTargetSlideSelectEl.value = selectedTargetSlideId;
+
+        slideTargetSelectorEl.innerHTML = slides
+          .map((s, idx) => {
+            const activeClass = s.id === selectedTargetSlideId ? "active" : "";
+            const shortLabel = s.isSupport
+              ? `Slide ${idx + 1} (Support)`
+              : s.title
+              ? `Slide ${idx + 1}: ${s.title}`
+              : `Slide ${idx + 1}`;
+            return `
+              <button
+                type="button"
+                class="slide-pill-btn ${activeClass}"
+                data-select-slide-id="${escapeHtml(s.id)}"
+              >
+                ${escapeHtml(shortLabel)}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      slideTargetSelectorEl.addEventListener("click", function (e) {
+        const pill = e.target.closest("button[data-select-slide-id]");
+        if (!pill) return;
+        selectedTargetSlideId = pill.getAttribute("data-select-slide-id");
+        linkTargetSlideSelectEl.value = selectedTargetSlideId;
+        renderSlideTargetSelector();
+        showToast(`Link sosmed diarahkan ke ${getSlideLabelById(selectedTargetSlideId)}`);
+      });
 
       function renderSlideList() {
         slides = enforceSupportLast(slides);
@@ -878,17 +989,36 @@
               thumbHtml = `<img src="${escapeHtml(slide.mediaSrc)}" alt="Slide ${index + 1}" />`;
             }
 
+            const slideLinksCount = links.filter((l) => l.targetSlideId === slide.id).length;
+
+            if (slide.isSupport) {
+              return `
+                <div class="slide-item-card support-locked">
+                  <div class="slide-thumb">${thumbHtml}</div>
+                  <div class="slide-info">
+                    <div class="slide-item-title">${escapeHtml(slide.title || "SUPPORT")}</div>
+                    <div class="slide-item-bio">${escapeHtml(slide.bio || "Terima kasih sudah menjadi bagian dari RYLIC STR")}</div>
+                    <div class="slide-item-meta">SLIDE ${index + 1} &bull; Dikunci (Slide Support)</div>
+                  </div>
+                  <span class="support-badge">Support</span>
+                </div>
+              `;
+            }
+
             const titleText = slide.title
               ? slide.title
-              : `Slide #${index + 1} (Tanpa Judul)`;
+              : `Slide #${index + 1} (Judul Opsional Kosong)`;
 
             const bioText = slide.bio
               ? slide.bio
-              : "Belum ada teks bio (klik Edit untuk mengisi).";
+              : "Belum ada teks bio/kalimat (klik Edit untuk mengisi, maks. 250 huruf).";
 
             const metaParts = [`SLIDE ${index + 1}`];
             if (slide.mediaType !== "none") {
-              metaParts.push(slide.mediaType === "video" ? "Animasi Video" : "Gambar/GIF Logo");
+              metaParts.push(slide.mediaType === "video" ? "Video/Animasi" : "Foto/Animasi");
+            }
+            if (slideLinksCount > 0) {
+              metaParts.push(`${slideLinksCount} Link Sosmed`);
             }
 
             return `
@@ -901,9 +1031,7 @@
                 </div>
                 <div class="slide-item-actions">
                   <button type="button" class="btn-row-edit" data-action="edit" data-id="${escapeHtml(slide.id)}">Edit</button>
-                  <button type="button" class="btn-row-del" data-action="delete" data-id="${escapeHtml(slide.id)}" ${
-              slide.isSupport ? "disabled" : ""
-            }>Hapus</button>
+                  <button type="button" class="btn-row-del" data-action="delete" data-id="${escapeHtml(slide.id)}">Hapus</button>
                 </div>
               </div>
             `;
@@ -920,12 +1048,14 @@
         linkListContainerEl.innerHTML = links
           .map((item) => {
             const icon = getLinkBadgeIcon(item.name, item.url);
+            const targetName = getSlideLabelById(item.targetSlideId || "slide-2");
             return `
               <div class="link-item-card">
                 <div class="link-info">
                   <div class="link-title-row">
                     <span class="link-icon-badge">${icon}</span>
                     <span>${escapeHtml(item.name)}</span>
+                    <span class="link-slide-tag">${escapeHtml(targetName)}</span>
                   </div>
                   <div class="link-url-text">${escapeHtml(item.url)}</div>
                 </div>
@@ -938,7 +1068,6 @@
           .join("");
       }
 
-      // Submit Custom Slide (Edit atau Tambah Baru)
       customSlideFormEl.addEventListener("submit", function (e) {
         e.preventDefault();
 
@@ -962,11 +1091,14 @@
           });
           persistAll();
           renderSlideList();
+          renderSlideTargetSelector();
+          renderLinkList();
           resetSlideForm();
           showToast("Perubahan slide berhasil disimpan!");
         } else {
+          const newId = "slide-" + Date.now();
           const newSlide = {
-            id: "slide-" + Date.now(),
+            id: newId,
             title: titleVal,
             bio: bioVal,
             mediaType: currentMedia.mediaType,
@@ -975,14 +1107,16 @@
             isSupport: false
           };
           slides = enforceSupportLast([...slides, newSlide]);
+          selectedTargetSlideId = newId;
           persistAll();
           renderSlideList();
+          renderSlideTargetSelector();
+          renderLinkList();
           resetSlideForm();
           showToast("Slide baru berhasil ditambahkan!");
         }
       });
 
-      // Aksi Edit & Hapus di Daftar Slide
       slideListContainerEl.addEventListener("click", function (e) {
         const btn = e.target.closest("button[data-action]");
         if (!btn) return;
@@ -991,6 +1125,11 @@
         const id = btn.getAttribute("data-id");
         const idx = slides.findIndex((s) => s.id === id);
         if (idx === -1) return;
+
+        if (slides[idx].isSupport) {
+          showToast("Slide Support dikecualikan dari pengaturan edit/hapus.");
+          return;
+        }
 
         if (action === "edit") {
           const target = slides[idx];
@@ -1014,39 +1153,43 @@
           editorSectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
           showToast(`Mengedit Slide #${idx + 1}`);
         } else if (action === "delete") {
-          if (slides[idx].isSupport) {
-            showToast("Slide Support selalu tetap di posisi paling akhir.");
-            return;
-          }
           slides = slides.filter((s) => s.id !== id);
+          links = links.map((l) =>
+            l.targetSlideId === id
+              ? { ...l, targetSlideId: slides.find((s) => !s.isSupport)?.id || "slide-support" }
+              : l
+          );
           persistAll();
           renderSlideList();
+          renderSlideTargetSelector();
+          renderLinkList();
           if (editSlideIdEl.value === id) resetSlideForm();
           showToast("Slide dihapus.");
         }
       });
 
-      // Tambah Custom Link
       customLinkFormEl.addEventListener("submit", function (e) {
         e.preventDefault();
         const urlVal = linkUrlInputEl.value.trim();
         const nameVal = linkLabelInputEl.value.trim();
         if (!urlVal || !nameVal) return;
 
+        const targetId = selectedTargetSlideId || linkTargetSlideSelectEl.value || "slide-2";
         links.push({
           id: "link-" + Date.now(),
           name: nameVal,
-          url: urlVal
+          url: urlVal,
+          targetSlideId: targetId
         });
 
         linkUrlInputEl.value = "";
         linkLabelInputEl.value = "";
         persistAll();
         renderLinkList();
-        showToast(`Link "${nameVal}" ditambahkan.`);
+        renderSlideList();
+        showToast(`Link "${nameVal}" ditambahkan ke ${getSlideLabelById(targetId)}.`);
       });
 
-      // Hapus Custom Link
       linkListContainerEl.addEventListener("click", function (e) {
         const btn = e.target.closest("button[data-link-id]");
         if (!btn) return;
@@ -1054,19 +1197,20 @@
         links = links.filter((item) => item.id !== linkId);
         persistAll();
         renderLinkList();
+        renderSlideList();
         showToast("Link dihapus.");
       });
 
-      // Simpan Semua Pengaturan, Slide & Promo
       btnSaveAllSettingsEl.addEventListener("click", function () {
         persistAll();
-        showToast("Semua pengaturan, custom slide, link & PIN admin tersimpan!");
+        showToast("Semua pengaturan slide, link sosmed & PIN admin tersimpan!");
       });
 
       loadAll();
       persistAll();
       updateBioCounter();
       renderSlideList();
+      renderSlideTargetSelector();
       renderLinkList();
     })();
   </script>
