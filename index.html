@@ -3,272 +3,1367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYLIC STR - Maintenance</title>
+  <title>RYLIC STORE — rylicstr.id</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      background-color: #060b16;
+      color: #f8fafc;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top left, #0f2c42, #071521 55%, #040b12 100%);
-      color: #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 18px 14px 32px;
-      position: relative;
       overflow-x: hidden;
-    }
-
-    /* Watermark background - presisi di tengah layar & tidak miring */
-    .watermark-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .watermark-bg img {
-      width: min(72vw, 380px);
-      height: auto;
-      opacity: 0.14;
-      transform: rotate(0deg) translateZ(0);
-      object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 480px;
       position: relative;
+    }
+
+
+    .logo-bg-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(88vw, 540px);
+      height: min(88vw, 540px);
       z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      pointer-events: none;
+      background-image: var(--bg-logo-url, url('data:image/webp;base64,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'));
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: contain;
+      opacity: 0.145;
+      transform: translate3d(-50%, -50%, 0);
     }
 
-    /* Liquid Glass Card */
-    .glass {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Header */
-    .header {
-      border-radius: 999px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #020810;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      color: #38bdf8;
+    .ambient-bg {
+      position: fixed;
+      top: -5%;
+      left: -5%;
+      width: 110vw;
+      height: 110vh;
+      z-index: 0;
       overflow: hidden;
-      flex-shrink: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.18) 0%, transparent 54%),
+        linear-gradient(160deg, #060b16 0%, #091326 48%, #070d1b 100%);
+      transform: translateZ(0);
     }
 
-    .brand-logo img {
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.36;
+      transform: translateZ(0);
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.72), rgba(37, 99, 235, 0));
+      top: -50px;
+      left: -45px;
+    }
+
+    .orb-2 {
+      width: 310px;
+      height: 310px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.62), rgba(99, 102, 241, 0));
+      bottom: 6%;
+      right: -70px;
+    }
+
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(186, 230, 253, 0.06) 50%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+      backdrop-filter: blur(12px) saturate(130%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 10px 24px -10px rgba(2, 8, 23, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42);
+      transform: translateZ(0);
+      overflow: hidden;
+    }
+
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .view-animate {
+      animation: viewReveal 0.25s ease-out forwards;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      pointer-events: none;
+    }
+
+    .liquid-card {
+      position: relative;
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(186, 230, 253, 0.05) 55%,
+        rgba(255, 255, 255, 0.025) 100%
+      );
+      backdrop-filter: blur(10px) saturate(125%);
+      -webkit-backdrop-filter: blur(10px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top-color: rgba(255, 255, 255, 0.38);
+      box-shadow:
+        0 8px 20px -10px rgba(2, 8, 23, 0.42),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.38);
+      transform: translateZ(0);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .liquid-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      pointer-events: none;
+    }
+
+    .liquid-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(186, 230, 253, 0.55);
+    }
+
+    .liquid-pill {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 10px rgba(2, 8, 23, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .liquid-pill.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.8), rgba(45, 212, 191, 0.7));
+      border-color: rgba(224, 242, 254, 0.78);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.32), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .hero-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hero-slide {
+      flex: 0 0 100%;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      scroll-snap-align: start;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
     }
 
-    .brand-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+    @keyframes hilangTimbul {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.12; transform: scale(0.985); }
+    }
+    .hilang-timbul-anim {
+      animation: hilangTimbul 2.8s ease-in-out infinite;
+      will-change: opacity, transform;
     }
 
-    .brand-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    @keyframes socialPairIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0px) scale(1); }
     }
-
-    .brand-name {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #ffffff;
+    @keyframes socialPairOut {
+      0% { opacity: 1; transform: translateY(0px) scale(1); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.98); }
     }
-
-    .badge-maint {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(234, 179, 8, 0.18);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fde047;
+    .social-link-anim {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(2, 8, 23, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      animation: socialPairIn 0.35s ease-out var(--stagger-delay, 0s) both;
     }
-
-    .badge-maint .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #facc15;
-      box-shadow: 0 0 8px #facc15;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: rgba(226, 232, 240, 0.78);
-    }
-
-    .visitor-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      white-space: nowrap;
-    }
-
-    .visitor-pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2dd4bf;
-      box-shadow: 0 0 8px #2dd4bf;
-    }
-
-    /* Maintenance Card */
-    .card {
-      border-radius: 26px;
-      padding: 34px 22px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fde047;
-    }
-
-    .pill-mode {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fde047;
-    }
-
-    .card h1 {
-      font-size: 22px;
-      line-height: 1.3;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .card p {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: rgba(226, 232, 240, 0.85);
-      max-width: 380px;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: rgba(226, 232, 240, 0.72);
-      margin-top: 6px;
+    .social-link-anim.is-exiting {
+      animation: socialPairOut 0.32s ease-in var(--stagger-delay, 0s) forwards;
     }
   </style>
 </head>
-<body>
-  <div class="watermark-bg" aria-hidden="true">
-    <img src="logo-rylic.png" alt="" onerror="this.style.display='none'" />
-  </div>
+<body class="antialiased selection:bg-sky-300/30 selection:text-white">
 
-  <main class="container">
-    <header class="header glass">
-      <div class="brand">
-        <div class="brand-logo">
-          <img src="logo-rylic.png" alt="RYLIC" onerror="this.style.display='none'; this.parentElement.textContent='R';" />
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div id="logoBgOverlay" class="logo-bg-overlay" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-2xl mx-auto px-4 pt-5 pb-16">
+
+    <!-- Top Liquid Header -->
+    <header class="liquid-glass rounded-3xl px-4 py-3 mb-4 flex items-center justify-between gap-3">
+      <div id="adminLogoTrigger" class="flex items-center gap-3 select-none min-w-0 cursor-pointer" title="RYLIC STORE"
+           onclick="handleLogoAdminTap()"
+           onpointerdown="startLogoAdminLongPress()"
+           onpointerup="cancelLogoAdminLongPress()"
+           onpointercancel="cancelLogoAdminLongPress()"
+           onpointerleave="cancelLogoAdminLongPress()">
+        <div id="brandLogoBox" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-white/25 via-sky-300/25 to-teal-300/20 border border-white/35 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] overflow-hidden shrink-0">
+          <span id="brandLogoFallback" class="font-extrabold text-base tracking-tight bg-gradient-to-br from-white to-sky-100 bg-clip-text text-transparent">R</span>
+          <img id="brandLogoImg" src="" alt="Logo R" class="hidden w-full h-full object-cover" />
         </div>
-        <div class="brand-info">
-          <div class="brand-top">
-            <span class="brand-name">RYLIC STR</span>
-            <span class="badge-maint"><span class="dot"></span>Maintenance</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="storeTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight text-white truncate">RYLIC STORE</h1>
+            <span id="storeStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1 shrink-0">
+              <span id="storeStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+              <span id="storeStatusText">Online</span>
+            </span>
           </div>
-          <span class="brand-sub">Enjoy your experience</span>
+          <p id="storeDomainDisplay" class="text-[11px] text-sky-100/80 font-medium truncate">rylicstr.vercel.app</p>
         </div>
       </div>
 
-      <div class="visitor-pill">
-        <span class="dot"></span>
-        <span>Visitor : <strong id="visitorCount">98</strong></span>
+      <div id="publicVisitorBadge" class="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_12px_rgba(2,8,23,0.2)] shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+        <span class="text-xs text-white leading-none">Visitor : <strong id="publicTotalVisitors" class="font-bold text-white">0</strong></span>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="homeNavBtn" onclick="closePackageView()" class="hidden p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white transition" title="Kembali ke Beranda">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </button>
       </div>
     </header>
 
-    <section class="card glass">
-      <div class="icon-box">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
+    <!-- BANNER PROMO PER WAKTU -->
+    <section id="activePromoBanner" class="hidden liquid-glass rounded-2xl px-4 py-2.5 mb-3.5 border border-amber-300/45 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span id="promoBadgeLabel" class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-amber-400/25 border border-amber-300/50 text-amber-200 shrink-0">PROMO</span>
+          <p id="promoTitleText" class="text-xs sm:text-sm font-extrabold text-white truncate"></p>
+        </div>
+        <p id="promoDescText" class="text-[11px] text-amber-100/85 truncate mt-0.5"></p>
       </div>
-
-      <span class="pill-mode">MAINTENANCE MODE</span>
-      <h1>Sedang Maintenance / Pembaruan Sistem</h1>
-      <p>Mohon maaf, layanan katalog sementara dinonaktifkan karena sedang ada pembaruan sistem. Silakan kembali beberapa saat lagi.</p>
+      <span id="promoCountdownText" class="px-2.5 py-1 rounded-xl bg-slate-950/50 border border-amber-200/35 text-[10px] font-bold text-amber-200 whitespace-nowrap shrink-0"></span>
     </section>
 
-    <footer class="footer">
-      © 2026 RYLIC STR • All Rights Reserved
+    <!-- MAINTENANCE SCREEN -->
+    <section id="maintenanceScreen" class="hidden liquid-glass rounded-3xl p-7 sm:p-9 text-center border border-amber-300/35 mb-6">
+      <div class="w-16 h-16 rounded-2xl bg-amber-400/20 border border-amber-300/45 flex items-center justify-center mx-auto mb-4 text-amber-200">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-amber-400/20 border border-amber-300/40 text-amber-200 mb-3">
+        MAINTENANCE MODE
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+        Sedang Maintenance / Pembaruan Sistem
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-200/85 max-w-md mx-auto leading-relaxed">
+        Mohon maaf, layanan katalog sementara dinonaktifkan karena sedang ada pembaruan sistem. Silakan kembali beberapa saat lagi.
+      </p>
+    </section>
+
+    <!-- VIEW 1: BERANDA UTAMA -->
+    <div id="homeView">
+      <section class="liquid-glass rounded-3xl mb-4 relative overflow-hidden"
+               onmouseenter="pauseHeroAutoSlide()"
+               onmouseleave="resumeHeroAutoSlide()"
+               ontouchstart="pauseHeroAutoSlide()"
+               ontouchend="resumeHeroAutoSlide()">
+        <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-300/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-teal-300/15 blur-2xl pointer-events-none"></div>
+
+        <div id="heroCarousel" onscroll="updateHeroDots()" class="hero-carousel no-scrollbar"></div>
+
+        <div id="heroDotsContainer" class="flex items-center justify-center gap-2 pb-2.5"></div>
+      </section>
+
+      <div class="mb-4 space-y-2.5">
+        <div class="relative">
+          <svg class="w-4 h-4 text-sky-100/75 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Cari layanan" oninput="renderCatalog()" class="w-full liquid-glass rounded-2xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-200/70 focus:outline-none focus:border-sky-300/60" />
+        </div>
+
+        <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <main id="catalogGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3.5"></main>
+
+      <div id="emptyState" class="hidden liquid-glass rounded-3xl p-8 text-center mt-4">
+        <p class="text-sm text-slate-200 font-medium">Layanan tidak ditemukan.</p>
+      </div>
+    </div>
+
+    <!-- VIEW 2: HALAMAN PAKET / PRICELIST -->
+    <div id="packageDetailView" class="hidden view-animate space-y-4">
+      <div class="liquid-glass rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+        <img id="pkgHeaderBgBlur" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 blur-xl scale-110 pointer-events-none" />
+        <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+          <button onclick="closePackageView()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/30 text-xs font-bold text-white transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>Kembali</span>
+          </button>
+          <span id="pkgHeaderCat" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-400/20 border border-sky-200/40 text-sky-100">
+            Kategori
+          </span>
+        </div>
+
+        <div class="relative z-10 flex items-center gap-3.5">
+          <img id="pkgHeaderCover" src="" alt="" class="w-16 h-16 rounded-2xl object-cover border border-white/35 shadow-lg shrink-0" />
+          <div class="min-w-0 flex-1">
+            <h2 id="pkgHeaderTitle" class="text-lg sm:text-xl font-extrabold text-white leading-tight truncate">Judul Layanan</h2>
+            <p id="pkgHeaderSub" class="text-xs text-sky-100/80 mt-0.5 line-clamp-2">Subjudul layanan</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="pkgTierPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+
+      <div id="packageCardsContainer" class="space-y-3.5"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-[11px] text-slate-300/80">
+      <p>© <span id="yearNow"></span> <span id="footerStoreName">RYLIC STORE</span> • All Rights Reserved</p>
     </footer>
-  </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://wsihnsojnhbdkxmyoylr.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_muqXDC0jyMxjfWztGV3Rhw_wF_LNg0l';
+    const SUPABASE_TABLE = 'store_config';
+    const SUPABASE_ROW_ID = 'main';
+    const STORAGE_KEY = 'rylic_store_v6_data';
+    const AUTO_SLIDE_MS = 10000;
+    const MAX_SLIDE_BIO = 250;
+
+    function escAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/'/g, '&#39;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function createGalleryPlaceholder(labelText = 'RYLIC STORE') {
+      const safe = String(labelText || 'RYLIC STORE').slice(0, 20);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="500" fill="url(#g)"/>
+        <rect x="30" y="30" width="440" height="440" rx="36" fill="rgba(255,255,255,0.03)" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
+        <text x="250" y="255" font-family="sans-serif" font-size="24" font-weight="800" fill="#e2e8f0" text-anchor="middle">${safe}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_HERO_SLIDES = [
+      {
+        id: 'slide-1',
+        title: 'Everything You Need, In One Place',
+        bio: 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.',
+        mediaType: 'none',
+        mediaSrc: '',
+        mediaName: '',
+        isSupport: false
+      },
+      {
+        id: 'slide-2',
+        title: '',
+        bio: 'Jangan lupa follow',
+        mediaType: 'none',
+        mediaSrc: '',
+        mediaName: '',
+        isSupport: false
+      },
+      {
+        id: 'slide-support',
+        title: 'SUPPORT',
+        bio: 'Terima kasih sudah menjadi bagian dari RYLIC STR',
+        mediaType: 'none',
+        mediaSrc: '',
+        mediaName: '',
+        isSupport: true
+      }
+    ];
+
+    function enforceSupportLastSlides(list) {
+      const regular = [];
+      const support = [];
+      for (const item of (Array.isArray(list) ? list : [])) {
+        if (!item) continue;
+        if (item.isSupport || String(item.id || '').toLowerCase().includes('support')) {
+          support.push({
+            id: item.id || 'slide-support',
+            title: item.title || 'SUPPORT',
+            bio: (item.bio || item.subtitle || 'Terima kasih sudah menjadi bagian dari RYLIC STR').slice(0, MAX_SLIDE_BIO),
+            mediaType: item.mediaType || 'none',
+            mediaSrc: item.mediaSrc || '',
+            mediaName: item.mediaName || '',
+            isSupport: true
+          });
+        } else {
+          regular.push({
+            id: item.id || ('slide-' + Date.now() + '-' + Math.floor(Math.random() * 999)),
+            title: item.title || '',
+            bio: (item.bio || item.subtitle || '').slice(0, MAX_SLIDE_BIO),
+            mediaType: item.mediaType || 'none',
+            mediaSrc: item.mediaSrc || '',
+            mediaName: item.mediaName || '',
+            isSupport: false
+          });
+        }
+      }
+      if (support.length === 0) {
+        support.push(JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES[2])));
+      }
+      return [...regular, ...support];
+    }
+
+    const commonBiasaFeatures = [
+      'Cek progress pengiriman Like',
+      'Pengiriman ± 1.000 Like per Hari',
+      'Proses pengiriman cukup menggunakan ID Free Fire',
+      'Like otomatis masuk, tapi masuknya bertahap sampai target pembelian Like terpenuhi',
+      'SUPPORT FOR REGION : ID • SG • RU • ME • VN • BD • PK • EU • TW • TH'
+    ];
+
+    const commonVipFeatures = [
+      'Cek progress pengiriman Like',
+      'Pengiriman ± 2.000 Like per Hari (Proses Lebih Cepat)',
+      'Proses pengiriman cukup menggunakan ID Free Fire',
+      'Like otomatis masuk, tapi masuknya bertahap sampai target pembelian Like terpenuhi',
+      'SUPPORT FOR REGION : ID • SG • RU • ME • VN • BD • PK • EU • TW • TH • BR • IN • US'
+    ];
+
+    const defaultState = {
+      settings: {
+        storeName: 'RYLIC STORE',
+        storeDomain: 'rylicstr.vercel.app',
+        slide1IdentityText: 'RYLIC STORE • rylicstr.vercel.app',
+        heroHeadline: 'Everything You Need, In One Place',
+        heroSub: 'Jelajahi berbagai layanan game, sosial media, dan kebutuhan digital lainnya dengan mudah melalui RYLIC STORE.',
+        slide2Title: 'Jangan lupa follow',
+        slide3Title: 'Terima kasih',
+        slide3Subtitle: 'Terima kasih sudah menjadi bagian dari RYLIC STR',
+        slide3ButtonText: 'SUPPORT',
+        waNumber: '6281234567890',
+        tiktokUrl: '',
+        maintenanceMode: false,
+        customLinks: [],
+        heroSlides: JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES)),
+        logoRDataUrl: '',
+        promo: {
+          enabled: false,
+          badge: 'PROMO TERBATAS',
+          title: '',
+          description: '',
+          startAt: '',
+          endAt: ''
+        }
+      },
+      items: [
+        {
+          id: 'item-suntik-like',
+          title: 'Suntik Like Profil FF',
+          subtitle: '11 Paket • Paket Biasa & Paket VIP',
+          category: 'Gaming',
+          action: 'packages',
+          url: '',
+          cover: createGalleryPlaceholder('Suntik Like FF'),
+          packages: [
+            { id: 'pkg-b1', badge: '★ PAKET BIASA', title: '3.500 LIKE', price: 'Rp 60.000', features: ['Estimasi proses pengiriman ± 3 Hari', 'Stok 30 • Aman No Banned', ...commonBiasaFeatures] },
+            { id: 'pkg-b2', badge: '★ PAKET BIASA', title: '7.500 LIKE', price: 'Rp 139.000', features: ['Estimasi proses pengiriman ± 7 Hari', 'Stok 30 • Aman No Banned', ...commonBiasaFeatures] },
+            { id: 'pkg-b3', badge: '★ PAKET BIASA', title: '15.000 LIKE', price: 'Rp 259.000', features: ['Estimasi proses pengiriman ± 15 Hari', 'Stok 30 • Aman No Banned', ...commonBiasaFeatures] },
+            { id: 'pkg-b4', badge: '★ PAKET BIASA', title: '30.000 LIKE', price: 'Rp 510.000', features: ['Estimasi proses pengiriman ± 30 Hari', 'Stok 30 • Aman No Banned', ...commonBiasaFeatures] },
+            { id: 'pkg-b5', badge: '★ PAKET BIASA', title: '60.000 LIKE', price: 'Rp 1.009.000', features: ['Estimasi proses pengiriman ± 60 Hari', 'Stok 30 • Aman No Banned', ...commonBiasaFeatures] },
+            { id: 'pkg-b6', badge: '★ PAKET BIASA', title: '120.000 LIKE', price: 'Rp 2.009.000', features: ['Estimasi proses pengiriman ± 120 Hari', 'Stok 30 • Aman No Banned', ...commonBiasaFeatures] },
+            { id: 'pkg-v1', badge: '👑 PAKET VIP', title: '2.000 LIKE', price: 'Rp 105.000', features: ['Estimasi proses pengiriman ± 1 Hari', 'Aman No Banned • Prioritas', ...commonVipFeatures] },
+            { id: 'pkg-v2', badge: '👑 PAKET VIP', title: '6.000 LIKE', price: 'Rp 249.000', features: ['Estimasi proses pengiriman ± 3 Hari', 'Aman No Banned • Prioritas', ...commonVipFeatures] },
+            { id: 'pkg-v3', badge: '👑 PAKET VIP', title: '12.000 LIKE', price: 'Rp 494.000', features: ['Estimasi proses pengiriman ± 6 Hari', 'Aman No Banned • Prioritas', ...commonVipFeatures] },
+            { id: 'pkg-v4', badge: '👑 PAKET VIP', title: '24.000 LIKE', price: 'Rp 989.000', features: ['Estimasi proses pengiriman ± 12 Hari', 'Aman No Banned • Prioritas', ...commonVipFeatures] },
+            { id: 'pkg-v5', badge: '👑 PAKET VIP', title: '120.000 LIKE', price: 'Rp 4.989.000', features: ['Estimasi proses pengiriman ± 60 Hari', 'Aman No Banned • Prioritas', ...commonVipFeatures] }
+          ]
+        },
+        { id: 'item-hd-foto', title: 'Jasa HD Foto', subtitle: 'Jernih & Tajam • Fast Process', category: 'Editing', action: 'whatsapp', url: '', cover: createGalleryPlaceholder('Jasa HD Foto'), packages: [] },
+        { id: 'item-hd-video', title: 'Jasa HD Video', subtitle: '60FPS Smooth • Anti Pecah', category: 'Editing', action: 'whatsapp', url: '', cover: createGalleryPlaceholder('Jasa HD Video'), packages: [] },
+        { id: 'item-sw-hd', title: 'Jasa SW HD', subtitle: 'Story WA Bening • Anti Kompres', category: 'Editing', action: 'whatsapp', url: '', cover: createGalleryPlaceholder('Jasa SW HD'), packages: [] },
+        { id: 'item-joki-ff', title: 'Jasa Joki Akun FF', subtitle: 'Push Rank & GLW Aman Cepat', category: 'Gaming', action: 'whatsapp', url: '', cover: createGalleryPlaceholder('Joki Akun FF'), packages: [] }
+      ]
+    };
+
+    function normalizeState(parsed) {
+      if (!parsed || typeof parsed !== 'object') {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+      const rawSettings = parsed.settings || {};
+      const storeName = rawSettings.storeName || defaultState.settings.storeName;
+      const storeDomain = rawSettings.storeDomain || defaultState.settings.storeDomain;
+
+      let migratedSlides;
+      if (Array.isArray(rawSettings.heroSlides) && rawSettings.heroSlides.length > 0) {
+        migratedSlides = enforceSupportLastSlides(rawSettings.heroSlides);
+      } else {
+        const legacyExtras = Array.isArray(rawSettings.customSlides)
+          ? rawSettings.customSlides.map(cs => ({
+              id: cs.id || ('slide-' + Date.now() + '-' + Math.floor(Math.random() * 999)),
+              title: cs.title || '',
+              bio: (cs.subtitle || cs.bio || '').slice(0, MAX_SLIDE_BIO),
+              mediaType: cs.mediaType || 'none',
+              mediaSrc: cs.mediaSrc || '',
+              mediaName: cs.mediaName || '',
+              isSupport: false
+            }))
+          : [];
+        migratedSlides = enforceSupportLastSlides([
+          {
+            id: 'slide-1',
+            title: rawSettings.heroHeadline || DEFAULT_HERO_SLIDES[0].title,
+            bio: (rawSettings.heroSub || DEFAULT_HERO_SLIDES[0].bio).slice(0, MAX_SLIDE_BIO),
+            mediaType: 'none',
+            mediaSrc: '',
+            mediaName: '',
+            isSupport: false
+          },
+          {
+            id: 'slide-2',
+            title: '',
+            bio: (rawSettings.slide2Title || DEFAULT_HERO_SLIDES[1].bio).slice(0, MAX_SLIDE_BIO),
+            mediaType: 'none',
+            mediaSrc: '',
+            mediaName: '',
+            isSupport: false
+          },
+          ...legacyExtras,
+          {
+            id: 'slide-support',
+            title: rawSettings.slide3ButtonText || 'SUPPORT',
+            bio: (rawSettings.slide3Subtitle || rawSettings.slide3Title || DEFAULT_HERO_SLIDES[2].bio).slice(0, MAX_SLIDE_BIO),
+            mediaType: 'none',
+            mediaSrc: '',
+            mediaName: '',
+            isSupport: true
+          }
+        ]);
+      }
+
+      const rawLinks = Array.isArray(rawSettings.customLinks) ? rawSettings.customLinks : [];
+      const normalizedLinks = rawLinks.map(l => ({
+        id: l.id || ('lnk-' + Date.now() + '-' + Math.floor(Math.random() * 999)),
+        url: l.url || '',
+        label: l.label || l.name || '',
+        targetSlideId: l.targetSlideId || 'slide-2'
+      }));
+
+      return {
+        settings: {
+          ...defaultState.settings,
+          ...rawSettings,
+          storeName,
+          storeDomain,
+          slide1IdentityText: typeof rawSettings.slide1IdentityText === 'string' && rawSettings.slide1IdentityText.trim()
+            ? rawSettings.slide1IdentityText
+            : `${storeName} • ${storeDomain}`,
+          maintenanceMode: Boolean(rawSettings.maintenanceMode),
+          customLinks: normalizedLinks,
+          heroSlides: migratedSlides,
+          logoRDataUrl: typeof rawSettings.logoRDataUrl === 'string' ? rawSettings.logoRDataUrl : '',
+          promo: {
+            ...defaultState.settings.promo,
+            ...(rawSettings.promo || {})
+          }
+        },
+        items: Array.isArray(parsed.items) ? parsed.items : JSON.parse(JSON.stringify(defaultState.items)),
+        stats: parsed.stats || undefined
+      };
+    }
+
+    let appState = loadLocalState();
+    let activeCategory = 'Semua';
+    let currentOpenedServiceId = null;
+    let activePkgTier = 'Semua';
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveLocalState(stateObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {}
+    }
+
+    function supabaseHeaders(extra = {}) {
+      return {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        ...extra
+      };
+    }
+
+    async function fetchStateFromSupabase() {
+      const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=id,data`;
+      const res = await fetch(endpoint, {
+        method: 'GET',
+        headers: supabaseHeaders({ 'Cache-Control': 'no-cache' })
+      });
+      if (!res.ok) throw new Error(`Supabase GET gagal (${res.status})`);
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+        return normalizeState(rows[0].data);
+      }
+      return null;
+    }
+
+    async function syncVisitorStatsToSupabase(statsObj) {
+      try {
+        const latestCloud = await fetchStateFromSupabase();
+        const baseState = latestCloud || appState;
+        baseState.stats = statsObj;
+        appState = baseState;
+        saveLocalState(appState);
+
+        const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`;
+        await fetch(endpoint, {
+          method: 'POST',
+          headers: supabaseHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify([{ id: SUPABASE_ROW_ID, data: appState }])
+        });
+      } catch (e) {
+        // Abaikan jika offline
+      }
+    }
+
+    /* Promo Per Waktu */
+    function getActivePromo() {
+      const promo = appState.settings?.promo;
+      if (!promo || !promo.enabled) return null;
+      const now = Date.now();
+      const startMs = promo.startAt ? new Date(promo.startAt).getTime() : null;
+      const endMs = promo.endAt ? new Date(promo.endAt).getTime() : null;
+      if (startMs && !isNaN(startMs) && now < startMs) return null;
+      if (endMs && !isNaN(endMs) && now > endMs) return null;
+      if (!promo.title && !promo.description) return null;
+      return { ...promo, endMs: (endMs && !isNaN(endMs)) ? endMs : null };
+    }
+
+    function formatRemainingTime(diffMs) {
+      if (diffMs <= 0) return 'Berakhir';
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (days > 0) return `Sisa ${days}h ${hours}j`;
+      if (hours > 0) return `Sisa ${hours}j ${mins}m`;
+      return `Sisa ${mins}m ${secs}d`;
+    }
+
+    function updatePromoBanner() {
+      const banner = document.getElementById('activePromoBanner');
+      if (!banner) return;
+      const active = getActivePromo();
+      if (!active) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      document.getElementById('promoBadgeLabel').textContent = active.badge || 'PROMO';
+      document.getElementById('promoTitleText').textContent = active.title || 'Promo Spesial';
+      document.getElementById('promoDescText').textContent = active.description || '';
+      const cdEl = document.getElementById('promoCountdownText');
+      if (active.endMs) {
+        cdEl.textContent = formatRemainingTime(active.endMs - Date.now());
+        cdEl.classList.remove('hidden');
+      } else {
+        cdEl.classList.add('hidden');
+      }
+    }
+
+    setInterval(updatePromoBanner, 1000);
+
+    function renderBrandLogo() {
+      const dataUrl = (appState.settings.logoRDataUrl || '').trim();
+      const logoImg = document.getElementById('brandLogoImg');
+      const logoFallback = document.getElementById('brandLogoFallback');
+
+      if (logoImg && logoFallback) {
+        if (dataUrl) {
+          logoImg.src = dataUrl;
+          logoImg.classList.remove('hidden');
+          logoFallback.classList.add('hidden');
+        } else {
+          logoImg.src = '';
+          logoImg.classList.add('hidden');
+          logoFallback.classList.remove('hidden');
+        }
+      }
+    }
+
+    function applyActiveScreen() {
+      const isMaint = Boolean(appState.settings.maintenanceMode);
+      const badge = document.getElementById('storeStatusBadge');
+      const dot = document.getElementById('storeStatusDot');
+      const statusText = document.getElementById('storeStatusText');
+
+      const maintScreen = document.getElementById('maintenanceScreen');
+      const homeView = document.getElementById('homeView');
+      const pkgView = document.getElementById('packageDetailView');
+      const homeNavBtn = document.getElementById('homeNavBtn');
+
+      if (isMaint) {
+        badge.className = 'px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[10px] font-bold text-amber-200 flex items-center gap-1 shrink-0';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+        statusText.textContent = 'Maintenance';
+      } else {
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-200 flex items-center gap-1 shrink-0';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300';
+        statusText.textContent = 'Online';
+      }
+
+      maintScreen.classList.add('hidden');
+      homeView.classList.add('hidden');
+      pkgView.classList.add('hidden');
+      homeNavBtn.classList.add('hidden');
+
+      if (isMaint) {
+        maintScreen.classList.remove('hidden');
+        return;
+      }
+
+      if (currentOpenedServiceId) {
+        pkgView.classList.remove('hidden');
+        homeNavBtn.classList.remove('hidden');
+      } else {
+        homeView.classList.remove('hidden');
+      }
+    }
+
+    const CLEAN_WA_ICON = `<svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>`;
+
+    function detectLinkMeta(url, customLabel) {
+      const lower = (url || '').toLowerCase();
+      const lblLower = (customLabel || '').toLowerCase();
+      if (lower.includes('whatsapp.com/channel') || lblLower.includes('saluran') || lblLower.includes('channel')) {
+        return { label: customLabel || 'Saluran WhatsApp', icon: CLEAN_WA_ICON, color: 'from-emerald-400/25 to-teal-400/20 border-emerald-300/40 text-emerald-100' };
+      }
+      if (lower.includes('wa.me') || lower.includes('whatsapp.com') || lblLower.includes('wa') || lblLower.includes('whatsapp')) {
+        return { label: customLabel || 'WhatsApp', icon: CLEAN_WA_ICON, color: 'from-emerald-400/25 to-teal-400/20 border-emerald-300/40 text-emerald-100' };
+      }
+      if (lower.includes('tiktok.com') || lblLower.includes('tiktok')) {
+        return { label: customLabel || 'TikTok', icon: `<svg class="w-4 h-4 text-cyan-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`, color: 'from-sky-400/25 to-cyan-400/20 border-sky-300/40 text-sky-100' };
+      }
+      if (lower.includes('youtube.com') || lower.includes('youtu.be') || lblLower.includes('youtube') || lblLower.includes('yt')) {
+        return { label: customLabel || 'YouTube', icon: `<svg class="w-4 h-4 text-rose-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`, color: 'from-rose-400/25 to-orange-400/20 border-rose-300/40 text-rose-100' };
+      }
+      let fallbackHost = 'Kunjungi Link';
+      try { fallbackHost = new URL(url).hostname.replace('www.', ''); } catch (e) {}
+      return { label: customLabel || fallbackHost, icon: `<svg class="w-4 h-4 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`, color: 'from-white/20 to-white/10 border-white/30 text-white' };
+    }
+
+    let currentHeroIndex = 0;
+    let heroAutoTimer = null;
+    let totalSlidesCount = 3;
+    let slideRotationTimers = [];
+    let slideRotationSwapTimeouts = [];
+
+    function clearAllSlideLinkTimers() {
+      slideRotationTimers.forEach(t => clearInterval(t));
+      slideRotationSwapTimeouts.forEach(t => clearTimeout(t));
+      slideRotationTimers = [];
+      slideRotationSwapTimeouts = [];
+    }
+
+    function isSupportOrDonationLink(item) {
+      const u = (item?.url || '').toLowerCase();
+      const l = (item?.label || '').toLowerCase();
+      return (
+        u.includes('sociabuzz') || u.includes('saweria') || u.includes('trakteer') ||
+        u.includes('ko-fi') || u.includes('buymeacoffee') || l.includes('support') ||
+        l.includes('sociabuzz') || l.includes('donasi') || l.includes('donate')
+      );
+    }
+
+    function buildSlideMediaBackdrop(sl) {
+      if (!sl || !sl.mediaSrc || sl.mediaType === 'none') return '';
+      if (sl.mediaType === 'video') {
+        return `<video src="${escAttr(sl.mediaSrc)}" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"></video>`;
+      }
+      return `<img src="${escAttr(sl.mediaSrc)}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />`;
+    }
+
+    function renderLinksInsideSlideContainer(containerId, slideId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const allLinks = Array.isArray(appState.settings.customLinks) ? appState.settings.customLinks : [];
+      const links = allLinks.filter(item => {
+        const target = item.targetSlideId || 'slide-2';
+        return target === slideId && !(slideId === 'slide-2' && isSupportOrDonationLink(item));
+      });
+
+      if (links.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      const pageSize = 2;
+      const totalBatches = Math.ceil(links.length / pageSize);
+      let batchIdx = 0;
+
+      function paintBatch() {
+        const start = batchIdx * pageSize;
+        const pair = links.slice(start, start + pageSize);
+        container.innerHTML = pair.map((item, i) => {
+          const meta = detectLinkMeta(item.url, item.label);
+          const staggerDelay = (i * 0.08).toFixed(2) + 's';
+          return `
+            <a href="${escAttr(item.url)}" target="_blank" rel="noopener noreferrer"
+               style="--stagger-delay:${staggerDelay};"
+               class="social-link-anim w-full px-3.5 py-2 rounded-xl bg-gradient-to-r ${meta.color} border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition hover:brightness-110">
+              <span class="flex items-center gap-2.5 truncate">${meta.icon}<span class="truncate">${escAttr(meta.label)}</span></span>
+              <span class="text-xs opacity-90 shrink-0">Kunjungi ↗</span>
+            </a>`;
+        }).join('');
+      }
+
+      paintBatch();
+      if (totalBatches > 1) {
+        const intervalId = setInterval(() => {
+          const cards = container.querySelectorAll('.social-link-anim');
+          cards.forEach((el, i) => {
+            el.style.setProperty('--stagger-delay', (i * 0.06).toFixed(2) + 's');
+            el.classList.add('is-exiting');
+          });
+          const timeoutId = setTimeout(() => {
+            batchIdx = (batchIdx + 1) % totalBatches;
+            paintBatch();
+          }, 340);
+          slideRotationSwapTimeouts.push(timeoutId);
+        }, 3400);
+        slideRotationTimers.push(intervalId);
+      }
+    }
+
+    function buildHeroSlidesAndDots() {
+      const s = appState.settings;
+      const carousel = document.getElementById('heroCarousel');
+      const dotsWrap = document.getElementById('heroDotsContainer');
+      if (!carousel || !dotsWrap) return;
+
+      clearAllSlideLinkTimers();
+      s.heroSlides = enforceSupportLastSlides(s.heroSlides);
+      const slidesData = s.heroSlides;
+      const identityText = s.slide1IdentityText || `${s.storeName || 'RYLIC STORE'} • ${s.storeDomain || 'rylicstr.vercel.app'}`;
+
+      carousel.innerHTML = slidesData.map(sl => {
+        const bgMedia = buildSlideMediaBackdrop(sl);
+        const linkSlotId = `slideLinksSlot_${escAttr(sl.id)}`;
+
+        if (sl.isSupport) {
+          const btnText = sl.title || s.slide3ButtonText || 'SUPPORT';
+          const supportBio = sl.bio || s.slide3Subtitle || 'Terima kasih sudah menjadi bagian dari RYLIC STR';
+          return `
+            <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[144px] sm:min-h-[158px]">
+              ${bgMedia}
+              <div class="relative z-10 w-full flex flex-col items-center justify-center">
+                <p id="slide3ThankYouText" class="text-sm sm:text-base font-extrabold text-white tracking-tight mb-2.5 leading-snug max-w-md">
+                  ${escAttr(supportBio)}
+                </p>
+                <div id="supportSlideBtnWrapper" data-btn-label="${escAttr(btnText)}" class="flex items-center justify-center w-full"></div>
+                <div id="${linkSlotId}" class="hidden w-full mt-2 space-y-1.5 flex flex-col items-center justify-center"></div>
+              </div>
+            </div>`;
+        }
+
+        if (sl.id === 'slide-1') {
+          return `
+            <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-center min-h-[144px] sm:min-h-[158px]">
+              ${bgMedia}
+              <div class="relative z-10 w-full">
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-200/90 mb-1 truncate">
+                  ${escAttr(identityText)}
+                </p>
+                ${sl.title ? `<h2 class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-1 leading-snug">${escAttr(sl.title)}</h2>` : ''}
+                ${sl.bio ? `<p class="text-[11px] sm:text-xs text-slate-100/85 font-medium leading-relaxed">${escAttr(sl.bio)}</p>` : ''}
+                <div id="${linkSlotId}" class="hidden w-full mt-2 space-y-1.5 flex flex-col items-center justify-center"></div>
+              </div>
+            </div>`;
+        }
+
+        if (sl.id === 'slide-2') {
+          const headline = sl.bio || sl.title || 'Jangan lupa follow';
+          return `
+            <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[144px] sm:min-h-[158px]">
+              ${bgMedia}
+              <div class="relative z-10 w-full flex flex-col items-center justify-center">
+                ${sl.title ? `<p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-200/90 mb-0.5">${escAttr(sl.title)}</p>` : ''}
+                <h2 class="hilang-timbul-anim text-base sm:text-xl font-extrabold text-white tracking-tight mb-2 leading-snug min-h-[1.6rem] text-center w-full">
+                  ${escAttr(headline)}
+                </h2>
+                <div id="${linkSlotId}" class="w-full space-y-1.5 flex flex-col items-center justify-center"></div>
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="hero-slide px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col items-center justify-center text-center min-h-[144px] sm:min-h-[158px]">
+            ${bgMedia}
+            <div class="relative z-10 w-full flex flex-col items-center justify-center">
+              ${sl.title ? `<h2 class="text-base sm:text-xl font-extrabold text-white tracking-tight mb-1 leading-snug">${escAttr(sl.title)}</h2>` : ''}
+              ${sl.bio ? `<p class="text-xs sm:text-sm text-sky-100/85 font-medium leading-relaxed max-w-md">${escAttr(sl.bio)}</p>` : ''}
+              <div id="${linkSlotId}" class="hidden w-full mt-2 space-y-1.5 flex flex-col items-center justify-center"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      totalSlidesCount = Math.max(1, slidesData.length);
+      if (currentHeroIndex >= totalSlidesCount) currentHeroIndex = 0;
+
+      dotsWrap.innerHTML = Array.from({ length: totalSlidesCount }, (_, i) => `
+        <button type="button" onclick="manualGoHeroSlide(${i})" id="heroDot${i}" aria-label="Slide ${i + 1}"
+                class="${i === currentHeroIndex ? 'h-1.5 w-6 rounded-full bg-sky-300' : 'h-1.5 w-2 rounded-full bg-white/35'} transition-all"></button>
+      `).join('');
+
+      carousel.scrollLeft = carousel.clientWidth * currentHeroIndex;
+
+      slidesData.forEach(sl => {
+        renderLinksInsideSlideContainer(`slideLinksSlot_${sl.id}`, sl.id);
+      });
+      renderSupportSlide();
+    }
+
+    function goHeroSlide(index) {
+      const carousel = document.getElementById('heroCarousel');
+      if (!carousel) return;
+      const slideWidth = carousel.clientWidth || 1;
+      currentHeroIndex = ((index % totalSlidesCount) + totalSlidesCount) % totalSlidesCount;
+      carousel.scrollTo({ left: slideWidth * currentHeroIndex, behavior: 'smooth' });
+      updateHeroDots(currentHeroIndex);
+    }
+
+    function manualGoHeroSlide(index) {
+      goHeroSlide(index);
+      restartHeroAutoSlide();
+    }
+
+    function startHeroAutoSlide() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+      heroAutoTimer = setInterval(() => {
+        if (document.hidden || currentOpenedServiceId) return;
+        goHeroSlide((currentHeroIndex + 1) % totalSlidesCount);
+      }, AUTO_SLIDE_MS);
+    }
+
+    function pauseHeroAutoSlide() {
+      if (heroAutoTimer) {
+        clearInterval(heroAutoTimer);
+        heroAutoTimer = null;
+      }
+    }
+
+    function resumeHeroAutoSlide() {
+      startHeroAutoSlide();
+    }
+
+    function restartHeroAutoSlide() {
+      pauseHeroAutoSlide();
+      startHeroAutoSlide();
+    }
+
+    function updateHeroDots(forcedIdx) {
+      const carousel = document.getElementById('heroCarousel');
+      if (!carousel) return;
+      const slideWidth = carousel.clientWidth || 1;
+      const activeIdx = typeof forcedIdx === 'number'
+        ? forcedIdx
+        : Math.min(totalSlidesCount - 1, Math.max(0, Math.round(carousel.scrollLeft / slideWidth)));
+      currentHeroIndex = activeIdx;
+      for (let i = 0; i < totalSlidesCount; i++) {
+        const dot = document.getElementById('heroDot' + i);
+        if (!dot) continue;
+        dot.className = i === activeIdx
+          ? 'h-1.5 w-6 rounded-full bg-sky-300 transition-all'
+          : 'h-1.5 w-2 rounded-full bg-white/35 transition-all';
+      }
+    }
+
+    function renderSupportSlide() {
+      const s = appState.settings;
+      const btnWrap = document.getElementById('supportSlideBtnWrapper');
+      if (!btnWrap) return;
+      const supportSlide = (s.heroSlides || []).find(sl => sl.isSupport);
+      const btnText = (supportSlide && supportSlide.title) || btnWrap.dataset.btnLabel || s.slide3ButtonText || 'SUPPORT';
+      const links = Array.isArray(s.customLinks) ? s.customLinks : [];
+      const supportEntry = links.find(l => isSupportOrDonationLink(l));
+      let targetHref = '#';
+      let hasValidHref = false;
+      if (supportEntry && (supportEntry.url || '').trim()) {
+        targetHref = supportEntry.url.trim();
+        hasValidHref = true;
+      } else {
+        const waFallback = (s.waNumber || '').replace(/[^0-9]/g, '');
+        if (waFallback) {
+          targetHref = `https://wa.me/${waFallback}?text=${encodeURIComponent('Halo Admin ' + (s.storeName || 'RYLIC STORE') + ', saya butuh support.')}`;
+          hasValidHref = true;
+        }
+      }
+      btnWrap.innerHTML = `
+        <a href="${escAttr(targetHref)}"
+           ${hasValidHref ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault()"'}
+           class="inline-flex items-center justify-center px-5 py-1.5 rounded-full bg-gradient-to-r from-white/25 via-sky-300/25 to-teal-300/25 hover:brightness-110 active:scale-95 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_6px_16px_rgba(2,8,23,0.28)] text-white font-extrabold text-base sm:text-lg tracking-wider uppercase transition">
+          ${escAttr(btnText)}
+        </a>`;
+    }
+
+    function renderAll() {
+      const s = appState.settings;
+      document.getElementById('storeTitleDisplay').textContent = s.storeName;
+      document.getElementById('storeDomainDisplay').textContent = s.storeDomain;
+      document.getElementById('footerStoreName').textContent = s.storeName;
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      renderBrandLogo();
+      updatePromoBanner();
+      buildHeroSlidesAndDots();
+
+      const categories = ['Semua', ...new Set(appState.items.map(i => i.category).filter(Boolean))];
+      if (!categories.includes(activeCategory)) activeCategory = 'Semua';
+
+      document.getElementById('categoryPills').innerHTML = categories.map(cat => `
+        <button data-cat="${escAttr(cat)}" onclick="setCategory(this.dataset.cat)"
+                class="liquid-pill ${activeCategory === cat ? 'active' : 'text-slate-100'} px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
+          ${cat}
+        </button>`).join('');
+
+      applyActiveScreen();
+      renderCatalog();
+      updateVisitorStatsDisplay();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderAll();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = appState.items.filter(item => {
+        const matchCat = activeCategory === 'Semua' || item.category === activeCategory;
+        const matchText = !q || item.title.toLowerCase().includes(q) || (item.subtitle || '').toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const activePromo = getActivePromo();
+
+      grid.innerHTML = filtered.map(item => {
+        const pkgCount = Array.isArray(item.packages) ? item.packages.length : 0;
+        let actionLabel = 'Order WA →';
+        let actionColor = 'text-emerald-200';
+        if (item.action === 'packages') {
+          actionLabel = pkgCount > 0 ? `Lihat ${pkgCount} Paket →` : 'Lihat Paket →';
+          actionColor = 'text-amber-200';
+        } else if (item.action === 'link') {
+          actionLabel = 'Buka Link ↗';
+          actionColor = 'text-sky-200';
+        }
+
+        const coverSrc = item.cover || createGalleryPlaceholder(item.title);
+
+        return `
+          <div onclick="handleCardClick('${escAttr(item.id)}')" class="liquid-card rounded-2xl p-2 cursor-pointer flex flex-col justify-between group">
+            <div>
+              <div class="relative aspect-square rounded-xl overflow-hidden mb-1.5 bg-slate-900/50 border border-white/20">
+                <img src="${escAttr(coverSrc)}" alt="${escAttr(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold bg-slate-950/60 border border-white/30 text-white leading-none">
+                  ${escAttr(item.category || 'Layanan')}
+                </span>
+                ${activePromo ? `
+                  <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[8px] font-extrabold bg-amber-500/85 border border-amber-200/60 text-slate-950 leading-none">
+                    ${escAttr(activePromo.badge || 'PROMO')}
+                  </span>` : ''}
+              </div>
+              <h3 class="font-bold text-[11px] sm:text-xs text-white leading-tight px-0.5 line-clamp-1">${escAttr(item.title)}</h3>
+              <p class="text-[9px] sm:text-[10px] text-slate-200/75 px-0.5 mt-0.5 line-clamp-1">${escAttr(item.subtitle || '')}</p>
+            </div>
+            <div class="mt-1.5 pt-1.5 border-t border-white/15 px-0.5 flex items-center justify-between text-[9px] sm:text-[10px] font-semibold">
+              <span class="${actionColor} truncate">${actionLabel}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function handleCardClick(id) {
+      if (appState.settings.maintenanceMode) {
+        applyActiveScreen();
+        return;
+      }
+      const item = appState.items.find(i => i.id === id);
+      if (!item) return;
+      if (item.action === 'packages') { openPackageView(item.id); return; }
+      if (item.action === 'link' && item.url) { window.open(item.url, '_blank', 'noopener,noreferrer'); return; }
+      openOrderWhatsApp({ serviceTitle: item.title, packageTitle: item.title, price: item.subtitle || 'Tanya Admin' });
+    }
+
+    function openPackageView(serviceId, pushHistory = true) {
+      if (appState.settings.maintenanceMode) {
+        applyActiveScreen();
+        return;
+      }
+      currentOpenedServiceId = serviceId;
+      activePkgTier = 'Semua';
+      if (pushHistory && (!history.state || history.state.view !== 'package' || history.state.serviceId !== serviceId)) {
+        history.pushState({ view: 'package', serviceId: serviceId }, '', '#paket-' + encodeURIComponent(serviceId));
+      }
+      applyActiveScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderPackageDetailView();
+    }
+
+    function closePackageView(fromPopState = false) {
+      if (!fromPopState && history.state && history.state.view === 'package') {
+        history.back();
+        return;
+      }
+      currentOpenedServiceId = null;
+      applyActiveScreen();
+    }
+
+    window.addEventListener('popstate', (event) => {
+      if (event.state && event.state.view === 'package' && event.state.serviceId) {
+        openPackageView(event.state.serviceId, false);
+      } else if (currentOpenedServiceId) {
+        closePackageView(true);
+      }
+    });
+
+    function setPkgTier(tier) { activePkgTier = tier; renderPackageDetailView(); }
+
+    function renderPackageDetailView() {
+      const service = appState.items.find(i => i.id === currentOpenedServiceId);
+      if (!service) { closePackageView(); return; }
+
+      const coverSrc = service.cover || createGalleryPlaceholder(service.title);
+      const bgBlur = document.getElementById('pkgHeaderBgBlur');
+      if (bgBlur) bgBlur.src = coverSrc;
+      document.getElementById('pkgHeaderCover').src = coverSrc;
+      document.getElementById('pkgHeaderCat').textContent = service.category || 'Layanan';
+      document.getElementById('pkgHeaderTitle').textContent = service.title;
+      document.getElementById('pkgHeaderSub').textContent = service.subtitle || '';
+
+      const pkgs = Array.isArray(service.packages) ? service.packages : [];
+      const tiers = ['Semua', ...new Set(pkgs.map(p => p.badge).filter(Boolean))];
+      if (!tiers.includes(activePkgTier)) activePkgTier = 'Semua';
+
+      const tierBar = document.getElementById('pkgTierPills');
+      if (tiers.length <= 2) {
+        tierBar.classList.add('hidden');
+      } else {
+        tierBar.classList.remove('hidden');
+        tierBar.innerHTML = tiers.map(t => `
+          <button data-tier="${escAttr(t)}" onclick="setPkgTier(this.dataset.tier)"
+                  class="liquid-pill ${activePkgTier === t ? 'active' : 'text-slate-100'} px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">
+            ${escAttr(t)}
+          </button>`).join('');
+      }
+
+      const filteredPkgs = pkgs.filter(p => activePkgTier === 'Semua' || p.badge === activePkgTier);
+      const container = document.getElementById('packageCardsContainer');
+      const activePromo = getActivePromo();
+
+      if (filteredPkgs.length === 0) {
+        container.innerHTML = `<div class="liquid-glass rounded-3xl p-8 text-center"><p class="text-sm text-slate-200">Belum ada daftar paket di layanan ini.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filteredPkgs.map(pkg => {
+        const features = Array.isArray(pkg.features) ? pkg.features : [];
+        const isVip = (pkg.badge || '').toUpperCase().includes('VIP');
+        const accentColor = isVip ? 'text-cyan-300' : 'text-sky-300';
+        const borderAccent = isVip ? 'border-cyan-300/45' : 'border-sky-300/35';
+
+        return `
+          <div class="liquid-card rounded-3xl p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-3 mb-3.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest ${accentColor}">${escAttr(pkg.badge || 'PAKET LAYANAN')}</span>
+                  ${activePromo ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-400/20 border border-amber-300/45 text-amber-200">${escAttr(activePromo.badge || 'PROMO')}</span>` : ''}
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">${escAttr(pkg.title)}</h3>
+              </div>
+              <div class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-400/25 via-cyan-400/20 to-teal-400/25 border ${borderAccent} shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] text-white font-extrabold text-xs sm:text-sm whitespace-nowrap shrink-0">
+                ${escAttr(pkg.price || 'Hubungi Admin')}
+              </div>
+            </div>
+            ${features.length > 0 ? `
+              <ul class="pl-3 border-l-2 ${borderAccent} space-y-1.5 mb-4">
+                ${features.map(feat => `
+                  <li class="flex items-start gap-2 text-xs text-slate-100/90 leading-relaxed">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-300 mt-1.5 shrink-0"></span>
+                    <span>${escAttr(feat)}</span>
+                  </li>`).join('')}
+              </ul>` : ''}
+            <div class="flex items-center gap-2.5 pt-1">
+              <button data-svc="${escAttr(service.title)}" data-pkg="${escAttr(pkg.title)}" data-prc="${escAttr(pkg.price || '')}"
+                      onclick="sharePackage(this.dataset.svc, this.dataset.pkg, this.dataset.prc)"
+                      title="Bagikan Paket"
+                      class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white flex items-center justify-center shrink-0 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              </button>
+              <button onclick="buyPackageItem('${escAttr(service.id)}', '${escAttr(pkg.id)}')"
+                      class="flex-1 h-10 px-5 rounded-full bg-gradient-to-r from-emerald-400/35 via-teal-400/30 to-sky-400/30 hover:brightness-110 active:scale-[0.98] border border-emerald-200/45 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <span>Order Paket</span>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function sharePackage(serviceTitle, pkgTitle, price) {
+      const shareText = `Cek ${serviceTitle} (${pkgTitle} - ${price}) di ${appState.settings.storeName}: ${window.location.origin}`;
+      if (navigator.share) {
+        navigator.share({ title: appState.settings.storeName, text: shareText, url: window.location.origin }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText);
+        alert('Info & link paket berhasil disalin!');
+      }
+    }
+
+    function buyPackageItem(serviceId, pkgId) {
+      const service = appState.items.find(i => i.id === serviceId);
+      if (!service) return;
+      const pkg = (service.packages || []).find(p => p.id === pkgId);
+      if (!pkg) return;
+      openOrderWhatsApp({ serviceTitle: `${service.title} (${pkg.badge || ''})`, packageTitle: pkg.title, price: pkg.price || '' });
+    }
+
+    function openOrderWhatsApp(payload) {
+      const wa = (appState.settings.waNumber || '').replace(/[^0-9]/g, '');
+      const activePromo = getActivePromo();
+      const promoLine = activePromo ? `
+• *Promo Aktif:* ${activePromo.title || activePromo.badge}` : '';
+      const text = `Halo *${appState.settings.storeName}*! Saya mau beli:
+
+• *Layanan:* ${payload.serviceTitle}
+• *Paket:* ${payload.packageTitle}
+• *Harga:* ${payload.price}${promoLine}
+
+Mohon diproses ya kak!`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function updateVisitorStatsDisplay() {
+      const stats = appState.stats || { dayKey: getTodayKey(), daily: 0, monthKey: getMonthKey(), monthly: 0 };
+      const monthlyCount = stats.monthKey === getMonthKey() ? (stats.monthly || 0) : 0;
+      const pubTotal = document.getElementById('publicTotalVisitors');
+      if (pubTotal) pubTotal.textContent = monthlyCount.toLocaleString('id-ID');
+    }
+
+    async function trackVisitorOncePerSession() {
+      if (sessionStorage.getItem('rylic_visited_counted')) {
+        updateVisitorStatsDisplay();
+        return;
+      }
+      sessionStorage.setItem('rylic_visited_counted', '1');
+      const today = getTodayKey();
+      const month = getMonthKey();
+      const prev = appState.stats || {};
+      const nextStats = {
+        dayKey: today,
+        daily: prev.dayKey === today ? (Number(prev.daily) || 0) + 1 : 1,
+        monthKey: month,
+        monthly: prev.monthKey === month ? (Number(prev.monthly) || 0) + 1 : 1
+      };
+      appState.stats = nextStats;
+      saveLocalState(appState);
+      updateVisitorStatsDisplay();
+      await syncVisitorStatsToSupabase(nextStats);
+    }
+
+    renderAll();
+    startHeroAutoSlide();
+
+    (async function bootStore() {
+      try {
+        const cloudState = await fetchStateFromSupabase();
+        if (cloudState) {
+          appState = cloudState;
+          saveLocalState(appState);
+          renderAll();
+          if (currentOpenedServiceId) renderPackageDetailView();
+        }
+      } catch (err) {
+        console.warn('Menggunakan cache lokal / default:', err.message);
+      }
+      await trackVisitorOncePerSession();
+    })();
+  </script>
 </body>
 </html>
